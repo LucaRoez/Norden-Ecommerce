@@ -1,5 +1,4 @@
 
-
 interface QuantitySelectorProps {
     quantity: number;
     onQuantityChange: (quantity: number) => void;

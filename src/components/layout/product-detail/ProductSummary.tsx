@@ -23,10 +23,7 @@ const ProductSummary = ({ product, selectedVariant, onVariantChange, handleAddTo
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
     const handleVariantChange = (variantID: string) => {
-        const variant = product.variants.find(
-            (v) => v.id === variantID
-        );
-
+        const variant = product.variants.find(v => v.id === variantID);
         if (!variant) return;
 
         setQuantity(1);
@@ -34,7 +31,7 @@ const ProductSummary = ({ product, selectedVariant, onVariantChange, handleAddTo
     };
     
     const handleAdd = () => {
-        if (!selectedVariant) return;
+        if (!selectedVariant || selectedVariant.stock <= 0) return;
 
         try {
             setErrorMessage(null);
@@ -95,7 +92,7 @@ const ProductSummary = ({ product, selectedVariant, onVariantChange, handleAddTo
                     </p>
                 )
             }
-            <Button disabled={!selectedVariant || status !== "ready"}
+            <Button disabled={!selectedVariant || selectedVariant.stock <= 0 || status !== "ready"}
                     onClick={() => {
                     handleAdd();
                 }} className="
@@ -103,7 +100,7 @@ const ProductSummary = ({ product, selectedVariant, onVariantChange, handleAddTo
                     hover:bg-button-secondary hover:text-text active:text-surface active:bg-primary active:duration-0 hover:cursor-pointer
                 "
             >
-                {selectedVariant ? "Agregar a Carrito" : "Sin stock"}
+                {(!selectedVariant || selectedVariant.stock <= 0) ? "Sin stock" : "Agregar a Carrito"}
             </Button>
         </div>
     </div>

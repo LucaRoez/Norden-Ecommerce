@@ -34,7 +34,7 @@ const ColorSelector = ({
                         <button
                             key={color.id}
                             type="button"
-                            disabled={!selectedColorID}
+                            disabled={!selectedColor}
                             onClick={() => onColorChange(color.id)}
                             aria-label={color.name}
                             aria-pressed={selectedColorID === color.id}
