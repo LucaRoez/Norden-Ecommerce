@@ -67,7 +67,7 @@ export const getFeaturedProducts = (): Product[] => {
 // Productos Destacados por fecha
 export async function getFeaturedProductsByDate(
 ): Promise<Product[]> {
-  const eligible = products.filter((product) => product.active);
+  const eligible = products.filter((product) => product.active && product.featuredEligible);
 
   if (eligible.length === 0 || FEATURED_LIMIT <= 0) {
     return [];

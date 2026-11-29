@@ -6,7 +6,7 @@ interface ColorOption {
 
 interface ColorSelectorProps {
     colors: ColorOption[];
-    selectedColorID: string;
+    selectedColorID: string | null;
     onColorChange: (color: string) => void;
 }
 
@@ -24,7 +24,7 @@ const ColorSelector = ({
             <div className="flex items-center gap-2 mb-0">
                 <span className="font-medium lg:text-lg">Color:</span>
                 <span className="text-text-secondary">
-                    {selectedColor?.name}
+                    {selectedColor?.name ?? "No disponible"}
                 </span>
             </div>
 
@@ -34,6 +34,7 @@ const ColorSelector = ({
                         <button
                             key={color.id}
                             type="button"
+                            disabled={!selectedColorID}
                             onClick={() => onColorChange(color.id)}
                             aria-label={color.name}
                             aria-pressed={selectedColorID === color.id}

@@ -31,7 +31,11 @@ const ProductDetail = () => {
     const selectedVariant =
         product.variants.find(
             (variant) => variant.id === selectedVariantID
-        ) ?? product.variants[0];
+        ) ?? product.variants[0] ?? null;
+
+    const productImages = selectedVariant
+        ? selectedVariant.images
+        : [product.image];
     
     return (
         <article className="bg-surface">
@@ -40,8 +44,16 @@ const ProductDetail = () => {
                     <ProductBreadcrumb productName={product.name} categoryName={category.name} categorySlug={category.slug} />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2">
-                    <ProductImages key={selectedVariant.id} images={selectedVariant.images} alt={product.name + " - " + selectedVariant.id} />
-                    <ProductSummary key={product.id} product={product} selectedVariant={selectedVariant} onVariantChange={setSelectedVariantID} handleAddToCart={addItem} />
+                    <ProductImages key={selectedVariant.id}
+                        images={productImages}
+                        alt={product.name + " - " + selectedVariant.id}
+                    />
+                    <ProductSummary key={product.id}
+                        product={product}
+                        selectedVariant={selectedVariant}
+                        onVariantChange={setSelectedVariantID}
+                        handleAddToCart={addItem}
+                    />
                 </div>
             </section>
             <section>

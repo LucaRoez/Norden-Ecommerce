@@ -13,7 +13,7 @@ import ProductGrid from "@/components/layout/products/ProductGrid";
 import Aside from "@/components/layout/products/Aside";
 
 import { getCategoryByID, getCategoryBySlug, getCategories } from "@/services/categoryServices";
-import { getProductsByCategory, getProducts } from "@/services/productServices";
+import { getProductsByCategory } from "@/services/productServices";
 import { registerProductEvent, getProductPopularity } from "@/services/searchAnalyticsServices";
 import { getTextScore, getPopularityBonus } from "@/services/productRankingServices";
 import { normalize } from "@/utils/normalizations";
@@ -54,16 +54,24 @@ const Products = () => {
         const selected = getCategories().find((c) => c.id === categoryId);
         if (!selected) return;
 
-        setSearchParams({categoria: selected.slug});
+        setSearchParams((prev) => {
+            const next = new URLSearchParams(prev);
+            next.set("categoria", selected.slug);
+            return next;
+        });
     };
 
     // manipulador del rango de precio elegido
-    const prices = getProducts()
+    const prices = products
         .filter((product) => product.active)
         .map((product) => product.price);
     const minPrice = prices.length ? Math.min(...prices) : 0;
     const maxPrice = prices.length ? Math.max(...prices) : 0;
     const [priceRange, setPriceRange] = useState<number[]>([minPrice, maxPrice]);
+    // actualizar rangos al cambiar de Categoría 
+    useEffect(() => {
+        setPriceRange([minPrice, maxPrice]);
+    }, [category.id, minPrice, maxPrice]);
 
     // resultado final (de búsqueda + filtros aplicados)
     const filteredProducts = useMemo(() => {

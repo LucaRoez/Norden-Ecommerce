@@ -12,7 +12,7 @@ import { AppError } from "@/errors/AppError";
 
 interface ProductSummaryProps {
     product: Product;
-    selectedVariant: ProductVariant;
+    selectedVariant: ProductVariant | null;
     onVariantChange: (variantID: string) => void;
     handleAddToCart: (productId: string, variantId: string, quantity: number) => void;
 }
@@ -34,6 +34,8 @@ const ProductSummary = ({ product, selectedVariant, onVariantChange, handleAddTo
     };
     
     const handleAdd = () => {
+        if (!selectedVariant) return;
+
         try {
             setErrorMessage(null);
             handleAddToCart(product.id, selectedVariant.id, quantity);
@@ -61,7 +63,7 @@ const ProductSummary = ({ product, selectedVariant, onVariantChange, handleAddTo
                                 name: variant.color.name,
                                 hex: variant.color.hex,
                             }))}
-                            selectedColorID={selectedVariant.id}
+                            selectedColorID={selectedVariant?.id ?? null}
                             onColorChange={handleVariantChange}
                         />
                     </div>
@@ -69,7 +71,7 @@ const ProductSummary = ({ product, selectedVariant, onVariantChange, handleAddTo
                         <QuantitySelector
                             quantity={quantity}
                             onQuantityChange={setQuantity}
-                            maxStock={selectedVariant.stock}
+                            maxStock={selectedVariant?.stock ?? null}
                         />
                     </div>
                 </div>
@@ -93,14 +95,15 @@ const ProductSummary = ({ product, selectedVariant, onVariantChange, handleAddTo
                     </p>
                 )
             }
-            <Button disabled={status !== "ready"} onClick={() => {
+            <Button disabled={!selectedVariant || status !== "ready"}
+                    onClick={() => {
                     handleAdd();
                 }} className="
                     mt-2 w-full px-4 py-2 rounded-sm bg-primary text-surface sm:text-lg lg:text-xl transition-colors duration-400
                     hover:bg-button-secondary hover:text-text active:text-surface active:bg-primary active:duration-0 hover:cursor-pointer
                 "
             >
-                Agregar a Carrito
+                {selectedVariant ? "Agregar a Carrito" : "Sin stock"}
             </Button>
         </div>
     </div>

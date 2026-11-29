@@ -1,9 +1,9 @@
-import { Label } from "../ui/label";
+
 
 interface QuantitySelectorProps {
     quantity: number;
     onQuantityChange: (quantity: number) => void;
-    maxStock: number;
+    maxStock: number | null;
 }
 
 const QuantitySelector = ({
@@ -11,11 +11,14 @@ const QuantitySelector = ({
     onQuantityChange,
     maxStock,
 }: QuantitySelectorProps) => {
+    const stockUnavailable = maxStock === null || maxStock <= 0;
+
     const decrease = () => {
         onQuantityChange(Math.max(1, quantity - 1));
     };
     const increase = () => {
-        onQuantityChange(Math.min(maxStock, quantity + 1));
+        if (stockUnavailable) return
+        onQuantityChange(Math.min(maxStock ?? 0, quantity + 1));
     };
 
     return (
@@ -23,7 +26,7 @@ const QuantitySelector = ({
             <div className="flex flex-col my-2 sm:mx-0 sm:me-2">
                 <label className="font-medium flex self-center justify-center sm:text-base lg:text-lg">Cantidad</label>
                 {
-                    maxStock <= 0 && (<label className="text-error font-semibold font-sm">sin stock</label>)
+                    stockUnavailable && (<label className="text-error font-semibold font-sm">sin stock</label>)
                 }
             </div>
 
@@ -34,7 +37,7 @@ const QuantitySelector = ({
                 <button
                     type="button"
                     onClick={decrease}
-                    disabled={quantity <= 1 || maxStock === 0}
+                    disabled={quantity <= 1 || maxStock === 0 || stockUnavailable}
                     aria-label="Disminuir cantidad"
                     className="size-9 sm:size-10 disabled:opacity-40"
                 >
@@ -49,7 +52,7 @@ const QuantitySelector = ({
                 <button
                     type="button"
                     onClick={increase}
-                    disabled={quantity >= maxStock}
+                    disabled={stockUnavailable || quantity >= maxStock }
                     aria-label="Aumentar cantidad"
                     className="size-9 sm:size-10 disabled:opacity-40"
                 >
