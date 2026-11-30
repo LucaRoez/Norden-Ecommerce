@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { getAsset } from "@/utils/assets";
 
 interface ProductImagesProps {
@@ -10,6 +10,12 @@ const ProductImages = ({ images, alt }: ProductImagesProps) => {
     const [activeImage, setActiveImage] = useState(0);
     const [zoom, setZoom] = useState(false);
     const [origin, setOrigin] = useState("50% 50%");
+    
+    useEffect(() => {
+        setActiveImage(0);
+        setZoom(false);
+        setOrigin("50% 50%");
+    }, [images]);
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
         const rect = e.currentTarget.getBoundingClientRect();

@@ -3,8 +3,8 @@ import type { Category } from "@/interfaces/category";
 
 const categories: Category[] = categoriesData;
 
-export const getCategories = (): Category[] => categories;
+export const getCategories = (): Category[] => [...categories];
 export const getCategoryBySlug = (slug: string) =>
-  categories.find((category) => category.slug === slug);
+  getCategories().find((category) => category.slug === slug);
 export const getCategoryByID = (id: number) =>
-  categories.find((category) => category.id === id);
+  getCategories().find((category) => category.id === id);

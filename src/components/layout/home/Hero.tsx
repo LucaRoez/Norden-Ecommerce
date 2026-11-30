@@ -1,4 +1,3 @@
-import { Button } from "../../ui/button";
 import { Link } from "react-router";
 
 const Hero = () => {
@@ -14,12 +13,12 @@ const Hero = () => {
 				<h2 className="text-lg mt-4 text-base lg:text-2xl">
 					Productos funcionales, estéticos y duraderos para tu hogar y oficina.
 				</h2>
-				<Link to="productos?categoria=todas-las-categorias">
-					<Button className="absolute left-5 min-[656px]:left-0 mt-8 p-6 text-base lg:text-lg rounded-sm bg-surface text-primary
+				<Link to="productos?categoria=todas-las-categorias"
+					className="absolute left-5 min-[656px]:left-0 mt-8 p-6 text-base lg:text-lg rounded-sm bg-surface text-primary
 						hover:bg-primary hover:text-surface active:ring-2 active:ring-focus/50 active:ring-offset-0 hover:cursor-pointer active:duration-0
-					">
-						Ver Colección
-					</Button>
+					"
+				>
+					Ver Colección
 				</Link>
 			</div>
 		</section>

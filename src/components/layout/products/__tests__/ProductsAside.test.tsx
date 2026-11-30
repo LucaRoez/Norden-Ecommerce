@@ -92,7 +92,7 @@ describe("ProductsAside", () => {
             />
         );
 
-        expect(screen.getByText("Todas las categorías")).toBeInTheDocument();
+        expect(screen.getByRole("option", { name: "Todas las categorías" })).toBeInTheDocument();
     });
 
     // contenido parcial interno desplegado en interfaz exitosamente alterado/manipulado, y valor retornado correcto

@@ -87,7 +87,7 @@ describe("productServices", () => {
         expect(getProductsByCategory(99)).toEqual([]);
     });
 
-    // 
+    // retorno exitoso de todos los parámetros internos del contenido destacado
     it("debe devolver los IDs configurados de productos destacados", () => {
         mocks.featuredIds.push("product-1", "product-2");
 
@@ -137,7 +137,7 @@ describe("productServices", () => {
 
     // retorno exitosamente filtrado por contenido destacado bloqueado
     it("debe devolver únicamente productos activos", async () => {
-        const result = await getFeaturedProductsByDate();
+        const result = getFeaturedProductsByDate();
 
         expect(result).toHaveLength(2);
         expect(result.every((product) => product.active)).toBe(true);
@@ -156,7 +156,7 @@ describe("productServices", () => {
         const date = new Date(2026, 0, 1);
         vi.setSystemTime(date);
 
-        const result = await getFeaturedProductsByDate();
+        const result = getFeaturedProductsByDate();
 
         expect(result).toHaveLength(8);
         expect(result.map((product) => product.id)).toEqual([
@@ -180,7 +180,7 @@ describe("productServices", () => {
             createProduct({ id: "product-1", active: false })
         );
 
-        expect(await getFeaturedProductsByDate()).toEqual([]);
+        expect(getFeaturedProductsByDate()).toEqual([]);
     });
 
     // verificación del paquete de opciones completa del contenido

@@ -7,9 +7,7 @@ const featuredIds = featuredProducts as string[];
 const FEATURED_LIMIT = 8;
 
 // Catálogo Completo
-export const getProducts = (): Product[] => {
-  return products;
-};
+export const getProducts = (): Product[] => [...products];
 
 // Productos por Id
 export const getProductByID = (
@@ -36,13 +34,11 @@ export const getProductsByCategory = (
 };
 
 // Productos Destacados por ID
-export const getFeaturedIds = (): string[] => {
-  return featuredIds;
-};
+export const getFeaturedIds = (): string[] => [...featuredIds];
 
 // Productos Destacados iniciales
 const getDefaultFeaturedIds = (): string[] => {
-  return products
+  return getProducts()
     .filter((product) => product.active && product.featuredEligible)
     .slice(0, FEATURED_LIMIT)
     .map((product) => product.id);
@@ -50,24 +46,24 @@ const getDefaultFeaturedIds = (): string[] => {
 
 // Productos Destacados como Productos
 export const getFeaturedProducts = (): Product[] => {
-  const availableProducts = products.filter((product) => product.active);
-  const availableIds = new Set(
-    availableProducts.map((product) => product.id)
+  const availableProducts = getProducts().filter((product) => product.active);
+  const availableIds = new Map(
+    availableProducts.map((product) => [product.id, product])
   );
   const selectedIds = featuredIds.length > 0
     ? featuredIds
     : getDefaultFeaturedIds();
 
   return selectedIds
-    .filter((id) => availableIds.has(id as string))
-    .map((id) => availableProducts.find((product) => product.id === id)!) // regla básica
+    .map((id) => availableIds.get(id))
+    .filter((p): p is Product => p !== undefined) // regla básica
     .slice(0, FEATURED_LIMIT);
 };
 
 // Productos Destacados por fecha
-export async function getFeaturedProductsByDate(
-): Promise<Product[]> {
-  const eligible = products.filter((product) => product.active && product.featuredEligible);
+export function getFeaturedProductsByDate(
+): Product[] {
+  const eligible = getProducts().filter((product) => product.active && product.featuredEligible);
 
   if (eligible.length === 0 || FEATURED_LIMIT <= 0) {
     return [];

@@ -25,6 +25,10 @@ vi.mock("@/services/searchAnalyticsServices", () => ({
     registerProductEvent: mocks.registerProductEvent,
 }));
 
+vi.mock("@/utils/assets", () => ({
+    getAsset: vi.fn(() => "/test-image.jpg"),
+}));
+
 const product = createProduct({
     id: "product-1",
     name: "Lámpara de madera",

@@ -44,7 +44,7 @@ const ProductDetail = () => {
                     <ProductBreadcrumb productName={product.name} categoryName={category.name} categorySlug={category.slug} />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2">
-                    <ProductImages key={selectedVariant?.id ?? product.id}
+                    <ProductImages
                         images={productImages}
                         alt={
                             selectedVariant
@@ -52,7 +52,7 @@ const ProductDetail = () => {
                                 : product.name
                         }
                     />
-                    <ProductSummary key={product.id}
+                    <ProductSummary
                         product={product}
                         selectedVariant={selectedVariant}
                         onVariantChange={setSelectedVariantID}

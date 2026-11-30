@@ -17,17 +17,10 @@ import { formatToCurrency } from "@/utils/formats";
 import { useCart } from "@/hooks/useCart";
 import { getFeaturedProducts } from "@/services/productServices.ts";
 import { registerProductEvent } from "@/services/searchAnalyticsServices";
-import type { Product } from "@/interfaces/product.ts";
 
 const FeaturedProducts = () => {
-
     const { addItem } = useCart();
-    const featured: Product[] = getFeaturedProducts();
-
-    if (featured.length === 0) {
-        return null;
-    }
-
+    const featured = getFeaturedProducts();
     const registeredImpressions = useRef(new Set<string>());
 
     useEffect(() => {
@@ -38,6 +31,8 @@ const FeaturedProducts = () => {
             registeredImpressions.current.add(product.id);
         });
     }, [featured]);
+
+    if (featured.length === 0) return null;
 
     return (
         <section id="features" className="bg-light py-12">
@@ -56,57 +51,62 @@ const FeaturedProducts = () => {
                 >
                     <CarouselContent className="h-full flex justify-between gap-4 ml-[.1rem]">
                     {
-                        featured.map((product) => (
-                            <CarouselItem
-                                key={product.id}
-                                className="
-                                    basis-[calc(100%-.2rem)] sm:basis-[calc((100%-1.2rem)/2)] lg:basis-[calc((100%-3.1rem)/4)]
-                                    border border-border rounded-sm pl-0 bg-surface-raised
-                                "
-                            >
-                                <Link to={`/productos/${product.id}`}
-                                    onClick={() => registerProductEvent(product.id, "click", "featured")}
-                                    className="block w-full h-full cursor-pointer"
+                        featured.map((product) => {
+                            const variant = product.variants[0] ?? null;
+                            const canAddToCart = variant !== null && variant.stock > 0;
+                            return (
+                                <CarouselItem
+                                    key={product.id}
+                                    className="
+                                        basis-[calc(100%-.2rem)] sm:basis-[calc((100%-1.2rem)/2)] lg:basis-[calc((100%-3.1rem)/4)]
+                                        border border-border rounded-sm pl-0 bg-surface-raised
+                                    "
                                 >
                                     <div className="group block flex flex-col justify-between items-center h-full">
-                                        <div className="
-                                            w-full overflow-hidden rounded-sm
-                                            h-70 min-[490px]:h-100 min-[640px]:h-60 min-[840px]:h-80 min-[1024px]:h-40 min-[1320px]:h-50
-                                        ">
-                                            <img
-                                                src={getAsset(product.image)}
-                                                alt={product.name}
-                                                className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                            />
-                                        </div>
-
-                                        <div className="px-3 flex flex-col justify-between items-center">
-                                            <h4 className="mt-3 font-semibold text-text text-lg min-md:text-xl min-lg:text-2xl">
-                                                {product.name}
-                                            </h4>
-                                            <div className="mt-1">
-                                                <p className="mt-1 text-text-text-secondary text-sm min-md:text-base min-lg:text-lg">
-                                                    {formatToCurrency(product.price, 'PYG', 'es-PY')}
-                                                </p>
-                                                <Rating value={product.rate} />
+                                        <Link to={`/productos/${product.id}`}
+                                            onClick={() => registerProductEvent(product.id, "click", "featured")}
+                                            className="block w-full cursor-pointer"
+                                        >
+                                            <div className="
+                                                w-full overflow-hidden rounded-sm
+                                                h-70 min-[490px]:h-100 min-[640px]:h-60 min-[840px]:h-80 min-[1024px]:h-40 min-[1320px]:h-50
+                                            ">
+                                                <img
+                                                    src={getAsset(product.image)}
+                                                    alt={product.name}
+                                                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                                />
                                             </div>
-                                        </div>
+
+                                            <div className="px-3 flex flex-col justify-between items-center">
+                                                <h4 className="mt-3 font-semibold text-text text-lg min-md:text-xl min-lg:text-2xl">
+                                                    {product.name}
+                                                </h4>
+                                                <div className="mt-1">
+                                                    <p className="mt-1 text-text-text-secondary text-sm min-md:text-base min-lg:text-lg">
+                                                        {formatToCurrency(product.price, 'PYG', 'es-PY')}
+                                                    </p>
+                                                    <Rating value={product.rate} />
+                                                </div>
+                                            </div>
+                                        </Link>
                                         <div className="w-full flex flex-col items-end mr-2 mb-2">
-                                            <Button onClick={(event) => {
-                                                event.stopPropagation(); event.preventDefault();
-                                                addItem(product.id, product.variants[0].id);
-                                            }} className="
-                                                rounded-sm px-3 py-2 mt-2 text-sm lg:text-base bg-button-primary text-surface hover:bg-button-secondary
-                                                transition-colors duration-400 hover:text-text active:text-surface active:duration-0
-                                                hover:cursor-pointer
+                                            <Button disabled={!canAddToCart}
+                                                onClick={() => {
+                                                    if (!variant) return;
+                                                    addItem(product.id, product.variants[0].id);
+                                                }} className="
+                                                    rounded-sm px-3 py-2 mt-2 text-sm lg:text-base bg-button-primary text-surface hover:bg-button-secondary
+                                                    transition-colors duration-400 hover:text-text active:text-surface active:duration-0
+                                                    hover:cursor-pointer
                                             ">
                                                 Agregar al carrito
                                             </Button>
                                         </div>
                                     </div>
-                                </Link>
-                            </CarouselItem>
-                        ))
+                                </CarouselItem>
+                            );
+                        })
                     }
                     </CarouselContent>
 

@@ -1,57 +1,57 @@
 [
   {
-    "id": "promo-summer",
+    "id": "promo-welcome",
     "title": "Bienvenido a Norden",
     "subtitle": "Diseño y funcionalidad para tu hogar.",
-    "image": "/src/assets/home/norden-banner.jpg",
+    "src": "/src/assets/home/banner/welcome-banner-norden.jpg",
     "buttonText": "Explorar productos",
     "buttonLink": "/productos"
   },
   {
-    "id": "promo-summer",
+    "id": "promo-decoracion",
     "title": "Renová tus espacios",
     "subtitle": "Detalles que transforman tu hogar.",
-    "image": "/src/assets/home/norden-banner.jpg",
+    "src": "/src/assets/home/banner/decoration-banner-norden.jpg",
     "buttonText": "Ver decoración",
     "buttonLink": "/productos?categoria=decoracion"
   },
   {
-    "id": "promo-summer",
+    "id": "promo-iluminacion",
     "title": "Iluminá tus ideas",
     "subtitle": "Encontrá la luz ideal para cada ambiente.",
-    "src": "/src/assets/home/norden-banner.jpg",
+    "src": "/src/assets/home/banner/lightning-banner-norden.jpg",
     "buttonText": "Ver iluminación",
     "buttonLink": "/productos?categoria=iluminacion"
   },
   {
-    "id": "promo-summer",
+    "id": "promo-organizacion",
     "title": "Orden que inspira",
     "subtitle": "Soluciones prácticas para cada rincón.",
-    "src": "/src/assets/home/norden-banner.jpg",
+    "src": "/src/assets/home/banner/storage-banner-norden.jpg",
     "buttonText": "Descubrir",
     "buttonLink": "/productos?categoria=organizacion"
   },
   {
-    "id": "promo-summer",
+    "id": "promo-textiles",
     "title": "Tu hogar, tu estilo",
     "subtitle": "Textiles que aportan calidez.",
-    "src": "/src/assets/home/norden-banner.jpg",
+    "src": "/src/assets/home/banner/textiles-banner-norden.jpg",
     "buttonText": "Ver textiles",
     "buttonLink": "/productos?categoria=textiles"
   },
   {
-    "id": "promo-summer",
+    "id": "promo-cocina",
     "title": "Momentos para compartir",
     "subtitle": "Todo para tu cocina y mesa.",
-    "src": "/src/assets/home/norden-banner.jpg",
+    "src": "/src/assets/home/banner/kitchen-banner-norden.jpg",
     "buttonText": "Explorar colección",
     "buttonLink": "/productos?categoria=cocina"
   },
   {
-    "id": "promo-summer",
+    "id": "promo-escritorio",
     "title": "Un espacio para crear",
     "subtitle": "Equipá tu escritorio con estilo.",
-    "src": "/src/assets/home/norden-banner.jpg",
+    "src": "/src/assets/home/banner/desk-banner-norden.jpg",
     "buttonText": "Ver escritorio",
     "buttonLink": "/productos?categoria=escritorio"
   }

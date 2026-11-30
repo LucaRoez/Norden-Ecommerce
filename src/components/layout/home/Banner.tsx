@@ -6,8 +6,9 @@ import { getAsset } from "@/utils/assets";
 const Banner = () => {
     const day = new Date().getDay();
     const banner = weeklyBanners[day];
-    if (!banner.image) banner.image = "/src/assets/home/promo-banner.jpg";
-    const bannerImage = getAsset(banner.image);
+    const bannerImage = getAsset(
+        banner.src || "/src/assets/home/promo-banner.jpg"
+    );
 
     // registro de analíticas exclusivas del banner (lógica de promociones del negocio)
     const registeredImpression = useRef(false);
@@ -17,10 +18,10 @@ const Banner = () => {
 
         registerBannerEvent(banner.id, "impression");
         registeredImpression.current = true;
-    }, [banner.id]);
+    }, []); // banner.id se elige 1 vez por día, por lo que no hay actualización necesaria
 
     return (
-        <section
+        <section aria-label="Promoción destacada"
             className="group relative flex h-[30rem] w-full items-center bg-cover bg-center"
             style={{ backgroundImage: `url("${bannerImage}")` }}
         >
