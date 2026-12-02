@@ -129,7 +129,7 @@ const CartItem = ({ cartItem, product, variant, onRemove, onUpdateQuantity }: Ca
                         mt-2 w-full px-4 py-2 rounded-sm bg-primary text-surface sm:text-lg lg:text-xl
                         whitespace-nowrap overflow-hidden ml-auto sm:w-[90%] sm:hover:w-full
                         transition-all duration-400 ease-out hover:bg-button-secondary hover:text-text
-                        active:text-surface active:bg-primary active:duration-0 hover:cursor-pointer
+                        active:text-surface active:bg-primary active:duration-0 hover:cursor-pointer active:font-semibold
                     "
                 >
                     Confirmar Cambios

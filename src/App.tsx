@@ -6,6 +6,7 @@ import Products from "@/pages/Products";
 import ProductDetail from "@/pages/ProductDetail";
 import NotFound from "@/pages/NotFound";
 import Cart from "@/pages/Cart";
+import Checkout from "@/pages/Checkout";
 
 function App() {
   return (
@@ -19,6 +20,8 @@ function App() {
           <Route path="/carrito" element={<Cart />} />
           <Route path="/carrito-de-compra" element={<Cart />} />
           <Route path="/carrito-de-compras" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/check-out" element={<Checkout />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

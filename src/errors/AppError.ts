@@ -8,7 +8,10 @@ export type AppErrorCode =
     | "STORAGE_WRITE_ERROR"
     | "STORAGE_DATA_INVALID"
     | "UNEXPECTED_ERROR"
-    | "CART_NOT_READY";
+    | "CART_NOT_READY"
+    | "INVALID_ORDER"
+    | "ORDER_ALREADY_EXISTS"
+    | "EMPTY_ORDER";
 
 export class AppError extends Error {
     readonly code: AppErrorCode;

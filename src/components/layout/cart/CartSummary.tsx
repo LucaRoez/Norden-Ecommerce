@@ -1,5 +1,6 @@
 import type { CartItemDetails } from "@/interfaces/cart";
 import { formatToCurrency } from "@/utils/formats";
+import { Link } from "react-router";
 
 interface CartSummaryProps {
     items: CartItemDetails[];
@@ -20,6 +21,14 @@ const CartSummary = ({ items }: CartSummaryProps) => {
             <span className="text-2xl lg:3xl font-bold">
                 {formatToCurrency(totalAmount, 'PYG', 'es-PY')}
             </span>
+            <Link to="/checkout" className="
+                    mt-2 w-full px-4 py-2 rounded-sm bg-primary text-surface sm:text-lg lg:text-xl flex justify-center
+                    transition-all duration-300 ease-out hover:bg-button-secondary hover:text-text
+                    active:text-surface active:bg-primary active:duration-0 hover:cursor-pointer active:font-semibold
+                "
+            >
+                Continuar Compra
+            </Link>
         </div>
     );
 };
