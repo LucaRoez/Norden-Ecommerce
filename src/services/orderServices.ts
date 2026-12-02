@@ -119,7 +119,6 @@ export const buildOrder = (
 
     const orderItems: OrderItem[] = items.map(({ cartItem, product, variant }) => {
         const unitPrice = product.price;
-
         return {
             productId: product.id,
             productName: product.name,

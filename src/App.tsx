@@ -7,6 +7,7 @@ import ProductDetail from "@/pages/ProductDetail";
 import NotFound from "@/pages/NotFound";
 import Cart from "@/pages/Cart";
 import Checkout from "@/pages/Checkout";
+import OrderConfirmation from "@/pages/OrderConfirmation";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
           <Route path="/carrito-de-compras" element={<Cart />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/check-out" element={<Checkout />} />
+          <Route path="/pedido/:id" element={<OrderConfirmation />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
