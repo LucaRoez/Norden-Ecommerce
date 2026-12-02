@@ -226,3 +226,13 @@ const saveOrders = (orders: Order[]): void => {
         );
     }
 };
+
+// Reversión complementaria (al no tener backend) del pedido (cláusula de seguridad)
+export const deleteOrderByID = (orderId: string): void => {
+    const orders = getOrders();
+    const updatedOrders = orders.filter(order => order.id !== orderId);
+
+    if (updatedOrders.length === orders.length) return;
+
+    saveOrders(updatedOrders);
+};

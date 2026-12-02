@@ -1,5 +1,6 @@
 export type AppErrorCode =
     | "PRODUCT_NOT_FOUND"
+    | "PRODUCT_NOT_AVAILABLE"
     | "VARIANT_NOT_FOUND"
     | "INVALID_QUANTITY"
     | "INSUFFICIENT_STOCK"
@@ -11,7 +12,8 @@ export type AppErrorCode =
     | "CART_NOT_READY"
     | "INVALID_ORDER"
     | "ORDER_ALREADY_EXISTS"
-    | "EMPTY_ORDER";
+    | "EMPTY_ORDER"
+    | "EMPTY_STOCK_REQUEST";
 
 export class AppError extends Error {
     readonly code: AppErrorCode;

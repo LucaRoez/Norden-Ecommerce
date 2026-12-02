@@ -3,7 +3,9 @@ import { Link, useNavigate } from "react-router";
 
 import { useCart } from "@/hooks/useCart";
 import { getProductByID } from "@/services/productServices";
-import { buildOrder, createOrder } from "@/services/orderServices";
+import { buildOrder, createOrder, deleteOrderByID } from "@/services/orderServices";
+import { decreaseStockBatch } from "@/services/inventoryServices";
+
 
 import type { CartItemDetails } from "@/interfaces/cart";
 import type { OrderCustomer } from "@/interfaces/order";
@@ -106,6 +108,8 @@ const Checkout = () => {
         setSubmitError(null);
         setIsSubmitting(true);
 
+        let orderCreated = false;
+
         try {
             const order = buildOrder(
                 customer,
@@ -117,21 +121,47 @@ const Checkout = () => {
             );
 
             createOrder(order);
+            orderCreated = true;
 
-            try     {
+            try {
+                decreaseStockBatch(
+                    order.items.map(item => ({
+                        productId: item.productId,
+                        variantId: item.variantId,
+                        quantity: item.quantity,
+                    }))
+                );
+            } catch (inventoryError) {
+                deleteOrderByID(order.id);
+                orderCreated = false;
+
+                throw inventoryError;
+            }
+
+            try {
                 clearCart();
             } catch (error) {
-                console.error("El pedido se guardó, pero no se pudo limpiar el carrito:", error);
+                console.error(
+                    "El pedido se guardó, pero no se pudo limpiar el carrito:",
+                    error
+                );
             }
 
             navigate(`/pedido/${order.id}`, {
                 state: { order },
             });
+
         } catch (error) {
             console.error("Error al crear el pedido:", error);
 
+            if (orderCreated) {
+                console.error(
+                    "No se pudo revertir el pedido después del error."
+                );
+            }
+
             setSubmitError(
-                "No se pudo registrar el pedido. Tus productos siguen en el carrito. Intentá nuevamente."
+                "No se pudo completar el pedido. Verificá el stock disponible e intentá nuevamente."
             );
 
             setIsSubmitting(false);
