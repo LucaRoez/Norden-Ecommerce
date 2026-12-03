@@ -16,7 +16,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Link, useNavigate } from "react-router";
+import { Link, useSearchParams } from "react-router";
 
 import { getCategories } from "@/services/categoryServices";
 import { useCart } from "@/hooks/useCart";
@@ -25,8 +25,9 @@ const categories = getCategories();
 
 export default function Navbar() {
     const { count, status } = useCart();
-    const navigate = useNavigate();
     const [search, setSearch] = useState("");
+    const [searchParams, setSearchParams] = useSearchParams();
+
     const [isVisible, setIsVisible] = useState(true);
     const [isAtTop, setIsAtTop] = useState(true);
     
@@ -79,12 +80,24 @@ export default function Navbar() {
     // función del buscador
     function handleSearch(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
-
         const query = search.trim();
-        if (!query) return;
 
-        navigate(`/productos?q=${encodeURIComponent(query)}`);
+        setSearchParams(prev => {
+            const next = new URLSearchParams(prev);
+
+            if (query) {
+                next.set("q", query);
+            } else {
+                next.delete("q");
+            }
+
+            return next;
+        });
     }
+    // reinicio si se borra la query (del URL)
+    useEffect(() => {
+        setSearch(searchParams.get("q") ?? "");
+    }, [searchParams]);
 
     return (
         <header className={`
@@ -122,7 +135,7 @@ export default function Navbar() {
                                     {categories.map((category) => (
                                         <Link
                                             key={category.id}
-                                            to={`/productos?categoria=${category.slug}`}
+                                            to={`/productos?categoria=${category.slug}${searchParams.get("q") ? `&q=${encodeURIComponent(searchParams.get("q")!)}` : ""}`}
                                             className="border-b border-surface/10 px-2 py-4 text-sm transition-colors hover:text-secondary"
                                         >
                                             {category.name}
@@ -140,6 +153,7 @@ export default function Navbar() {
                         </Sheet>
                     </div>
 
+                    {/* Logo */}
                     <a
                         href="/"
                         className="flex shrink-0 items-center gap-2"
@@ -164,7 +178,18 @@ export default function Navbar() {
                             <Input
                                 type="search"
                                 value={search}
-                                onChange={(event) => setSearch(event.target.value)}
+                                onChange={(event) => {
+                                    const value = event.target.value;
+                                    setSearch(value);
+
+                                    if (!value) {
+                                        setSearchParams(prev => {
+                                            const next = new URLSearchParams(prev);
+                                            next.delete("q");
+                                            return next;
+                                        });
+                                    }
+                                }}
                                 placeholder="Buscar productos, marcas..."
                                 aria-label="Buscar productos"
                                 className="border-border bg-surface/10 pr-12 text-text placeholder:text-text-muted/70 focus-visible:border-border focus-visible:ring-focus/30"
@@ -221,10 +246,23 @@ export default function Navbar() {
                         <Input
                             type="search"
                             value={search}
-                            onChange={(event) => setSearch(event.target.value)}
+                            onChange={(event) => {
+                                const value = event.target.value;
+                                setSearch(value);
+
+                                if (!value) {
+                                    setSearchParams(prev => {
+                                        const next = new URLSearchParams(prev);
+                                        next.delete("q");
+                                        return next;
+                                    });
+                                }
+                            }}
                             placeholder="Buscar productos, marcas..."
                             aria-label="Buscar productos"
-                            className="h-11 border-border-soft/50 bg-surface/10 pr-12 text-text placeholder:text-text-muted/70 focus-visible:border-border focus-visible:ring-focus/30"
+                            className="h-11 border-border-soft/50 bg-surface/10 pr-12 text-text placeholder:text-text-muted/70
+                                focus-visible:border-border focus-visible:ring-focus/30
+                            "
                         />
 
                         <Button
@@ -249,7 +287,7 @@ export default function Navbar() {
                     {categories.map((category) => (
                         <Link
                             key={category.id}
-                            to={`/productos?categoria=${category.slug}`}
+                            to={`/productos?categoria=${category.slug}${searchParams.get("q") ? `&q=${encodeURIComponent(searchParams.get("q")!)}` : ""}`}
                             className="
                                 border-b border-surface/10 px-2 py-4 text-sm transition-colors duration-300
                                 hover:text-secondary active:text-primary-dark active:duration-0

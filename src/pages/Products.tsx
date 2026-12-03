@@ -146,6 +146,23 @@ const Products = () => {
         });
     }, [sortedProducts, query]);
 
+    // render final del Grid
+    const renderProducts = () => {
+        if (filteredProducts.length === 0) {
+            return (
+                <div className="flex flex-col items-center justify-center gap-4 py-12">
+                    <p className="text-center text-lg text-text-secondary">
+                        {
+                            query ? `No hay productos que coincidan con "${query}".`
+                                : "No hay productos disponibles en esta categoría."
+                        }
+                    </p>
+                </div>
+            )
+        }
+        return <ProductGrid products={sortedProducts} query={query} />;
+    }
+
     return (
         <div className="bg-surface">
             <Hero category={category} />
@@ -159,13 +176,13 @@ const Products = () => {
                     maxPrice={maxPrice}
                 />
                 <section id="sorted-products" className="mx-auto max-w-7xl px-4 py-8">
-                    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                        <p className="text-sm text-text-secondary">
+                    <div className="mb-6 text-sm md:text-base flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <p className="text-text-secondary">
                             {sortedProducts.length} productos
                         </p>
 
                         <div className="flex items-center gap-3">
-                            <label htmlFor="catalog-sort" className="text-sm whitespace-nowrap">
+                            <label htmlFor="catalog-sort" className="whitespace-nowrap">
                                 Ordenar por
                             </label>
 
@@ -173,25 +190,25 @@ const Products = () => {
                                 value={sortOrder}
                                 onValueChange={(value) => setSortOrder(value as SortOrder)}
                             >
-                                <SelectTrigger id="catalog-sort" className="w-[220px]">
+                                <SelectTrigger id="catalog-sort" className="w-[220px] text-sm md:text-base">
                                     <SelectValue>
                                         {sortLabels[sortOrder]}
                                     </SelectValue>
                                 </SelectTrigger>
 
                                 <SelectContent>
-                                    <SelectItem value="relevance">Relevancia</SelectItem>
-                                    <SelectItem value="price-asc">Precio: menor a mayor</SelectItem>
-                                    <SelectItem value="price-desc">Precio: mayor a menor</SelectItem>
-                                    <SelectItem value="name-asc">Nombre: A-Z</SelectItem>
-                                    <SelectItem value="name-desc">Nombre: Z-A</SelectItem>
-                                    <SelectItem value="rating-desc">Mejor valorados</SelectItem>
+                                    <SelectItem className="text-sm md:text-base md:py-3 px-4" value="relevance">Relevancia</SelectItem>
+                                    <SelectItem className="text-sm md:text-base md:py-3 px-4" value="price-asc">Precio: menor a mayor</SelectItem>
+                                    <SelectItem className="text-sm md:text-base md:py-3 px-4" value="price-desc">Precio: mayor a menor</SelectItem>
+                                    <SelectItem className="text-sm md:text-base md:py-3 px-4" value="name-asc">Nombre: A-Z</SelectItem>
+                                    <SelectItem className="text-sm md:text-base md:py-3 px-4" value="name-desc">Nombre: Z-A</SelectItem>
+                                    <SelectItem className="text-sm md:text-base md:py-3 px-4" value="rating-desc">Mejor valorados</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>
                     </div>
 
-                    <ProductGrid products={sortedProducts} query={query} />
+                    {renderProducts()}
                 </section>
             </section>
         </div>

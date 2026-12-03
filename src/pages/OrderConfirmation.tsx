@@ -40,23 +40,23 @@ const OrderConfirmation = () => {
 
     return (
         <section className="container mx-auto max-w-3xl px-4 py-12">
-            <div className="mb-8 text-center">
-                <h1 className="text-3xl font-semibold">
+            <div className="mb-8 text-center bg-surface-alt p-6 rounded border border-border">
+                <h1 className="text-3xl md:text-4xl font-semibold">
                     ¡Pedido confirmado!
                 </h1>
 
-                <p className="mt-3 text-text-secondary">
+                <p className="mt-3 md:text-lg text-text-secondary">
                     Tu pedido fue registrado correctamente.
                 </p>
 
-                <p className="mt-2 text-sm">
+                <p className="mt-2 text-sm md:text-base text-text">
                     Número de pedido: <strong>{order.id}</strong>
                 </p>
             </div>
 
-            <div className="space-y-6 rounded border border-border p-6">
+            <div className="space-y-6 rounded border border-border p-6 bg-surface-raised">
                 <div>
-                    <h2 className="mb-3 text-xl font-semibold">
+                    <h2 className="mb-3 text-xl md:text-2xl font-semibold">
                         Productos
                     </h2>
 
@@ -65,14 +65,14 @@ const OrderConfirmation = () => {
                             key={`${item.productId}-${item.variantId}`}
                             className="flex justify-between gap-4 border-b border-border py-3"
                         >
-                            <span>
+                            <span className="md:text-lg">
                                 {item.productName} — {item.variantName}
-                                <span className="block text-sm text-text-secondary">
+                                <span className="block text-sm md:text-base text-text-secondary">
                                     Cantidad: {item.quantity}
                                 </span>
                             </span>
 
-                            <span className="whitespace-nowrap">
+                            <span className="whitespace-nowrap md:text-lg">
                                 {formatPrice(item.subtotal)}
                             </span>
                         </div>
@@ -80,21 +80,23 @@ const OrderConfirmation = () => {
                 </div>
 
                 <div>
-                    <h2 className="mb-3 text-xl font-semibold">
+                    <h2 className="mb-3 text-xl md:text-2xl font-semibold">
                         Datos de entrega
                     </h2>
 
-                    <p>{order.customer.name}</p>
-                    <p>{order.customer.address}</p>
-                    <p>{order.customer.city}</p>
-                    <p>{order.customer.phone}</p>
-                    <p>{order.customer.email}</p>
-                    <p className="mt-2">
-                        Método: {order.shipping.method}
-                    </p>
+                    <div className="md:text-lg">
+                        <p>{order.customer.name}</p>
+                        <p>{order.customer.address}</p>
+                        <p>{order.customer.city}</p>
+                        <p>{order.customer.phone}</p>
+                        <p>{order.customer.email}</p>
+                        <p className="mt-2">
+                            Método: {order.shipping.method}
+                        </p>
+                    </div>
                 </div>
 
-                <div className="space-y-2 border-t border-border pt-4">
+                <div className="space-y-2 border-t border-border pt-4 md:text-lg">
                     <div className="flex justify-between">
                         <span>Subtotal</span>
                         <span>{formatPrice(order.subtotal)}</span>
@@ -105,16 +107,19 @@ const OrderConfirmation = () => {
                         <span>{formatPrice(order.shipping.cost)}</span>
                     </div>
 
-                    <div className="flex justify-between border-t border-border pt-3 text-lg font-semibold">
+                    <div className="flex justify-between border-t border-border pt-3 text-lg md:text-xl font-semibold">
                         <span>Total</span>
                         <span>{formatPrice(order.total)}</span>
                     </div>
                 </div>
             </div>
 
-            <div className="mt-8 text-center">
+            <div className="mt-8 text-center md:text-lg">
                 <Link to="/productos">
-                    <Button>Seguir comprando</Button>
+                    <Button className="w-full px-6 py-4 rounded-sm bg-primary text-surface sm:text-lg lg:text-xl lg:px-8 lg:py-5
+                        transition-all duration-400 hover:bg-button-secondary hover:text-text active:text-surface
+                        active:bg-primary active:duration-0 hover:cursor-pointer active:font-semibold
+                    ">Seguir comprando</Button>
                 </Link>
             </div>
         </section>

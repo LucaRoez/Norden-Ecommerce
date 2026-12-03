@@ -18,6 +18,8 @@ const ProductImages = ({ images, alt }: ProductImagesProps) => {
     }, [images]);
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (!zoom) return;
+
         const rect = e.currentTarget.getBoundingClientRect();
 
         const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -32,22 +34,44 @@ const ProductImages = ({ images, alt }: ProductImagesProps) => {
         setOrigin("50% 50%");
     };
 
+    const toggleZoom = (origin = "50% 50%") => {
+        setZoom(current => !current);
+        setOrigin(origin);
+    };
+
+    const handleZoomClick  = (e: React.MouseEvent<HTMLDivElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+        toggleZoom(`${x}% ${y}%`);
+    };
+
     if (images.length === 0) return null;
     
     return (
-        <div
-            className="
-                overflow-hidden rounded-xl cursor-zoom-in p-5 pt-0 gap-5
-                grid grid-cols-1 xl:grid-cols-[5rem_1fr] xl:items-start
-            "
-            onMouseEnter={() => setZoom(true)}
-            onMouseLeave={() => {
-                setZoom(false);
-                setOrigin("50% 50%");
-            }}
-            onMouseMove={handleMouseMove}
-        >
-            <div className="overflow-hidden rounded-xl h-96 md:h-[500px] xl:h-[600px]">
+        <div className="
+            overflow-hidden rounded-xl p-5 pt-0 gap-5
+            grid grid-cols-1 xl:grid-cols-[5rem_1fr] xl:items-start
+        ">
+            <div
+                className={`overflow-hidden rounded-xl h-96 md:h-[500px] xl:h-[600px] ${
+                    zoom ? "cursor-zoom-out" : "cursor-zoom-in"
+                }`}
+                onClick={handleZoomClick}
+                onMouseMove={handleMouseMove}
+                role="button"
+                tabIndex={0}
+                aria-label={zoom ? "Reducir imagen" : "Ampliar imagen"}
+                aria-pressed={zoom}
+                onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        toggleZoom();
+                    }
+                }}
+            >
                 <img
                     src={getAsset(images[activeImage])}
                     alt={alt}
@@ -67,7 +91,7 @@ const ProductImages = ({ images, alt }: ProductImagesProps) => {
                             onClick={() => handleImageChange(index)}
                             aria-label={`Ver imagen ${index + 1} de ${alt}`}
                             aria-pressed={activeImage === index}
-                            className={`w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-colors ${
+                            className={`w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-colors cursor-pointer ${
                                 activeImage === index
                                     ? "border-primary"
                                     : "border-transparent hover:border-border"
