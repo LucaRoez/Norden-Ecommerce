@@ -14,8 +14,9 @@ const Hero = () => {
 					Productos funcionales, estéticos y duraderos para tu hogar y oficina.
 				</h2>
 				<Link to="productos?categoria=todas-las-categorias"
-					className="absolute left-5 min-[656px]:left-0 mt-8 p-6 text-base lg:text-lg rounded-sm bg-surface text-primary
-						hover:bg-primary hover:text-surface active:ring-2 active:ring-focus/50 active:ring-offset-0 hover:cursor-pointer active:duration-0
+					className="absolute left-5 min-[656px]:left-0 mt-8 px-4 py-2 lg:px-6 lg:py-3 text-sm sm:text-base lg:text-lg
+						rounded-sm bg-surface text-primary hover:bg-primary hover:text-surface active:ring-2 active:ring-focus/50
+						active:ring-offset-0 hover:cursor-pointer active:duration-0
 					"
 				>
 					Ver Colección

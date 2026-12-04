@@ -154,7 +154,7 @@ const Products = () => {
                     <p className="text-center text-lg text-text-secondary">
                         {
                             query ? `No hay productos que coincidan con "${query}".`
-                                : "No hay productos disponibles en esta categoría."
+                                : "No hay productos disponibles con los filtros seleccionados."
                         }
                     </p>
                 </div>

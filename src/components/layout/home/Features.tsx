@@ -49,7 +49,7 @@ const FeaturedProducts = () => {
                     ]}
                     className="mx-4 lg:mx-8 relative"
                 >
-                    <CarouselContent className="h-full flex justify-between gap-4 ml-[.1rem]">
+                    <CarouselContent className="h-full gap-4 ml-[.1rem]">
                     {
                         featured.map((product) => {
                             const variant = product.variants[0] ?? null;
@@ -58,8 +58,8 @@ const FeaturedProducts = () => {
                                 <CarouselItem
                                     key={product.id}
                                     className="
-                                        basis-[calc(100%-.2rem)] sm:basis-[calc((100%-1.2rem)/2)] lg:basis-[calc((100%-3.1rem)/4)]
-                                        border border-border rounded-sm pl-0 bg-surface-raised
+                                        basis-[calc(100%-.2rem)] sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-3rem)/4)]
+                                        border border-border rounded-sm p-0 bg-surface-raised
                                     "
                                 >
                                     <div className="group block flex flex-col justify-between items-center h-full">
@@ -110,8 +110,8 @@ const FeaturedProducts = () => {
                     }
                     </CarouselContent>
 
-                    <CarouselPrevious className="absolute left-4 top-4" />
-                    <CarouselNext className="absolute right-4 top-4" />
+                    <CarouselPrevious className="absolute left-4 top-4 sm:size-10" />
+                    <CarouselNext className="absolute right-4 top-4 sm:size-10" />
                 </Carousel>
             </div>
         </section>

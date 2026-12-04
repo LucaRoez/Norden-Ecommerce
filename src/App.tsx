@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router";
 
 import NavBar from "@/components/layout/NavBar";
+import Footer from "@/components/layout/Footer";
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
 import ProductDetail from "@/pages/ProductDetail";
@@ -27,7 +28,11 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <footer></footer>
+      <Footer
+        email="contacto@tudominio.com"
+        whatsapp="595XXXXXXXXX"
+        instagram="https://instagram.com/tu_cuenta"
+      />
     </>
   )
 }

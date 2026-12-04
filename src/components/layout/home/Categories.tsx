@@ -29,13 +29,13 @@ const Categories = () => {
                     ]}
                     className="mx-4 lg:mx-8 relative"
                 >
-                    <CarouselContent className="h-full flex justify-between gap-4 ml-[.1rem]">
+                    <CarouselContent className="h-full gap-4 ml-[.1rem]">
                     {
                         categories.map((category) => (
                             <CarouselItem
                                 key={category.id}
                                 className="
-                                    basis-[calc(100%-.2rem)] sm:basis-[calc((100%-1.2rem)/2)] lg:basis-[calc((100%-3.1rem)/4)]
+                                    basis-[calc(100%-.2rem)] sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-3rem)/4)]
                                     border border-border rounded-sm pl-0 bg-surface-raised
                                 "
                             >
