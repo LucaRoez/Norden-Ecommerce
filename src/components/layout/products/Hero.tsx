@@ -22,7 +22,7 @@ const Hero = ({ category }: HeroProps) => {
 				</h2>
                 <div className="w-full flex items-start xs:pl-5 sm:pl-25">
 					<Link to="/">
-						<Button className="mt-8 p-5 text-base lg:text-lg lg:p-6 rounded-sm bg-surface text-primary
+						<Button className="mt-8 p-5 text-base lg:text-lg lg:p-6 rounded-none bg-surface text-primary
 							hover:bg-primary hover:text-surface active:ring-2 active:ring-focus/50 active:ring-offset-0
 						">
 							Volver Atrás

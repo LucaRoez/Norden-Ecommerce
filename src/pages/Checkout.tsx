@@ -61,7 +61,9 @@ const Checkout = () => {
                     Agregá productos antes de continuar con tu compra.
                 </p>
                 <Link to="/productos">
-                    <Button className="mt-6">Explorar productos</Button>
+                    <Button className="mt-6 rounded-none bg-primary text-surface hover:bg-button-secondary hover:text-text">
+                        Explorar productos
+                    </Button>
                 </Link>
             </section>
         );

@@ -49,7 +49,7 @@ const FeaturedProducts = () => {
                     ]}
                     className="mx-4 lg:mx-8 relative"
                 >
-                    <CarouselContent className="h-full gap-4 ml-[.1rem]">
+                    <CarouselContent className="h-full gap-4 mx-[.1rem]">
                     {
                         featured.map((product) => {
                             const variant = product.variants[0] ?? null;
@@ -59,7 +59,7 @@ const FeaturedProducts = () => {
                                     key={product.id}
                                     className="
                                         basis-[calc(100%-.2rem)] sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-3rem)/4)]
-                                        border border-border rounded-sm p-0 bg-surface-raised
+                                        border border-border rounded-sm p-0 bg-surface-raised last:mr-4
                                     "
                                 >
                                     <div className="group block flex flex-col justify-between items-center h-full">
@@ -96,9 +96,9 @@ const FeaturedProducts = () => {
                                                     if (!variant) return;
                                                     addItem(product.id, product.variants[0].id);
                                                 }} className="
-                                                    rounded-sm px-3 py-2 mt-2 text-sm lg:text-base bg-button-primary text-surface hover:bg-button-secondary
+                                                    rounded-none px-3 py-2 mt-2 text-sm lg:text-base bg-button-primary text-surface
                                                     transition-colors duration-400 hover:text-text active:text-surface active:duration-0
-                                                    hover:cursor-pointer
+                                                    hover:bg-button-secondary hover:cursor-pointer
                                             ">
                                                 Agregar al carrito
                                             </Button>

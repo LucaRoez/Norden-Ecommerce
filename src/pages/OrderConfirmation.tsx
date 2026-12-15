@@ -40,7 +40,7 @@ const OrderConfirmation = () => {
 
     return (
         <section className="container mx-auto max-w-3xl px-4 py-12">
-            <div className="mb-8 text-center bg-surface-alt p-6 rounded border border-border">
+            <div className="mb-8 text-center bg-surface-alt p-6 border border-border">
                 <h1 className="text-3xl md:text-4xl font-semibold">
                     ¡Pedido confirmado!
                 </h1>
@@ -54,7 +54,7 @@ const OrderConfirmation = () => {
                 </p>
             </div>
 
-            <div className="space-y-6 rounded border border-border p-6 bg-surface-raised">
+            <div className="space-y-6 border border-border p-6 bg-surface-raised">
                 <div>
                     <h2 className="mb-3 text-xl md:text-2xl font-semibold">
                         Productos
@@ -116,7 +116,7 @@ const OrderConfirmation = () => {
 
             <div className="mt-8 text-center md:text-lg">
                 <Link to="/productos">
-                    <Button className="w-full px-6 py-4 rounded-sm bg-primary text-surface sm:text-lg lg:text-xl lg:px-8 lg:py-5
+                    <Button className="w-full px-6 py-4 rounded-none bg-primary text-surface sm:text-lg lg:text-xl lg:px-8 lg:py-5
                         transition-all duration-400 hover:bg-button-secondary hover:text-text active:text-surface
                         active:bg-primary active:duration-0 hover:cursor-pointer active:font-semibold
                     ">Seguir comprando</Button>

@@ -75,7 +75,7 @@ const ProductSummary = ({ product, selectedVariant, onVariantChange, handleAddTo
                 <div className="w-full pl-5">
                     <img src={getAsset(product.image)} alt={product.name}
                         className="
-                            w-full h-full max-h-58 min-[640px]:max-h-40 min-[715px]:max-h-76 min-[1024px]:max-h-94 object-cover rounded-lg
+                            w-full h-full max-h-58 min-[640px]:max-h-40 min-[715px]:max-h-76 min-[1024px]:max-h-94 object-cover
                         "
                     />
                 </div>
@@ -96,7 +96,7 @@ const ProductSummary = ({ product, selectedVariant, onVariantChange, handleAddTo
                     onClick={() => {
                     handleAdd();
                 }} className="
-                    mt-2 w-full px-4 py-2 rounded-sm bg-primary text-surface sm:text-lg lg:text-xl
+                    mt-2 w-full px-4 py-2 rounded-none bg-primary text-surface sm:text-lg lg:text-xl
                     transition-colors duration-400 hover:bg-button-secondary hover:text-text
                     active:text-surface active:bg-primary active:duration-0 hover:cursor-pointer active:font-semibold
                 "

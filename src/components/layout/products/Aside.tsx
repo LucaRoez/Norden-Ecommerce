@@ -51,7 +51,7 @@ const ProductsAside = ({
                             value={selectedCategory}
                             onValueChange={(value) => onCategoryChange(Number(value))}
                         >
-                        <SelectTrigger id="catalog-category" className="w-[220px] [&_svg]:text-secondary-pale text-secondary-pale">
+                        <SelectTrigger id="catalog-category" className="w-[220px] rounded-none [&_svg]:text-secondary-pale text-secondary-pale">
                             <SelectValue>
                                 {selectedCategoryName}
                             </SelectValue>

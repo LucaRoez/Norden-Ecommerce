@@ -1,5 +1,7 @@
 import { getCategories } from "@/services/categoryServices";
 import { Link } from "react-router";
+import { FaWhatsapp, FaInstagram } from "react-icons/fa";
+import { SiGmail } from "react-icons/si";
 
 type FooterProps = {
     email?: string;
@@ -44,14 +46,6 @@ const Footer = ({ email, whatsapp, instagram }: FooterProps) => {
                         </h3>
 
                         <ul className="flex flex-col gap-3 text-sm text-[#D8D2C8]">
-                            <li>
-                                <Link
-                                    to="/productos"
-                                    className="transition-colors hover:text-secondary"
-                                >
-                                    Todos los productos
-                                </Link>
-                            </li>
 
                             {categories.map((category) => (
                                 <li key={category.slug}>
@@ -116,7 +110,8 @@ const Footer = ({ email, whatsapp, instagram }: FooterProps) => {
 
                         <ul className="flex flex-col gap-3 text-sm text-[#D8D2C8]">
                             {whatsapp && (
-                                <li>
+                                <li className="flex items-center">
+                                    <FaWhatsapp className="mr-2 size-5" />
                                     <a
                                         href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}
                                         target="_blank"
@@ -129,7 +124,8 @@ const Footer = ({ email, whatsapp, instagram }: FooterProps) => {
                             )}
 
                             {email && (
-                                <li>
+                                <li className="flex items-center">
+                                    <SiGmail className="mr-2 size-5" />
                                     <a
                                         href={`mailto:${email}`}
                                         className="transition-colors hover:text-secondary"
@@ -140,7 +136,8 @@ const Footer = ({ email, whatsapp, instagram }: FooterProps) => {
                             )}
 
                             {instagram && (
-                                <li>
+                                <li className="flex items-center">
+                                    <FaInstagram className="mr-2 size-5" />
                                     <a
                                         href={instagram}
                                         target="_blank"

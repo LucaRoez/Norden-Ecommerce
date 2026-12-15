@@ -57,7 +57,7 @@ const CartItem = ({ cartItem, product, variant, onRemove, onUpdateQuantity }: Ca
 
     return (
         <Card className="
-            gap-0 py-0 h-120 sm:h-90 text-text sm:my-5 grid grid-cols-1 sm:grid-cols-2
+            rounded-none gap-0 py-0 h-120 sm:h-90 text-text sm:my-5 grid grid-cols-1 sm:grid-cols-2
             grid-rows-[40%_minmax(0,20%)_minmax(0,30%)_10%] sm:grid-rows-[auto_auto_auto]
         ">
             <div className="w-full min-h-0 sm:row-span-2">
@@ -105,7 +105,7 @@ const CartItem = ({ cartItem, product, variant, onRemove, onUpdateQuantity }: Ca
                                 maxStock={variant.stock}
                             />
                         </div>
-                        <Button variant="ghost" size="icon" aria-label="Eliminar producto"
+                        <Button variant="ghost" size="icon" aria-label="Eliminar producto" className="rounded-none"
                             disabled={status !== "ready"} onClick={() => {handleRemove()}}
                             >
                             <Trash2 className="size-5 md:size-6" />
@@ -126,7 +126,7 @@ const CartItem = ({ cartItem, product, variant, onRemove, onUpdateQuantity }: Ca
                 <Button onClick={() => {handleUpdateQuantity()}}
                     disabled={status !== "ready" || quantity === cartItem.quantity} aria-label="Confirmar Cambios"
                     className="
-                        mt-2 w-full px-4 py-2 rounded-sm bg-primary text-surface sm:text-lg lg:text-xl
+                        mt-2 w-full px-4 py-2 rounded-none bg-primary text-surface sm:text-lg lg:text-xl
                         whitespace-nowrap overflow-hidden ml-auto sm:w-[90%] sm:hover:w-full
                         transition-all duration-400 ease-out hover:bg-button-secondary hover:text-text
                         active:text-surface active:bg-primary active:duration-0 hover:cursor-pointer active:font-semibold

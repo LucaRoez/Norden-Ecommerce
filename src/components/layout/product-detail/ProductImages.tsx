@@ -52,11 +52,11 @@ const ProductImages = ({ images, alt }: ProductImagesProps) => {
     
     return (
         <div className="
-            overflow-hidden rounded-xl p-5 pt-0 gap-5
+            overflow-hidden p-5 pt-0 gap-5
             grid grid-cols-1 xl:grid-cols-[5rem_1fr] xl:items-start
         ">
             <div
-                className={`overflow-hidden rounded-xl h-96 md:h-[500px] xl:h-[600px] ${
+                className={`overflow-hidden h-96 md:h-[500px] xl:h-[600px] ${
                     zoom ? "cursor-zoom-out" : "cursor-zoom-in"
                 }`}
                 onClick={handleZoomClick}
@@ -91,7 +91,7 @@ const ProductImages = ({ images, alt }: ProductImagesProps) => {
                             onClick={() => handleImageChange(index)}
                             aria-label={`Ver imagen ${index + 1} de ${alt}`}
                             aria-pressed={activeImage === index}
-                            className={`w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-colors cursor-pointer ${
+                            className={`w-20 shrink-0 overflow-hidden border-2 transition-colors cursor-pointer ${
                                 activeImage === index
                                     ? "border-primary"
                                     : "border-transparent hover:border-border"

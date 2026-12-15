@@ -62,7 +62,7 @@ const ProductCard = ({ product, query }: ProductCardProps) => {
     return (
         <article className="min-w-0 w-full">
             <Card className="
-                p-0 overflow-hidden bg-background group h-[25rem] min-w-0 min-h-0 w-full
+                p-0 overflow-hidden bg-background group h-[25rem] min-w-0 min-h-0 w-full rounded-none
                 grid grid-cols-1 grid-rows-[12rem_minmax(4rem,1fr)_minmax(3rem,1fr)_3rem] gap-2
             ">
                 <Link to={`/productos/${product.id}`} onClick={handleProductClick} className="contents">
@@ -104,7 +104,7 @@ const ProductCard = ({ product, query }: ProductCardProps) => {
                         disabled={status !== "ready"}
                         onClick={handleAdd}
                         className="
-                            w-[70%] transition-colors duration-400 rounded-sm bg-button-primary text-surface
+                            w-[70%] transition-colors duration-400 rounded-none bg-button-primary text-surface
                             hover:bg-button-secondary hover:text-text active:text-surface active:duration-0
                             hover:cursor-pointer px-2 sm:px-4 lg:px-5 min-[480px]:w-[90%] min-[560px]:w-[70%]
                             min-[768px]:w-[90%] min-[864px]:w-[70%] min-[1024px]:w-[90%] min-[1368px]:w-[70%]

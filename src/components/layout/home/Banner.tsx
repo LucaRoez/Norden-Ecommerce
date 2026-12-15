@@ -42,7 +42,7 @@ const Banner = () => {
                     href={banner.buttonLink}
                     onClick={() => registerBannerEvent(banner.id, "click")}
                     className="
-                        mt-6 inline-block rounded-sm bg-primary px-4 py-2 lg:px-6 lg:py-3 text-sm sm:text-base lg:text-lg
+                        mt-6 inline-block bg-primary px-4 py-2 lg:px-6 lg:py-3 text-sm sm:text-base lg:text-lg
                         text-surface transition-colors duration-300 hover:bg-surface hover:text-primary active:ring-3
                         active:ring-focus/60 active:ring-offset-0 hover:cursor-pointer active:duration-0
                     "

@@ -263,7 +263,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                         autoComplete="name"
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? "name-error" : undefined}
-                        className="mt-1 w-full rounded border border-border bg-surface px-3 py-2"
+                        className="mt-1 w-full border border-border bg-surface px-3 py-2"
                     />
                     {renderFieldError("name")}
                 </div>
@@ -281,7 +281,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                         autoComplete="email"
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? "email-error" : undefined}
-                        className="mt-1 w-full rounded border border-border bg-surface px-3 py-2"
+                        className="mt-1 w-full border border-border bg-surface px-3 py-2"
                     />
                     {renderFieldError("email")}
                 </div>
@@ -301,7 +301,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                         aria-describedby={errors.phone ? "phone-error" : undefined}
                         minLength={7}
                         maxLength={20}
-                        className="mt-1 w-full rounded border border-border bg-surface px-3 py-2"
+                        className="mt-1 w-full border border-border bg-surface px-3 py-2"
                     />
                     {renderFieldError("phone")}
                 </div>
@@ -318,7 +318,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                         autoComplete="street-address"
                         aria-invalid={Boolean(errors.address)}
                         aria-describedby={errors.address ? "address-error" : undefined}
-                        className="mt-1 w-full rounded border border-border bg-surface px-3 py-2"
+                        className="mt-1 w-full border border-border bg-surface px-3 py-2"
                     />
                     {renderFieldError("address")}
                 </div>
@@ -335,7 +335,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                         autoComplete="address-level2"
                         aria-invalid={Boolean(errors.city)}
                         aria-describedby={errors.city ? "city-error" : undefined}
-                        className="mt-1 w-full rounded border border-border bg-surface px-3 py-2"
+                        className="mt-1 w-full border border-border bg-surface px-3 py-2"
                     />
                     {renderFieldError("city")}
                 </div>
@@ -349,7 +349,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                         <label
                             key={option.id}
                             className={`
-                                flex md:text-lg cursor-pointer items-start gap-3 rounded border p-4 transition-colors ${
+                                flex md:text-lg cursor-pointer items-start gap-3 border p-4 transition-colors ${
                                     selectedShipping.id === option.id
                                         ? "border-primary bg-surface-alt"
                                         : "border-border"
@@ -394,7 +394,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                 )
             }
             <Button type="submit" disabled={isSubmitting}
-                className="w-full px-6 py-4 rounded-sm bg-primary text-surface sm:text-lg lg:text-xl lg:px-8 lg:py-5
+                className="w-full px-6 py-4 rounded-none bg-primary text-surface sm:text-lg lg:text-xl lg:px-8 lg:py-5
                     transition-all duration-400 hover:bg-button-secondary hover:text-text active:text-surface
                     active:bg-primary active:duration-0 hover:cursor-pointer active:font-semibold
                 "

@@ -26,14 +26,26 @@ const ProductDescription = ({ product }: { product: Product }) => {
     return (
         <div className="p-5">
             <Tabs defaultValue="features" className="w-full">
-                <TabsList className="w-full text-center py-6 sm:py-7 lg:py-8 mb-0 md:mb-2 lg:mb-4">
-                    <TabsTrigger value="features" className="flex-1 px-0 text-base sm:text-lg lg:text-xl hover:cursor-pointer">
+                <TabsList className="w-full rounded-none text-center sm:py-7 lg:py-8 mb-0 md:mb-2 lg:mb-4">
+                    <TabsTrigger value="features"
+                        className="
+                            flex-1 px-0 py-6 rounded-none text-base sm:text-lg lg:text-xl hover:cursor-pointer
+                        "
+                    >
                         Descripción
                     </TabsTrigger>
-                    <TabsTrigger value="specifications" className="flex-1 px-0 sm:text-base lg:text-lg hover:cursor-pointer">
+                    <TabsTrigger value="specifications"
+                        className="
+                            flex-1 px-0 py-6 rounded-none sm:text-base lg:text-lg hover:cursor-pointer
+                        "
+                    >
                         Características
                     </TabsTrigger>
-                    <TabsTrigger value="shipping" className="flex-1 px-0 sm:text-base lg:text-lg hover:cursor-pointer">
+                    <TabsTrigger value="shipping"
+                        className="
+                            flex-1 px-0 py-6 rounded-none sm:text-base lg:text-lg hover:cursor-pointer
+                        "
+                    >
                         Envío
                     </TabsTrigger>
                 </TabsList>

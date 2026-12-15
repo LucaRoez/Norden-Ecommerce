@@ -190,7 +190,7 @@ const Products = () => {
                                 value={sortOrder}
                                 onValueChange={(value) => setSortOrder(value as SortOrder)}
                             >
-                                <SelectTrigger id="catalog-sort" className="w-[220px] text-sm md:text-base">
+                                <SelectTrigger id="catalog-sort" className="w-[220px] rounded-none text-sm md:text-base">
                                     <SelectValue>
                                         {sortLabels[sortOrder]}
                                     </SelectValue>

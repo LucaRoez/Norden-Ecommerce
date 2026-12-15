@@ -30,7 +30,7 @@ const QuantitySelector = ({
             </div>
 
             <div className="
-                flex items-center w-fit border border-border rounded-lg
+                flex items-center w-fit border border-border
                 text-sm sm:text-base lg:text-lg
             ">
                 <button
