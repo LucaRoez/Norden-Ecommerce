@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router";
+import contact from "@/data/contact-info.json";
 
 import NavBar from "@/components/layout/NavBar";
 import Footer from "@/components/layout/Footer";
@@ -11,6 +12,8 @@ import Checkout from "@/pages/Checkout";
 import OrderConfirmation from "@/pages/OrderConfirmation";
 import AboutUs from "@/pages/AboutUs";
 import Shipping from "@/pages/Shipping";
+import Returns from "@/pages/Returns";
+import Contact from "@/pages/Contact";
 
 function App() {
   return (
@@ -34,13 +37,25 @@ function App() {
           <Route path="/envios" element={<Shipping />} />
           <Route path="/envio" element={<Shipping />} />
           <Route path="/envios-y-entregas" element={<Shipping />} />
+          <Route path="/devoluciones" element={<Returns />} />
+          <Route path="/cambios-y-devoluciones" element={<Returns />} />
+          <Route path="/contacto" element={<Contact
+            email={contact.email}
+            whatsapp={contact.whatsapp}
+            instagram={contact.instagram}
+          />} />
+          <Route path="/contact" element={<Contact
+            email={contact.email}
+            whatsapp={contact.whatsapp}
+            instagram={contact.instagram}
+          />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer
-        email="luca.ezequiel.rodriguez@gmail.com"
-        whatsapp="595994740466"
-        instagram="https://instagram.com/tu_cuenta"
+        email={contact.email}
+        whatsapp={contact.whatsapp}
+        instagram={contact.instagram}
       />
     </>
   )

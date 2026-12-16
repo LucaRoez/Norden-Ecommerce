@@ -40,10 +40,10 @@ const ProductDetail = () => {
     return (
         <article className="bg-surface">
             <section className="grid grid-rows-[3rem_1fr]">
-                <div className="flex justify-center items-center">
+                <section className="flex justify-center items-center">
                     <ProductBreadcrumb productName={product.name} categoryName={category.name} categorySlug={category.slug} />
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2">
+                </section>
+                <section className="grid grid-cols-1 sm:grid-cols-2">
                     <ProductImages
                         images={productImages}
                         alt={
@@ -58,7 +58,7 @@ const ProductDetail = () => {
                         onVariantChange={setSelectedVariantID}
                         handleAddToCart={addItem}
                     />
-                </div>
+                </section>
             </section>
             <section>
                 <ProductDescription product={product} />

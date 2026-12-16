@@ -51,7 +51,7 @@ const faqs = [
 
 export default function Shipping() {
   return (
-    <main className="bg-background text-text">
+    <section className="bg-background text-text">
 
       {/* HERO */}
       <section className="grid md:grid-cols-2 min-h-[480px]">
@@ -211,6 +211,6 @@ export default function Shipping() {
         </a>
       </section>
 
-    </main>
+    </section>
   );
 }

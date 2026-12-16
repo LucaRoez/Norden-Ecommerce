@@ -1,7 +1,7 @@
 
 export default function AboutUs() {
   return (
-    <main className="bg-background text-text">
+    <section className="bg-background text-text">
 
       {/* HERO */}
       <section className="grid lg:grid-cols-2 min-h-[580px]">
@@ -172,15 +172,17 @@ export default function AboutUs() {
 
         <a
           href="/products"
-          className="inline-block mt-10 px-9 py-4
-          border border-text-inverse text-xs uppercase
-          tracking-[0.2em] hover:bg-background
-          hover:text-primary-hover transition-colors"
+          className="
+            inline-block mt-10 px-9 py-4
+            border border-text-inverse text-xs uppercase
+            tracking-[0.2em] hover:bg-background
+            hover:text-primary-hover transition-colors
+          "
         >
           Descubrir Norden
         </a>
       </section>
 
-    </main>
+    </section>
   );
 }

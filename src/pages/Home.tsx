@@ -7,13 +7,13 @@ import FeaturedProducts from '../components/layout/home/Features.tsx';
 
 const Home = () => {
     return (
-        <div>
+        <section>
             <Hero />
             <TrustBar />
             <Categories />
             <Banner />
             <FeaturedProducts />
-        </div>
+        </section>
     );
 };
 

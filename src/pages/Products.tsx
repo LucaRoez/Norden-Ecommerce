@@ -150,21 +150,21 @@ const Products = () => {
     const renderProducts = () => {
         if (filteredProducts.length === 0) {
             return (
-                <div className="flex flex-col items-center justify-center gap-4 py-12">
+                <section className="flex flex-col items-center justify-center gap-4 py-12">
                     <p className="text-center text-lg text-text-secondary">
                         {
                             query ? `No hay productos que coincidan con "${query}".`
                                 : "No hay productos disponibles con los filtros seleccionados."
                         }
                     </p>
-                </div>
+                </section>
             )
         }
         return <ProductGrid products={sortedProducts} query={query} />;
     }
 
     return (
-        <div className="bg-surface">
+        <section className="bg-surface">
             <Hero category={category} />
             <section className="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)]">
                 <Aside
@@ -211,7 +211,7 @@ const Products = () => {
                     {renderProducts()}
                 </section>
             </section>
-        </div>
+        </section>
     )
 }
 
