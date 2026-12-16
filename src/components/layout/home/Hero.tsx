@@ -19,7 +19,7 @@ const Hero = () => {
 					className="
 						absolute left-5 min-[656px]:left-0 mt-8 px-4 py-2 lg:px-6 lg:py-3 text-sm sm:text-base lg:text-lg
 						bg-surface text-primary hover:bg-primary hover:text-surface active:ring-2 active:ring-focus/50
-						active:ring-offset-0 hover:cursor-pointer active:duration-0
+						duration-300 active:ring-offset-0 hover:cursor-pointer active:duration-0
 					"
 				>
 					Ver Colección
