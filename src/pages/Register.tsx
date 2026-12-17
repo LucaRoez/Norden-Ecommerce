@@ -129,7 +129,10 @@ export default function Register() {
                     ¿Ya tenés una cuenta?{" "}
                     <Link
                         to="/iniciar-sesion"
-                        className="font-medium text-secondary underline underline-offset-4 hover:opacity-70 active:font-semibold active:text-secondary-light"
+                        className="
+                            font-medium text-secondary underline underline-offset-4
+                            hover:opacity-70 active:font-semibold active:text-secondary-light
+                        "
                     >
                         Iniciá sesión
                     </Link>

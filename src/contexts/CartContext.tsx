@@ -1,18 +1,23 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useState, useCallback } from "react";
 import type { ReactNode } from "react";
 
 import type { Cart as CartData } from "@/interfaces/cart";
 import { AppError } from "@/errors/AppError";
+import { useAuth } from "@/hooks/useAuth";
 
 import {
+    CART_STORAGE_KEY,
+    getUserCartStorageKey,
     getCart,
     addItem as addCartItem,
     removeItem as removeCartItem,
     updateQuantity as updateCartQuantity,
     clearCart as clearCartService,
+    mergeGuestCartIntoUserCart
 } from "@/services/cartServices";
 
 type CartStatus = "loading" | "ready" | "error";
+
 interface CartContextValue {
     cart: CartData;
     count: number;
@@ -27,34 +32,39 @@ interface CartContextValue {
 
 export const CartContext = createContext<CartContextValue | undefined>(undefined);
 
-
-
 export const CartProvider = ({ children }: { children: ReactNode }) => {
+    const { user } = useAuth();
+
+    const storageKey = user?.id
+        ? getUserCartStorageKey(user.id)
+        : CART_STORAGE_KEY;
+
     const [cart, setCart] = useState<CartData>({
         items: [],
         updatedAt: new Date().toISOString(),
     });
+
     // variables para controlar un posible error al iniciar
     const [status, setStatus] = useState<CartStatus>("loading");
     const [initializationError, setInitializationError] =
         useState<AppError | null>(null);
 
-    // operación vinculada a este posible error de conexión inicial
-    const ensureCartReady = (): void => {
-        if (status !== "ready") {
-            throw new AppError(
-                "CART_NOT_READY",
-                "El carrito todavía no está disponible."
-            );
-        }
-    };
-    const refreshCart = () => {
+    // estado para la carga de la clave de almacenamiento correspondiente
+    const [loadedStorageKey, setLoadedStorageKey] = useState<string | null>(null);
+
+    const refreshCart = useCallback(() => {
+        setStatus('loading');
+
         try {
-            const storedCart = getCart();
+            const storedCart = user?.id
+                ? mergeGuestCartIntoUserCart(user.id) 
+                : getCart(storageKey);
 
             setCart(storedCart);
+            setLoadedStorageKey(storageKey);
             setInitializationError(null);
             setStatus("ready");
+
         } catch (error) {
             const appError = error instanceof AppError
                 ? error
@@ -67,10 +77,21 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
             setInitializationError(appError);
             setStatus("error");
         }
-    };
+    }, [storageKey, user?.id]);
+
     useEffect(() => {
         refreshCart();
-    }, []);
+    }, [refreshCart]);
+
+    // operación vinculada a un posible error de conexión inicial
+    const ensureCartReady = (): void => {
+        if (status !== "ready" || loadedStorageKey !== storageKey) {
+            throw new AppError(
+                "CART_NOT_READY",
+                "El carrito todavía no está disponible."
+            );
+        }
+    };
 
     const count = cart.items.reduce(
         (total, item) => total + item.quantity,
@@ -83,12 +104,12 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         quantity: number = 1
     ) => {
         ensureCartReady();
-        setCart(addCartItem(productId, variantId, quantity));
+        setCart(addCartItem(productId, variantId, quantity, storageKey));
     };
 
     const removeItem = (productId: string, variantId: string) => {
         ensureCartReady();
-        setCart(removeCartItem(productId, variantId));
+        setCart(removeCartItem(productId, variantId, storageKey));
     };
 
     const updateQuantity = (
@@ -97,12 +118,12 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         quantity: number
     ) => {
         ensureCartReady();
-        setCart(updateCartQuantity(productId, variantId, quantity));
+        setCart(updateCartQuantity(productId, variantId, quantity, storageKey));
     };
 
     const clearCart = () => {
         ensureCartReady();
-        setCart(clearCartService());
+        setCart(clearCartService(storageKey));
     };
 
     return (

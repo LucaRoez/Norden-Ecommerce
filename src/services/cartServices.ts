@@ -4,7 +4,9 @@ import type { Cart, CartItem } from "@/interfaces/cart";
 import type { Product } from "@/interfaces/product";
 import { AppError } from "@/errors/AppError";
 
-export const CART_STORAGE_KEY = "norden-cart";
+export const CART_STORAGE_KEY = "norden_guest_cart";
+export const getUserCartStorageKey = (userId: string): string =>
+    `norden_user_cart_${userId}`;
 
 // Funciones privadas
 // start
@@ -40,14 +42,14 @@ const getVariantStock = (
     return variant.stock;
 };
 // Persistir carrito
-const saveCart = (cart: Cart): void => {
+const saveCart = (cart: Cart, storageKey: string): void => {
     const updatedCart: Cart = {
         ...cart,
         updatedAt: new Date().toISOString(),
     };
 
     try {
-        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updatedCart));
+        localStorage.setItem(storageKey, JSON.stringify(updatedCart));
     } catch (error) {
         throw new AppError(
             "STORAGE_WRITE_ERROR",
@@ -105,11 +107,11 @@ const isCart = (value: unknown): value is Cart => {
 };
 
 // Recuperar carrito
-export const getCart = (): Cart => {
+export const getCart = (storageKey: string = CART_STORAGE_KEY): Cart => {
     let storedCart: string | null;
 
     try {
-        storedCart = localStorage.getItem(CART_STORAGE_KEY);
+        storedCart = localStorage.getItem(storageKey);
     } catch (error) {
         throw new AppError(
             "STORAGE_READ_ERROR",
@@ -148,9 +150,10 @@ export const getCart = (): Cart => {
 export const addItem = (
     productId: string,
     variantId: string,
-    quantity: number = 1
+    quantity: number = 1,
+    storageKey: string = CART_STORAGE_KEY
 ): Cart => {
-    const cart = getCart();
+    const cart = getCart(storageKey);
     const maxStock = getVariantStock(productId, variantId);
 
     const existingItem = cart.items.find(
@@ -174,23 +177,24 @@ export const addItem = (
         });
     }
 
-    saveCart(cart);
+    saveCart(cart, storageKey);
     return cart;
 };
 
 // Eliminar producto
 export const removeItem = (
     productId: string,
-    variantId: string
+    variantId: string,
+    storageKey: string = CART_STORAGE_KEY
 ): Cart => {
-    const cart = getCart();
+    const cart = getCart(storageKey);
 
     cart.items = cart.items.filter(
         item => !(item.productId === productId &&
                   item.variantId === variantId)
     );
 
-    saveCart(cart);
+    saveCart(cart, storageKey);
     return cart;
 };
 
@@ -198,9 +202,10 @@ export const removeItem = (
 export const updateQuantity = (
     productId: string,
     variantId: string,
-    quantity: number
+    quantity: number,
+    storageKey: string = CART_STORAGE_KEY
 ): Cart => {
-    const cart = getCart();
+    const cart = getCart(storageKey);
     const maxStock = getVariantStock(productId, variantId);
 
     validateQuantity(quantity, maxStock);
@@ -218,21 +223,21 @@ export const updateQuantity = (
     }
     item.quantity = quantity;
 
-    saveCart(cart);
+    saveCart(cart, storageKey);
     return cart;
 };
 
 // Vaciar carrito
-export const clearCart = (): Cart => {
+export const clearCart = (storageKey: string = CART_STORAGE_KEY): Cart => {
     const cart = createEmptyCart();
 
-    saveCart(cart);
+    saveCart(cart, storageKey);
     return cart;
 };
 
 // Obtener cantidad total de unidades
-export const getCartCount = (): number => {
-    const cart = getCart();
+export const getCartCount = (storageKey: string = CART_STORAGE_KEY): number => {
+    const cart = getCart(storageKey);
 
     return cart.items.reduce(
         (total, item) => total + item.quantity,
@@ -241,8 +246,8 @@ export const getCartCount = (): number => {
 };
 
 // Calcular subtotal
-export const getCartSubtotal = (products: Product[]): number => {
-    const cart = getCart();
+export const getCartSubtotal = (products: Product[], storageKey: string = CART_STORAGE_KEY): number => {
+    const cart = getCart(storageKey);
 
     return cart.items.reduce((total, item) => {
         const product = products.find(
@@ -259,4 +264,51 @@ export const getCartSubtotal = (products: Product[]): number => {
 
         return total + product.price * item.quantity;
     }, 0);
+};
+
+// combinar carrito de visitante con el de usuario archivado
+export const mergeGuestCartIntoUserCart = (userId: string): Cart => {
+    const userStorageKey = getUserCartStorageKey(userId);
+
+    const guestCart = getCart(CART_STORAGE_KEY);
+    const userCart = getCart(userStorageKey);
+
+    for (const guestItem of guestCart.items) {
+        const existingItem = userCart.items.find(
+            item =>
+                item.productId === guestItem.productId &&
+                item.variantId === guestItem.variantId
+        );
+
+        const maxStock = getVariantStock(
+            guestItem.productId,
+            guestItem.variantId
+        );
+
+        if (existingItem) {
+            existingItem.quantity = Math.min(
+                existingItem.quantity + guestItem.quantity,
+                maxStock
+            );
+        } else {
+            userCart.items.push({
+                ...guestItem,
+                quantity: Math.min(guestItem.quantity, maxStock),
+            });
+        }
+    }
+
+    saveCart(userCart, userStorageKey);
+
+    try {
+        localStorage.removeItem(CART_STORAGE_KEY);
+    } catch (error) {
+        throw new AppError(
+            "STORAGE_WRITE_ERROR",
+            "No se pudo reiniciar el carrito del visitante.",
+            { cause: error }
+        );
+    }
+
+    return userCart;
 };
