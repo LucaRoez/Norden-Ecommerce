@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { Link, useSearchParams, useNavigate } from "react-router";
+
 import {
   Menu,
   Search,
@@ -6,7 +8,6 @@ import {
   ShoppingCart,
   Zap
 } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -16,17 +17,27 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Link, useSearchParams } from "react-router";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 import { getCategories } from "@/services/categoryServices";
 import { useCart } from "@/hooks/useCart";
+import { useAuth } from "@/hooks/useAuth";
 
 const categories = getCategories();
 
 export default function Navbar() {
+    const { user, isAuthenticated, logout } = useAuth();
     const { count, status } = useCart();
+    
     const [search, setSearch] = useState("");
     const [searchParams, setSearchParams] = useSearchParams();
+    const navigate = useNavigate();
 
     const [isVisible, setIsVisible] = useState(true);
     const [isAtTop, setIsAtTop] = useState(true);
@@ -82,21 +93,13 @@ export default function Navbar() {
         event.preventDefault();
         const query = search.trim();
 
-        setSearchParams(prev => {
-            const next = new URLSearchParams(prev);
+        if (!query) return;
 
-            if (query) {
-                next.set("q", query);
-            } else {
-                next.delete("q");
-            }
-
-            return next;
-        });
+        navigate(`/productos?buscar=${encodeURIComponent(query)}`);
     }
     // reinicio si se borra la query (del URL)
     useEffect(() => {
-        setSearch(searchParams.get("q") ?? "");
+        setSearch(searchParams.get("buscar") ?? "");
     }, [searchParams]);
 
     return (
@@ -113,7 +116,9 @@ export default function Navbar() {
                                 render={                                    
                                     <Button
                                         size="icon"
-                                        className="shrink-0 text-secondary hover:bg-surface/20 hover:text-primary lg:hidden size-10"
+                                        className="
+                                            shrink-0 text-secondary hover:bg-surface/20 hover:text-primary lg:hidden size-10
+                                        "
                                         aria-label="Abrir menú"
                                     >
                                         <Menu className="size-5" />
@@ -135,8 +140,13 @@ export default function Navbar() {
                                     {categories.map((category) => (
                                         <Link
                                             key={category.id}
-                                            to={`/productos?categoria=${category.slug}${searchParams.get("q") ? `&q=${encodeURIComponent(searchParams.get("q")!)}` : ""}`}
-                                            className="border-b border-surface/10 px-2 py-4 text-sm transition-colors hover:text-secondary"
+                                            to={
+                                                `/productos?categoria=${category.slug}${searchParams.get("q") ?
+                                                `&q=${encodeURIComponent(searchParams.get("q")!)}` : ""}`
+                                            }
+                                            className="
+                                                border-b border-surface/10 px-2 py-4 text-sm transition-colors hover:text-secondary
+                                            "
                                         >
                                             {category.name}
                                         </Link>
@@ -185,14 +195,17 @@ export default function Navbar() {
                                     if (!value) {
                                         setSearchParams(prev => {
                                             const next = new URLSearchParams(prev);
-                                            next.delete("q");
+                                            next.delete("buscar");
                                             return next;
                                         });
                                     }
                                 }}
                                 placeholder="Buscar productos, marcas..."
                                 aria-label="Buscar productos"
-                                className="border-border bg-surface/10 pr-12 text-text placeholder:text-text-muted/70 focus-visible:border-border focus-visible:ring-focus/30"
+                                className="
+                                    border-border bg-surface/10 pr-12 text-text placeholder:text-text-muted/70
+                                    focus-visible:border-border focus-visible:ring-focus/30
+                                "
                             />
 
                             <Button
@@ -200,7 +213,9 @@ export default function Navbar() {
                                 variant="ghost"
                                 size="icon"
                                 aria-label="Buscar"
-                                className="absolute right-1 top-1/2 -translate-y-1/2 text-text-subtle hover:bg-surface/20 hover:primary-hover"
+                                className="
+                                    absolute right-1 top-1/2 -translate-y-1/2 text-text-subtle hover:bg-surface/20 hover:primary-hover
+                                "
                             >
                                 <Search className="size-5" />
                             </Button>
@@ -209,33 +224,82 @@ export default function Navbar() {
 
                     {/* Botones de acción */}
                     <div className="ml-auto flex shrink-0 items-center gap-2">
-                        <Link to="/cuenta" className="">
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                aria-label="Mi cuenta"
-                                className="hidden text-secondary hover:bg-surface/20 hover:button-primary-hover sm:inline-flex"
+                        <DropdownMenu>
+                            <DropdownMenuTrigger
+                                aria-label="Opciones de usuario"
+                                className="
+                                    inline-flex size-8 items-center justify-center rounded-full text-secondary
+                                    transition-colors hover:bg-primary/10 active:bg-primary/50 active:text-surface-raised
+                                    data-[popup-open]:bg-primary/30 data-[popup-open]:text-accent-dark
+                                "
                             >
                                 <UserRound className="size-5" />
-                            </Button>
-                        </Link>
+                            </DropdownMenuTrigger>
 
-                        <Link to="/carrito" className="">
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                aria-label="Carrito de compras"
-                                className="relative text-secondary hover:bg-surface/20 hover:button-primary-hover"
-                            >
-                                <ShoppingCart className="size-5" />
-                                    {
-                                        status === "ready" && count > 0 && (
-                                            <span className="absolute -right-0.5 -top-0.5 flex size-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-secondary">
-                                                { count }
-                                            </span>
-                                        )
-                                    }
-                            </Button>
+                            <DropdownMenuContent align="end" className="w-48 rounded-none">
+                                {isAuthenticated ? (
+                                    <>
+                                        <div className="px-2 py-2">
+                                            <p className="text-sm font-medium text-secondary">
+                                                Hola, {user?.name}
+                                            </p>
+                                            <p className="truncate text-xs text-muted-foreground">
+                                                {user?.email}
+                                            </p>
+                                        </div>
+
+                                        <DropdownMenuSeparator />
+
+                                        <DropdownMenuItem className="rounded-none active:text-secondary-light"
+                                            onClick={() => navigate("/cuenta")}
+                                        >
+                                            Mi cuenta
+                                        </DropdownMenuItem>
+
+                                        <DropdownMenuSeparator />
+
+                                        <DropdownMenuItem className="rounded-none active:text-secondary-light"
+                                            onClick={logout}
+                                        >
+                                            Cerrar sesión
+                                        </DropdownMenuItem>
+                                    </>
+                                ) : (
+                                    <>
+                                        <DropdownMenuItem className="rounded-none active:text-secondary-light"
+                                            onClick={() => navigate("/iniciar-sesion")}
+                                        >
+                                            Iniciar sesión
+                                        </DropdownMenuItem>
+
+                                        <DropdownMenuItem className="rounded-none active:text-secondary-light"
+                                            onClick={() => navigate("/registro")}
+                                        >
+                                            Crear una cuenta
+                                        </DropdownMenuItem>
+                                    </>
+                                )}
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+
+                        <Link to="/carrito"
+                            aria-label="Carrito de compras"
+                            className="
+                                relative inline-flex items-center justify-center size-8 rounded-full text-secondary
+                                transition-colors hover:bg-primary/10 active:bg-primary/30 active:text-accent-dark
+                            "
+                        >
+                            <ShoppingCart className="size-5" />
+                                {
+                                    status === "ready" && count > 0 && (
+                                        <span className="
+                                            absolute -right-1 -top-1 flex size-4 items-center justify-center
+                                            rounded-full bg-primary text-[10px] font-bold text-secondary
+                                        ">
+                                            { count }
+                                        </span>
+                                    )
+                                }
                         </Link>
                     </div>
                 </div>
@@ -253,14 +317,15 @@ export default function Navbar() {
                                 if (!value) {
                                     setSearchParams(prev => {
                                         const next = new URLSearchParams(prev);
-                                        next.delete("q");
+                                        next.delete("buscar");
                                         return next;
                                     });
                                 }
                             }}
                             placeholder="Buscar productos, marcas..."
                             aria-label="Buscar productos"
-                            className="h-11 border-border-soft/50 bg-surface/10 pr-12 text-text placeholder:text-text-muted/70
+                            className="
+                                h-11 border-border-soft/50 bg-surface/10 pr-12 text-text placeholder:text-text-muted/70
                                 focus-visible:border-border focus-visible:ring-focus/30
                             "
                         />
@@ -270,7 +335,10 @@ export default function Navbar() {
                             variant="ghost"
                             size="icon"
                             aria-label="Buscar"
-                            className="absolute right-1 top-1/2 -translate-y-1/2 text-text-muted hover:bg-surface/20 hover:text-text-secondary"
+                            className="
+                                absolute right-1 top-1/2 -translate-y-1/2 text-text-muted
+                                hover:bg-surface/20 hover:text-text-secondary
+                            "
                         >
                             <Search className="size-5" />
                         </Button>

@@ -38,7 +38,7 @@ const sortLabels: Record<SortOrder, string> = {
 
 const Products = () => {
     const [searchParams, setSearchParams] = useSearchParams();
-    const query = searchParams.get("q")?.trim() ?? "";
+    const query = searchParams.get("buscar")?.trim() ?? "";
     const [sortOrder, setSortOrder] = useState<SortOrder>("relevance");
     
     // buscador inicial de la Categoría

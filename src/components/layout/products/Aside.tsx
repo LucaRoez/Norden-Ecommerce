@@ -57,11 +57,15 @@ const ProductsAside = ({
                             </SelectValue>
                         </SelectTrigger>
                             {
-                                <SelectContent>
+                                <SelectContent className="
+                                    rounded-none bg-secondary-dark text-secondary-light [&_item]:text-secondary-light
+                                    [&_item]:hover:bg-primary/50 [&_item]:hover:text-secondary-light [&_item]:active:bg-primary/70
+                                    [&_item]:active:text-secondary-light transition-all duration-300
+                                ">
                                     {
                                         categories.map((category) => {
                                             return (                                                
-                                                <SelectItem key={category.id} value={category.id} className="text-primary px-3 pt-2">{category.name}</SelectItem>
+                                                <SelectItem key={category.id} value={category.id} className="px-3 pt-2">{category.name}</SelectItem>
                                             )
                                         })
                                     }

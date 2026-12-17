@@ -14,6 +14,34 @@ import AboutUs from "@/pages/AboutUs";
 import Shipping from "@/pages/Shipping";
 import Returns from "@/pages/Returns";
 import Contact from "@/pages/Contact";
+import Login from "@/pages/Login";
+import Register from "@/pages/Register";
+import Account from "@/pages/Account";
+
+const routeGroups = [
+  { paths: ["/",], element: <Home /> },
+  { paths: ["/productos"], element: <Products /> },
+  { paths: ["/productos/:id"], element: <ProductDetail /> },
+  { paths: ["/carrito", "/carrito-de-compra", "/carrito-de-compras"], element: <Cart /> },
+  { paths: ["/checkout", "/check-out"], element: <Checkout /> },
+  { paths: ["/pedido/:id", "/orden/:id"], element: <OrderConfirmation /> },
+  { paths: ["/about-us", "/sobre-nosotros", "/sobre-norden"], element: <AboutUs /> },
+  { paths: ["/envios", "/envio", "/envios-y-entregas"], element: <Shipping /> },
+  { paths: ["/devoluciones", "/cambios-y-devoluciones"], element: <Returns /> },
+  {
+    paths: ["/contacto", "/contact"],
+    element: (
+      <Contact
+        email={contact.email}
+        whatsapp={contact.whatsapp}
+        instagram={contact.instagram}
+      />
+    ),
+  },
+  { paths: ["/login", "/iniciar-sesion"], element: <Login /> },
+  { paths: ["/sign-up", "/registro", "/registrarse"], element: <Register /> },
+  { paths: ["/my-account", "/mi-cuenta", "/cuenta"], element: <Account /> },
+];
 
 function App() {
   return (
@@ -21,34 +49,12 @@ function App() {
       <NavBar />
       <main id="main-body" className="bg-surface">
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/productos" element={<Products />} />
-          <Route path="/productos/:id" element={<ProductDetail />} />
-          <Route path="/carrito" element={<Cart />} />
-          <Route path="/carrito-de-compra" element={<Cart />} />
-          <Route path="/carrito-de-compras" element={<Cart />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/check-out" element={<Checkout />} />
-          <Route path="/pedido/:id" element={<OrderConfirmation />} />
-          <Route path="/orden/:id" element={<OrderConfirmation />} />
-          <Route path="/about-us" element={<AboutUs />} />
-          <Route path="/sobre-nosotros" element={<AboutUs />} />
-          <Route path="/sobre-norden" element={<AboutUs />} />
-          <Route path="/envios" element={<Shipping />} />
-          <Route path="/envio" element={<Shipping />} />
-          <Route path="/envios-y-entregas" element={<Shipping />} />
-          <Route path="/devoluciones" element={<Returns />} />
-          <Route path="/cambios-y-devoluciones" element={<Returns />} />
-          <Route path="/contacto" element={<Contact
-            email={contact.email}
-            whatsapp={contact.whatsapp}
-            instagram={contact.instagram}
-          />} />
-          <Route path="/contact" element={<Contact
-            email={contact.email}
-            whatsapp={contact.whatsapp}
-            instagram={contact.instagram}
-          />} />
+          {routeGroups.flatMap(({ paths, element }) =>
+            paths.map((path) => (
+              <Route key={path} path={path} element={element} />
+            ))
+          )}
+
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

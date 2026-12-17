@@ -105,7 +105,11 @@ const CartItem = ({ cartItem, product, variant, onRemove, onUpdateQuantity }: Ca
                                 maxStock={variant.stock}
                             />
                         </div>
-                        <Button variant="ghost" size="icon" aria-label="Eliminar producto" className="rounded-none"
+                        <Button size="icon" aria-label="Eliminar producto"
+                            className="
+                                size-8 sm:size-10 transition-colors duration-300 bg-surface text-primary
+                                hover:bg-primary/10 active:text-surface-raised active:bg-primary/30 active:duration-0
+                            "
                             disabled={status !== "ready"} onClick={() => {handleRemove()}}
                             >
                             <Trash2 className="size-5 md:size-6" />

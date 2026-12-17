@@ -94,12 +94,12 @@ const ProductCard = ({ product, query }: ProductCardProps) => {
                 </Link>
 
                 <CardFooter className="flex flex-col items-end">
-                    {errorMessage && (
+                    {errorMessage ? (
                         <p role="alert" className="text-xs text-error">
                             {errorMessage}
                         </p>
-                    )}
-
+                    )
+                    : (
                     <Button
                         disabled={status !== "ready"}
                         onClick={handleAdd}
@@ -112,6 +112,8 @@ const ProductCard = ({ product, query }: ProductCardProps) => {
                     >
                         Agregar al carrito
                     </Button>
+                    )}
+
                 </CardFooter>
             </Card>
         </article>
