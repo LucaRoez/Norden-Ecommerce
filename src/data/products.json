@@ -665,5 +665,634 @@
       "shippingClass": "standard",
       "handlingTime": 2
     }
+  },
+  {
+    "id": "13",
+    "name": "Cuadro abstracto Linea",
+    "description": "Obra decorativa de inspiración minimalista con formas orgánicas y tonos neutros. Ideal para aportar personalidad a cualquier ambiente.",
+    "price": 220000,
+    "category": "Decoración",
+    "categoryId": 1,
+    "image": "assets/products/13/master.jpg",
+    "rate": 4.8,
+    "active": true,
+    "featuredEligible": true,
+    "variants": [
+      {
+        "id": "13-sand",
+        "color": { "name": "Arena", "hex": "#C5B59F" },
+        "images": [
+          "assets/products/13/13-sand/01-main.jpg",
+          "assets/products/13/13-sand/02-detail.jpg",
+          "assets/products/13/13-sand/03-context.jpg"
+        ],
+        "stock": 12
+      },
+      {
+        "id": "13-charcoal",
+        "color": { "name": "Carbón", "hex": "#45494A" },
+        "images": [
+          "assets/products/13/13-charcoal/01-main.jpg",
+          "assets/products/13/13-charcoal/02-detail.jpg",
+          "assets/products/13/13-charcoal/03-context.jpg"
+        ],
+        "stock": 8
+      }
+    ],
+    "features": [
+      "Diseño abstracto minimalista",
+      "Paleta de colores neutros",
+      "Marco de madera",
+      "Ideal para salas y dormitorios"
+    ],
+    "specifications": [
+      { "group": "Materiales", "label": "Superficie", "value": "Lienzo" },
+      { "group": "Materiales", "label": "Marco", "value": "Madera" },
+      { "group": "Dimensiones", "label": "Tamaño", "value": "50 x 70 cm" },
+      { "group": "Diseño", "label": "Orientación", "value": "Vertical" }
+    ],
+    "shipping": {
+      "weight": 1.8,
+      "weightUnit": "Kg",
+      "dimensions": { "width": 55, "height": 75, "depth": 4, "unit": "cm" },
+      "shippingClass": "standard",
+      "handlingTime": 2
+    }
+  },
+  {
+    "id": "14",
+    "name": "Bandeja decorativa Arco",
+    "description": "Bandeja de líneas suaves y acabado mate, pensada para organizar pequeños objetos y complementar la decoración del hogar.",
+    "price": 125000,
+    "category": "Decoración",
+    "categoryId": 1,
+    "image": "assets/products/14/master.jpg",
+    "rate": 4.6,
+    "active": true,
+    "featuredEligible": false,
+    "variants": [
+      {
+        "id": "14-ivory",
+        "color": { "name": "Marfil", "hex": "#E8E2D6" },
+        "images": [
+          "assets/products/14/14-ivory/01-main.jpg",
+          "assets/products/14/14-ivory/02-detail.jpg",
+          "assets/products/14/14-ivory/03-context.jpg"
+        ],
+        "stock": 15
+      },
+      {
+        "id": "14-terracotta",
+        "color": { "name": "Terracota", "hex": "#B97860" },
+        "images": [
+          "assets/products/14/14-terracotta/01-main.jpg",
+          "assets/products/14/14-terracotta/02-detail.jpg",
+          "assets/products/14/14-terracotta/03-context.jpg"
+        ],
+        "stock": 10
+      }
+    ],
+    "features": [
+      "Diseño orgánico",
+      "Acabado mate",
+      "Ideal para organizar pequeños objetos",
+      "Fácil de combinar"
+    ],
+    "specifications": [
+      { "group": "Materiales", "label": "Material", "value": "Cerámica" },
+      { "group": "Diseño", "label": "Acabado", "value": "Mate" },
+      { "group": "Dimensiones", "label": "Tamaño", "value": "28 x 18 x 3 cm" }
+    ],
+    "shipping": {
+      "weight": 0.9,
+      "weightUnit": "Kg",
+      "dimensions": { "width": 32, "height": 22, "depth": 7, "unit": "cm" },
+      "shippingClass": "standard",
+      "handlingTime": 2
+    }
+  },
+  {
+    "id": "15",
+    "name": "Lámpara de pie Halo",
+    "description": "Lámpara de pie de estética contemporánea que aporta iluminación ambiental y una presencia elegante a los espacios interiores.",
+    "price": 680000,
+    "category": "Iluminación",
+    "categoryId": 2,
+    "image": "assets/products/15/master.jpg",
+    "rate": 4.9,
+    "active": true,
+    "featuredEligible": true,
+    "variants": [
+      {
+        "id": "15-black",
+        "color": { "name": "Negro", "hex": "#303331" },
+        "images": [
+          "assets/products/15/15-black/01-main.jpg",
+          "assets/products/15/15-black/02-detail.jpg",
+          "assets/products/15/15-black/03-context.jpg"
+        ],
+        "stock": 5
+      },
+      {
+        "id": "15-brass",
+        "color": { "name": "Latón", "hex": "#B59A68" },
+        "images": [
+          "assets/products/15/15-brass/01-main.jpg",
+          "assets/products/15/15-brass/02-detail.jpg",
+          "assets/products/15/15-brass/03-context.jpg"
+        ],
+        "stock": 7
+      }
+    ],
+    "features": [
+      "Iluminación ambiental",
+      "Diseño minimalista",
+      "Estructura metálica",
+      "Ideal para salas y dormitorios"
+    ],
+    "specifications": [
+      { "group": "Materiales", "label": "Material", "value": "Metal" },
+      { "group": "Dimensiones", "label": "Altura", "value": "150 cm" },
+      { "group": "Iluminación", "label": "Tecnología", "value": "LED" },
+      { "group": "Alimentación", "label": "Voltaje", "value": "220 V" }
+    ],
+    "shipping": {
+      "weight": 5.5,
+      "weightUnit": "Kg",
+      "dimensions": { "width": 35, "height": 155, "depth": 35, "unit": "cm" },
+      "shippingClass": "standard",
+      "handlingTime": 3
+    }
+  },
+  {
+    "id": "16",
+    "name": "Aplique de pared Sfera",
+    "description": "Aplique de pared compacto con una silueta geométrica y luz cálida, diseñado para crear ambientes acogedores.",
+    "price": 195000,
+    "category": "Iluminación",
+    "categoryId": 2,
+    "image": "assets/products/16/master.jpg",
+    "rate": 4.7,
+    "active": true,
+    "featuredEligible": false,
+    "variants": [
+      {
+        "id": "16-white",
+        "color": { "name": "Blanco", "hex": "#F2F0E9" },
+        "images": [
+          "assets/products/16/16-white/01-main.jpg",
+          "assets/products/16/16-white/02-detail.jpg",
+          "assets/products/16/16-white/03-context.jpg"
+        ],
+        "stock": 14
+      },
+      {
+        "id": "16-black",
+        "color": { "name": "Negro", "hex": "#303331" },
+        "images": [
+          "assets/products/16/16-black/01-main.jpg",
+          "assets/products/16/16-black/02-detail.jpg",
+          "assets/products/16/16-black/03-context.jpg"
+        ],
+        "stock": 9
+      }
+    ],
+    "features": [
+      "Diseño geométrico",
+      "Iluminación cálida",
+      "Montaje en pared",
+      "Ideal para espacios interiores"
+    ],
+    "specifications": [
+      { "group": "Materiales", "label": "Material", "value": "Metal y vidrio" },
+      { "group": "Dimensiones", "label": "Tamaño", "value": "18 x 22 cm" },
+      { "group": "Iluminación", "label": "Tecnología", "value": "LED" },
+      { "group": "Iluminación", "label": "Temperatura de color", "value": "3000 K" }
+    ],
+    "shipping": {
+      "weight": 1.2,
+      "weightUnit": "Kg",
+      "dimensions": { "width": 25, "height": 25, "depth": 20, "unit": "cm" },
+      "shippingClass": "standard",
+      "handlingTime": 2
+    }
+  },
+  {
+    "id": "17",
+    "name": "Estantería modular Grid",
+    "description": "Sistema de almacenamiento modular que permite organizar libros, objetos decorativos y accesorios con una estética sencilla y funcional.",
+    "price": 590000,
+    "category": "Organización",
+    "categoryId": 3,
+    "image": "assets/products/17/master.jpg",
+    "rate": 4.8,
+    "active": true,
+    "featuredEligible": true,
+    "variants": [
+      {
+        "id": "17-oak",
+        "color": { "name": "Roble", "hex": "#B99A73" },
+        "images": [
+          "assets/products/17/17-oak/01-main.jpg",
+          "assets/products/17/17-oak/02-detail.jpg",
+          "assets/products/17/17-oak/03-context.jpg"
+        ],
+        "stock": 6
+      },
+      {
+        "id": "17-white",
+        "color": { "name": "Blanco", "hex": "#F2F0E9" },
+        "images": [
+          "assets/products/17/17-white/01-main.jpg",
+          "assets/products/17/17-white/02-detail.jpg",
+          "assets/products/17/17-white/03-context.jpg"
+        ],
+        "stock": 8
+      }
+    ],
+    "features": [
+      "Estructura modular",
+      "Almacenamiento versátil",
+      "Diseño contemporáneo",
+      "Ideal para libros y objetos decorativos"
+    ],
+    "specifications": [
+      { "group": "Materiales", "label": "Material", "value": "Madera MDF" },
+      { "group": "Dimensiones", "label": "Tamaño", "value": "80 x 120 x 30 cm" },
+      { "group": "Diseño", "label": "Configuración", "value": "6 módulos" }
+    ],
+    "shipping": {
+      "weight": 12,
+      "weightUnit": "Kg",
+      "dimensions": { "width": 85, "height": 125, "depth": 15, "unit": "cm" },
+      "shippingClass": "standard",
+      "handlingTime": 3
+    }
+  },
+  {
+    "id": "18",
+    "name": "Caja organizadora Lino",
+    "description": "Caja de almacenamiento revestida en tela con una estética discreta. Una solución práctica para mantener organizados accesorios y objetos cotidianos.",
+    "price": 85000,
+    "category": "Organización",
+    "categoryId": 3,
+    "image": "assets/products/18/master.jpg",
+    "rate": 4.5,
+    "active": true,
+    "featuredEligible": false,
+    "variants": [
+      {
+        "id": "18-beige",
+        "color": { "name": "Beige", "hex": "#D5C7B4" },
+        "images": [
+          "assets/products/18/18-beige/01-main.jpg",
+          "assets/products/18/18-beige/02-detail.jpg",
+          "assets/products/18/18-beige/03-context.jpg"
+        ],
+        "stock": 20
+      },
+      {
+        "id": "18-sage",
+        "color": { "name": "Salvia", "hex": "#879486" },
+        "images": [
+          "assets/products/18/18-sage/01-main.jpg",
+          "assets/products/18/18-sage/02-detail.jpg",
+          "assets/products/18/18-sage/03-context.jpg"
+        ],
+        "stock": 16
+      }
+    ],
+    "features": [
+      "Diseño plegable",
+      "Fácil de transportar",
+      "Ideal para armarios y estanterías",
+      "Revestimiento textil"
+    ],
+    "specifications": [
+      { "group": "Materiales", "label": "Material", "value": "Tela y cartón reforzado" },
+      { "group": "Dimensiones", "label": "Tamaño", "value": "30 x 20 x 15 cm" },
+      { "group": "Diseño", "label": "Tapa", "value": "Sin tapa" }
+    ],
+    "shipping": {
+      "weight": 0.6,
+      "weightUnit": "Kg",
+      "dimensions": { "width": 32, "height": 22, "depth": 17, "unit": "cm" },
+      "shippingClass": "standard",
+      "handlingTime": 2
+    }
+  },
+  {
+    "id": "19",
+    "name": "Almohadón Nube",
+    "description": "Almohadón decorativo de textura suave que aporta comodidad y calidez a sofás, sillones y dormitorios.",
+    "price": 110000,
+    "category": "Textiles",
+    "categoryId": 4,
+    "image": "assets/products/19/master.jpg",
+    "rate": 4.8,
+    "active": true,
+    "featuredEligible": true,
+    "variants": [
+      {
+        "id": "19-cream",
+        "color": { "name": "Crema", "hex": "#E8E2D6" },
+        "images": [
+          "assets/products/19/19-cream/01-main.jpg",
+          "assets/products/19/19-cream/02-detail.jpg",
+          "assets/products/19/19-cream/03-context.jpg"
+        ],
+        "stock": 18
+      },
+      {
+        "id": "19-olive",
+        "color": { "name": "Oliva", "hex": "#737D62" },
+        "images": [
+          "assets/products/19/19-olive/01-main.jpg",
+          "assets/products/19/19-olive/02-detail.jpg",
+          "assets/products/19/19-olive/03-context.jpg"
+        ],
+        "stock": 12
+      }
+    ],
+    "features": [
+      "Textura suave",
+      "Diseño versátil",
+      "Ideal para decoración interior",
+      "Incluye relleno"
+    ],
+    "specifications": [
+      { "group": "Materiales", "label": "Material", "value": "Algodón" },
+      { "group": "Dimensiones", "label": "Tamaño", "value": "45 x 45 cm" },
+      { "group": "Relleno", "label": "Material", "value": "Fibra sintética" }
+    ],
+    "shipping": {
+      "weight": 0.8,
+      "weightUnit": "Kg",
+      "dimensions": { "width": 45, "height": 45, "depth": 12, "unit": "cm" },
+      "shippingClass": "standard",
+      "handlingTime": 2
+    }
+  },
+  {
+    "id": "20",
+    "name": "Alfombra tejida Duna",
+    "description": "Alfombra de inspiración natural con una textura sutil y tonos cálidos que complementan espacios de estilo contemporáneo.",
+    "price": 390000,
+    "category": "Textiles",
+    "categoryId": 4,
+    "image": "assets/products/20/master.jpg",
+    "rate": 4.7,
+    "active": true,
+    "featuredEligible": false,
+    "variants": [
+      {
+        "id": "20-natural",
+        "color": { "name": "Natural", "hex": "#C5B59F" },
+        "images": [
+          "assets/products/20/20-natural/01-main.jpg",
+          "assets/products/20/20-natural/02-detail.jpg",
+          "assets/products/20/20-natural/03-context.jpg"
+        ],
+        "stock": 7
+      },
+      {
+        "id": "20-charcoal",
+        "color": { "name": "Carbón", "hex": "#45494A" },
+        "images": [
+          "assets/products/20/20-charcoal/01-main.jpg",
+          "assets/products/20/20-charcoal/02-detail.jpg",
+          "assets/products/20/20-charcoal/03-context.jpg"
+        ],
+        "stock": 5
+      }
+    ],
+    "features": [
+      "Textura tejida",
+      "Estética natural",
+      "Apta para salas y dormitorios",
+      "Diseño rectangular"
+    ],
+    "specifications": [
+      { "group": "Materiales", "label": "Material", "value": "Algodón y poliéster" },
+      { "group": "Dimensiones", "label": "Tamaño", "value": "120 x 180 cm" },
+      { "group": "Diseño", "label": "Forma", "value": "Rectangular" }
+    ],
+    "shipping": {
+      "weight": 4.2,
+      "weightUnit": "Kg",
+      "dimensions": { "width": 125, "height": 20, "depth": 20, "unit": "cm" },
+      "shippingClass": "standard",
+      "handlingTime": 3
+    }
+  },
+  {
+    "id": "21",
+    "name": "Set de bowls Marea",
+    "description": "Conjunto de bowls de cerámica con acabado mate, ideal para servir alimentos y complementar la presentación de la mesa.",
+    "price": 145000,
+    "category": "Cocina y mesa",
+    "categoryId": 5,
+    "image": "assets/products/21/master.jpg",
+    "rate": 4.8,
+    "active": true,
+    "featuredEligible": true,
+    "variants": [
+      {
+        "id": "21-ivory",
+        "color": { "name": "Marfil", "hex": "#E8E2D6" },
+        "images": [
+          "assets/products/21/21-ivory/01-main.jpg",
+          "assets/products/21/21-ivory/02-detail.jpg",
+          "assets/products/21/21-ivory/03-context.jpg"
+        ],
+        "stock": 13
+      },
+      {
+        "id": "21-sage",
+        "color": { "name": "Salvia", "hex": "#879486" },
+        "images": [
+          "assets/products/21/21-sage/01-main.jpg",
+          "assets/products/21/21-sage/02-detail.jpg",
+          "assets/products/21/21-sage/03-context.jpg"
+        ],
+        "stock": 10
+      }
+    ],
+    "features": [
+      "Diseño minimalista",
+      "Acabado mate",
+      "Apto para uso diario",
+      "Set de cuatro unidades"
+    ],
+    "specifications": [
+      { "group": "Materiales", "label": "Material", "value": "Cerámica" },
+      { "group": "Contenido", "label": "Cantidad", "value": "4 unidades" },
+      { "group": "Dimensiones", "label": "Diámetro", "value": "12 cm" },
+      { "group": "Mantenimiento", "label": "Limpieza", "value": "Apto para lavavajillas (referencial)" }
+    ],
+    "shipping": {
+      "weight": 1.6,
+      "weightUnit": "Kg",
+      "dimensions": { "width": 28, "height": 15, "depth": 28, "unit": "cm" },
+      "shippingClass": "standard",
+      "handlingTime": 2
+    }
+  },
+  {
+    "id": "22",
+    "name": "Tabla de servir Nórdica",
+    "description": "Tabla de madera con acabado natural, ideal para presentar aperitivos, quesos y otros alimentos con una estética cuidada.",
+    "price": 175000,
+    "category": "Cocina y mesa",
+    "categoryId": 5,
+    "image": "assets/products/22/master.jpg",
+    "rate": 4.6,
+    "active": true,
+    "featuredEligible": false,
+    "variants": [
+      {
+        "id": "22-oak",
+        "color": { "name": "Roble", "hex": "#B99A73" },
+        "images": [
+          "assets/products/22/22-oak/01-main.jpg",
+          "assets/products/22/22-oak/02-detail.jpg",
+          "assets/products/22/22-oak/03-context.jpg"
+        ],
+        "stock": 11
+      },
+      {
+        "id": "22-walnut",
+        "color": { "name": "Nogal", "hex": "#654735" },
+        "images": [
+          "assets/products/22/22-walnut/01-main.jpg",
+          "assets/products/22/22-walnut/02-detail.jpg",
+          "assets/products/22/22-walnut/03-context.jpg"
+        ],
+        "stock": 8
+      }
+    ],
+    "features": [
+      "Diseño orgánico",
+      "Acabado natural",
+      "Ideal para servir y presentar",
+      "Construcción en madera"
+    ],
+    "specifications": [
+      { "group": "Materiales", "label": "Material", "value": "Madera de acacia" },
+      { "group": "Dimensiones", "label": "Tamaño", "value": "40 x 18 x 2 cm" },
+      { "group": "Mantenimiento", "label": "Limpieza", "value": "Manual" }
+    ],
+    "shipping": {
+      "weight": 1.1,
+      "weightUnit": "Kg",
+      "dimensions": { "width": 43, "height": 21, "depth": 5, "unit": "cm" },
+      "shippingClass": "standard",
+      "handlingTime": 2
+    }
+  },
+  {
+    "id": "23",
+    "name": "Soporte para notebook Elevate",
+    "description": "Soporte ergonómico para notebook que ayuda a mejorar la posición de trabajo y optimizar el espacio del escritorio.",
+    "price": 185000,
+    "category": "Escritorio",
+    "categoryId": 6,
+    "image": "assets/products/23/master.jpg",
+    "rate": 4.8,
+    "active": true,
+    "featuredEligible": true,
+    "variants": [
+      {
+        "id": "23-silver",
+        "color": { "name": "Plateado", "hex": "#BFC3C4" },
+        "images": [
+          "assets/products/23/23-silver/01-main.jpg",
+          "assets/products/23/23-silver/02-detail.jpg",
+          "assets/products/23/23-silver/03-context.jpg"
+        ],
+        "stock": 15
+      },
+      {
+        "id": "23-black",
+        "color": { "name": "Negro", "hex": "#303331" },
+        "images": [
+          "assets/products/23/23-black/01-main.jpg",
+          "assets/products/23/23-black/02-detail.jpg",
+          "assets/products/23/23-black/03-context.jpg"
+        ],
+        "stock": 12
+      }
+    ],
+    "features": [
+      "Diseño ergonómico",
+      "Estructura estable",
+      "Compatible con diferentes notebooks",
+      "Optimiza el espacio de trabajo"
+    ],
+    "specifications": [
+      { "group": "Materiales", "label": "Material", "value": "Aluminio" },
+      { "group": "Dimensiones", "label": "Tamaño", "value": "26 x 22 x 15 cm" },
+      { "group": "Compatibilidad", "label": "Dispositivos", "value": "Notebooks de hasta 17 pulgadas (referencial)" }
+    ],
+    "shipping": {
+      "weight": 0.9,
+      "weightUnit": "Kg",
+      "dimensions": { "width": 28, "height": 24, "depth": 17, "unit": "cm" },
+      "shippingClass": "standard",
+      "handlingTime": 2
+    }
+  },
+  {
+    "id": "24",
+    "name": "Lámpara de escritorio Focus",
+    "description": "Lámpara de escritorio de diseño compacto y moderno, pensada para ofrecer iluminación funcional en espacios de trabajo y estudio.",
+    "price": 240000,
+    "category": "Escritorio",
+    "categoryId": 6,
+    "image": "assets/products/24/master.jpg",
+    "rate": 4.7,
+    "active": true,
+    "featuredEligible": false,
+    "variants": [
+      {
+        "id": "24-white",
+        "color": { "name": "Blanco", "hex": "#F2F0E9" },
+        "images": [
+          "assets/products/24/24-white/01-main.jpg",
+          "assets/products/24/24-white/02-detail.jpg",
+          "assets/products/24/24-white/03-context.jpg"
+        ],
+        "stock": 9
+      },
+      {
+        "id": "24-graphite",
+        "color": { "name": "Grafito", "hex": "#45494A" },
+        "images": [
+          "assets/products/24/24-graphite/01-main.jpg",
+          "assets/products/24/24-graphite/02-detail.jpg",
+          "assets/products/24/24-graphite/03-context.jpg"
+        ],
+        "stock": 11
+      }
+    ],
+    "features": [
+      "Iluminación orientable",
+      "Diseño compacto",
+      "Ideal para estudio y trabajo",
+      "Estructura contemporánea"
+    ],
+    "specifications": [
+      { "group": "Materiales", "label": "Material", "value": "Aluminio y ABS" },
+      { "group": "Dimensiones", "label": "Altura", "value": "42 cm" },
+      { "group": "Iluminación", "label": "Tecnología", "value": "LED" },
+      { "group": "Iluminación", "label": "Temperatura de color", "value": "4000 K (referencial)" }
+    ],
+    "shipping": {
+      "weight": 1.4,
+      "weightUnit": "Kg",
+      "dimensions": { "width": 20, "height": 45, "depth": 20, "unit": "cm" },
+      "shippingClass": "standard",
+      "handlingTime": 2
+    }
   }
 ]
