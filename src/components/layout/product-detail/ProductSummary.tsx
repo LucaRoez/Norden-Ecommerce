@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 
 import type { Product, ProductVariant } from "@/interfaces/product";
 import { formatToCurrency } from "@/utils/formats";
-import { getAsset } from "@/utils/assets";
 import { useCart } from "@/hooks/useCart";
 import { AppError } from "@/errors/AppError";
 
@@ -50,7 +49,7 @@ const ProductSummary = ({ product, selectedVariant, onVariantChange, handleAddTo
         <div className="flex flex-col gap-4">
             <h1 className="text-2xl font-bold sm:text-3xl lg:text-4xl">{product.name}</h1>
             <h2 className="text-text-secondary sm:text-lg lg:text-xl">{product.description}</h2>
-            <div className="mb-5 grid grid-cols-[1fr_auto]">
+            <div className="mb-5">
                 <div className="flex flex-col">
                     <span className="text-lg font-bold sm:text-xl lg:text-2xl">{formatToCurrency(product.price, 'PYG', 'es-PY')}</span>
                     <div className="">
@@ -71,13 +70,6 @@ const ProductSummary = ({ product, selectedVariant, onVariantChange, handleAddTo
                             maxStock={selectedVariant?.stock ?? null}
                         />
                     </div>
-                </div>
-                <div className="w-full pl-5">
-                    <img src={getAsset(product.image)} alt={product.name}
-                        className="
-                            w-full h-full max-h-58 min-[640px]:max-h-40 min-[715px]:max-h-76 min-[1024px]:max-h-94 object-cover
-                        "
-                    />
                 </div>
             </div>
         </div>

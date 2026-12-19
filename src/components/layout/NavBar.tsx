@@ -36,6 +36,7 @@ export default function Navbar() {
     const { count, status } = useCart();
     
     const [search, setSearch] = useState("");
+    const [menuOpen, setMenuOpen] = useState(false);
     const [searchParams, setSearchParams] = useSearchParams();
     const navigate = useNavigate();
 
@@ -111,7 +112,7 @@ export default function Navbar() {
                 <div className="mx-auto flex items-center gap-4 pl-4 pr-6 py-4 lg:gap-8 lg:pr-8 lg:pl-6">
                     {/* Menú Mobile */}
                     <div className="lg:hidden">
-                        <Sheet>
+                        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
                             <SheetTrigger
                                 render={                                    
                                     <Button
@@ -140,6 +141,7 @@ export default function Navbar() {
                                     {categories.map((category) => (
                                         <Link
                                             key={category.id}
+                                            onClick={() => setMenuOpen(false)}
                                             to={
                                                 `/productos?categoria=${category.slug}${searchParams.get("q") ?
                                                 `&q=${encodeURIComponent(searchParams.get("q")!)}` : ""}`
@@ -152,12 +154,13 @@ export default function Navbar() {
                                         </Link>
                                     ))}
 
-                                    <a
-                                    href="#cuenta"
+                                    <Link
+                                    onClick={() => setMenuOpen(false)}
+                                    to="/cuenta"
                                     className="px-2 py-4 text-sm hover:text-secondary"
                                     >
                                         Mi cuenta
-                                    </a>
+                                    </Link>
                                 </nav>
                             </SheetContent>
                         </Sheet>

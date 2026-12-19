@@ -166,7 +166,7 @@ const Products = () => {
     return (
         <section className="bg-surface">
             <Hero category={category} />
-            <section className="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)]">
+            <section className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-0 md:grid-cols-[240px_minmax(0,1fr)]">
                 <Aside
                     categories={getCategories()}
                     selectedCategory={category.id}
@@ -175,13 +175,13 @@ const Products = () => {
                     onPriceChange={setPriceRange}
                     maxPrice={maxPrice}
                 />
-                <section id="sorted-products" className="mx-auto max-w-7xl px-4 py-8">
+                <section id="sorted-products" className="mx-auto w-full min-w-0 max-w-7xl px-4 py-8">
                     <div className="mb-6 text-sm md:text-base flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <p className="text-text-secondary">
                             {sortedProducts.length} productos
                         </p>
 
-                        <div className="flex items-center gap-3">
+                        <div className="flex min-w-0 flex-wrap items-center gap-3">
                             <label htmlFor="catalog-sort" className="whitespace-nowrap">
                                 Ordenar por
                             </label>
@@ -190,7 +190,7 @@ const Products = () => {
                                 value={sortOrder}
                                 onValueChange={(value) => setSortOrder(value as SortOrder)}
                             >
-                                <SelectTrigger id="catalog-sort" className="w-[220px] rounded-none text-sm md:text-base">
+                                <SelectTrigger id="catalog-sort" className="w-full min-w-0 sm:w-[220px] rounded-none text-sm md:text-base">
                                     <SelectValue>
                                         {sortLabels[sortOrder]}
                                     </SelectValue>

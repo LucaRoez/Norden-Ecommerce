@@ -16,8 +16,8 @@ const categories = getCategories();
 const Categories = () => {
     return (
         <section id="categories" className="flex flex-col items-center justify-center py-8 text-center">
-            <h3 className="w-full pl-5 flex flex-start font-bold text-text text-2xl min-[998px]:text-3xl my-4">Categorias destacadas</h3>
-            <div className="grid grid-cols-1 gap-4 mt-4">
+            <h3 className="w-full pl-5 flex flex-start font-bold text-text text-2xl min-[998px]:text-3xl my-4">Categorías destacadas</h3>
+            <div className="mt-4 w-full min-w-0">
                 <Carousel
                     opts={{ align: "start", loop: true }}
                     plugins={[
@@ -41,11 +41,11 @@ const Categories = () => {
                             >
                                 <Link
                                     to={`/productos?categoria=${category.slug}`}
-                                    className="group block flex justify-center items-center flex-col"
+                                    className="group flex h-full flex-col items-center"
                                 >
                                     <div className="
                                         w-full overflow-hidden rounded-sm
-                                        h-70 min-[490px]:h-100 min-[640px]:h-60 min-[840px]:h-80 min-[1024px]:h-40 min-[1320px]:h-50
+                                        aspect-[16/9]
                                     ">
                                         <img
                                             src={getAsset(category.src)}
@@ -55,13 +55,13 @@ const Categories = () => {
                                     </div>
 
                                     <div className="pb-2 px-2">
-                                        <h4 className="mt-3 font-semibold text-text text-lg min-md:text-xl min-lg:text-2xl">
+                                        <h4 className="mt-3 font-semibold text-text text-lg md:text-xl lg:text-2xl">
                                             {category.name}
                                         </h4>
                                         <p className={`
-                                            mt-1 text-text-text-secondary
-                                            ${category.id === 0 ? "text-xs min-lg:text-sm" :
-                                                "text-sm min-md:text-base min-lg:text-lg"}
+                                            mt-1 text-text-secondary
+                                            ${category.id === 0 ? "text-xs lg:text-sm" :
+                                                "text-sm md:text-base lg:text-lg"}
                                         `}>
                                             {category.description}
                                         </p>

@@ -144,7 +144,7 @@ describe("ProductSummary", () => {
 
     describe("información del producto", () => {
         // retorno exitoso de contenido desplegado en la interfaz
-        it("muestra el nombre, descripción, precio e imagen principal", () => {
+        it("muestra el nombre, descripción y precio sin duplicar la galería", () => {
             renderProductSummary();
 
             expect(screen.getByRole("heading", {
@@ -159,9 +159,7 @@ describe("ProductSummary", () => {
 
             expect(screen.getByText(/100\.000/)).toBeInTheDocument();
 
-            expect(screen.getByRole("img", {
-                name: product.name,
-            })).toHaveAttribute("src", "/assets/master.jpg");
+            expect(screen.queryByRole("img")).not.toBeInTheDocument();
         });
     });
 

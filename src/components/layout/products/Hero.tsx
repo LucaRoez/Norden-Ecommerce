@@ -13,14 +13,15 @@ const Hero = ({ category }: HeroProps) => {
 	return (
 		<section id="hero"
             style={{ backgroundImage: `url("${imageUrl}")` }}
-			className="h-110 py-5 flex items-center justify-center px-10 bg-cover bg-center text-text"
+			className="relative min-h-72 py-8 flex items-center justify-center px-4 sm:px-10 bg-cover bg-center text-white"
 		>
-			<div className="flex flex-col justify-center items-center gap-4">
-				<h1 className="text-3xl font-bold text-4xl [text-shadow:0px_0px_4px_#E5DED3]">{category.name}</h1>
-				<h2 className="text-lg mt-4 px-5 font-semibold text-base lg:text-2xl [text-shadow:0px_0px_2px_#E5DED3]">
+			<div className="pointer-events-none absolute inset-0 bg-black/55" aria-hidden="true" />
+			<div className="relative flex w-full max-w-3xl flex-col justify-center items-center gap-4 text-center">
+				<h1 className="text-3xl font-bold lg:text-4xl">{category.name}</h1>
+				<h2 className="mt-2 font-medium text-base lg:text-xl">
 					{category.description}
 				</h2>
-                <div className="w-full flex items-start xs:pl-5 sm:pl-25">
+                <div className="w-full flex justify-center">
 					<Link to="/">
 						<Button className="mt-8 p-5 text-base lg:text-lg lg:p-6 rounded-none bg-surface text-primary duration-300
 							hover:bg-primary hover:text-surface active:ring-2 active:ring-focus/50 active:ring-offset-0

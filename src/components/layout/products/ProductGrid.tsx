@@ -47,10 +47,9 @@ const ProductGrid = ({ products, query }: ProductGridProps) => {
     };
 
     return (
-        <section id="product-grid" className="mx-5 my-5">
+        <section id="product-grid" className="my-5 min-w-0">
             <div className="
-                grid gap-4 grid-cols-1 xs:grid-cols-[repeat(2,minmax(0,1fr))]
-                lg:grid-cols-[repeat(3,minmax(0,1fr))] xl:grid-cols-[repeat(4,minmax(0,1fr))]
+                grid gap-4 grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))]
             ">
                 {
                     currentProducts.map((product) => (
@@ -66,7 +65,7 @@ const ProductGrid = ({ products, query }: ProductGridProps) => {
             {
                 totalPages > 1 && (
                     <nav
-                        className="flex justify-center items-center gap-2 mt-8"
+                        className="flex flex-wrap justify-center items-center gap-2 mt-8"
                         aria-label="Paginación de productos"
                     >
                         <button

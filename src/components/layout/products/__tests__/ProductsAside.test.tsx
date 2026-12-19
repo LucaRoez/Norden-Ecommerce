@@ -153,7 +153,7 @@ describe("ProductsAside", () => {
             screen.getByText((_, element) =>
                 Boolean(
                     element?.textContent?.replace(/\s/g, " ") ===
-                    formatToCurrency(0).replace(/\s/g, " ")
+                    formatToCurrency(0, "PYG", "es-PY").replace(/\s/g, " ")
                 )
             )
         ).toBeInTheDocument();
@@ -162,7 +162,7 @@ describe("ProductsAside", () => {
             screen.getByText((_, element) =>
                 Boolean(
                     element?.textContent?.replace(/\s/g, " ") ===
-                    formatToCurrency(500000).replace(/\s/g, " ")
+                    formatToCurrency(500000, "PYG", "es-PY").replace(/\s/g, " ")
                 )
             )
         ).toBeInTheDocument();
