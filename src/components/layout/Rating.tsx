@@ -24,8 +24,7 @@ const Rating = ({ value, max = 5 }: RatingProps) => {
             {/* Base */}
             <svg
               viewBox="0 0 24 24"
-              className="absolute inset-0 size-full"
-              fill="#758477"
+              className="absolute inset-0 size-full fill-border-strong"
             >
               <path
                 className="text-border"
@@ -36,8 +35,7 @@ const Rating = ({ value, max = 5 }: RatingProps) => {
             {/* Relleno */}
             <svg
               viewBox="0 0 24 24"
-              className="absolute inset-0 size-full"
-              fill="#2D3432"
+              className="absolute inset-0 size-full fill-primary"
               style={{
                 clipPath: `inset(0 ${(1 - fill) * 100}% 0 0)`,
               }}

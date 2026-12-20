@@ -1,83 +1,42 @@
-
-import {
-    Carousel,
-    CarouselContent,
-    CarouselItem,
-    CarouselNext,
-    CarouselPrevious,
-} from "../../ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
-import { getAsset } from "@/utils/assets";
-
+import { useMemo } from "react";
 import { Link } from "react-router";
+import Autoplay from "embla-carousel-autoplay";
+import {
+    Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious,
+} from "@/components/ui/carousel";
+import { getAsset } from "@/utils/assets";
 import { getCategories } from "@/services/categoryServices";
-const categories = getCategories();
 
 const Categories = () => {
+    const categories = getCategories();
+    const autoplay = useMemo(() => Autoplay({
+        delay: 4000, playOnInit: true, stopOnInteraction: false, stopOnMouseEnter: true,
+    }), []);
+
     return (
-        <section id="categories" className="flex flex-col items-center justify-center py-8 text-center">
-            <h3 className="w-full pl-5 flex flex-start font-bold text-text text-2xl min-[998px]:text-3xl my-4">Categorías destacadas</h3>
-            <div className="mt-4 w-full min-w-0">
-                <Carousel
-                    opts={{ align: "start", loop: true }}
-                    plugins={[
-                        Autoplay({
-                        delay: 4000,
-                        stopOnInteraction: false,
-                        stopOnMouseEnter: true,
-                        }),
-                    ]}
-                    className="mx-4 lg:mx-8 relative"
-                >
-                    <CarouselContent className="h-full gap-4 mx-[.1rem]">
-                    {
-                        categories.map((category) => (
-                            <CarouselItem
-                                key={category.id}
-                                className="
-                                    basis-[calc(100%-.2rem)] sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-3rem)/4)]
-                                    border border-border rounded-sm pl-0 bg-surface-raised last:mr-4
-                                "
-                            >
-                                <Link
-                                    to={`/productos?categoria=${category.slug}`}
-                                    className="group flex h-full flex-col items-center"
-                                >
-                                    <div className="
-                                        w-full overflow-hidden rounded-sm
-                                        aspect-[16/9]
-                                    ">
-                                        <img
-                                            src={getAsset(category.src)}
-                                            alt={category.name}
-                                            className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        />
-                                    </div>
-
-                                    <div className="pb-2 px-2">
-                                        <h4 className="mt-3 font-semibold text-text text-lg md:text-xl lg:text-2xl">
-                                            {category.name}
-                                        </h4>
-                                        <p className={`
-                                            mt-1 text-text-secondary
-                                            ${category.id === 0 ? "text-xs lg:text-sm" :
-                                                "text-sm md:text-base lg:text-lg"}
-                                        `}>
-                                            {category.description}
-                                        </p>
-                                    </div>
-                                </Link>
-                            </CarouselItem>
-                        ))
-                    }
-                    </CarouselContent>
-
-                    <CarouselPrevious className="absolute left-4 top-4" />
-                    <CarouselNext className="absolute right-4 top-4" />
-                </Carousel>
-            </div>
+        <section id="categories" className="mx-auto max-w-[1600px] px-5 pt-5 sm:px-5 lg:px-8 lg:pt-8 xl:px-10">
+            <Carousel opts={{ align: "start", loop: true }} plugins={[autoplay]}>
+                <h3 className="mb-5 pr-20 text-2xl font-semibold tracking-tight text-text lg:text-3xl">
+                    Categorías destacadas
+                </h3>
+                <CarouselContent className="items-stretch">
+                    {categories.map(category => (
+                        <CarouselItem key={category.id} className="basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5">
+                            <Link to={`/productos?categoria=${category.slug}`} className="group block h-full">
+                                <div className="aspect-square overflow-hidden bg-background">
+                                    <img src={getAsset(category.src)} alt={category.name}
+                                        className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                                </div>
+                                <h4 className="mt-3 text-base font-semibold">{category.name}</h4>
+                                <p className="mt-1 text-sm leading-relaxed text-text-secondary">{category.description}</p>
+                            </Link>
+                        </CarouselItem>
+                    ))}
+                </CarouselContent>
+                <CarouselPrevious aria-label="Categoría anterior" className="inset-y-auto left-auto right-10 top-0 my-0 size-7" />
+                <CarouselNext aria-label="Categoría siguiente" className="inset-y-auto right-0 top-0 my-0 size-7" />
+            </Carousel>
         </section>
-        
     );
 };
 

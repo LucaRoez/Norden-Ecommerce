@@ -105,7 +105,7 @@ describe("FeaturedProducts", () => {
         expect(
             screen.getByRole("heading", {
                 level: 3,
-                name: "Productos destacadas",
+                name: "Productos destacados",
             })
         ).toBeInTheDocument();
 

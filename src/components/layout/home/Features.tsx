@@ -1,32 +1,28 @@
-import { useEffect, useRef } from "react";
-
-import {
-    Carousel,
-    CarouselContent,
-    CarouselItem,
-    CarouselNext,
-    CarouselPrevious,
-} from "../../ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
-import { Button } from "../../ui/button";
+import { useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router";
-import Rating from "../Rating";
-
+import { Plus, Star } from "lucide-react";
+import Autoplay from "embla-carousel-autoplay";
+import {
+    Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious,
+} from "@/components/ui/carousel";
+import { Button } from "@/components/ui/button";
 import { getAsset } from "@/utils/assets";
 import { formatToCurrency } from "@/utils/formats";
 import { useCart } from "@/hooks/useCart";
-import { getFeaturedProducts } from "@/services/productServices.ts";
+import { getFeaturedProducts } from "@/services/productServices";
 import { registerProductEvent } from "@/services/searchAnalyticsServices";
 
 const FeaturedProducts = () => {
     const { addItem } = useCart();
     const featured = getFeaturedProducts();
     const registeredImpressions = useRef(new Set<string>());
+    const autoplay = useMemo(() => Autoplay({
+        delay: 4000, playOnInit: true, stopOnInteraction: false, stopOnMouseEnter: true,
+    }), []);
 
     useEffect(() => {
-        featured.forEach((product) => {
+        featured.forEach(product => {
             if (registeredImpressions.current.has(product.id)) return;
-
             registerProductEvent(product.id, "impression", "featured");
             registeredImpressions.current.add(product.id);
         });
@@ -35,85 +31,70 @@ const FeaturedProducts = () => {
     if (featured.length === 0) return null;
 
     return (
-        <section id="features" className="bg-light py-12">
-            <h3 className="w-full pl-5 flex flex-start font-bold text-text text-2xl min-[998px]:text-3xl my-4">Productos destacadas</h3>
-            <div className="grid grid-cols-1 gap-4 mt-4">
-                <Carousel
-                    opts={{ align: "start", loop: true }}
-                    plugins={[
-                        Autoplay({
-                        delay: 4000,
-                        stopOnInteraction: false,
-                        stopOnMouseEnter: true,
-                        }),
-                    ]}
-                    className="mx-4 lg:mx-8 relative"
-                >
-                    <CarouselContent className="h-full gap-4 mx-[.1rem]">
+        <section id="features" className="mt-9 w-full max-w-[34rem] lg:mt-12" aria-label="Productos destacados">
+            <Carousel opts={{ align: "start", loop: true }} plugins={[autoplay]} className="w-full">
+                <h3 className="pr-20 text-xs font-semibold uppercase tracking-[0.16em] text-text">
+                    Productos destacados
+                </h3>
+                <CarouselContent className="mt-2 md:mt-5 items-stretch">
                     {
-                        featured.map((product) => {
-                            const variant = product.variants[0] ?? null;
-                            const canAddToCart = variant !== null && variant.stock > 0;
+                        featured.map(product => {
+                            const variant = product.variants[0];
                             return (
-                                <CarouselItem
-                                    key={product.id}
-                                    className="
-                                        basis-[calc(100%-.2rem)] sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-3rem)/4)]
-                                        border border-border rounded-sm p-0 bg-surface-raised last:mr-4
-                                    "
-                                >
-                                    <div className="group block flex flex-col justify-between items-center h-full">
+                                <CarouselItem key={product.id} className="basis-[48%] sm:basis-1/3">
+                                    <div className="
+                                        relative flex h-full flex-col overflow-hidden group
+                                        rounded-none border border-border bg-surface-raised
+                                    ">
                                         <Link to={`/productos/${product.id}`}
                                             onClick={() => registerProductEvent(product.id, "click", "featured")}
-                                            className="block w-full cursor-pointer"
+                                            className="block"
                                         >
-                                            <div className="
-                                                w-full overflow-hidden rounded-sm
-                                                h-70 min-[490px]:h-100 min-[640px]:h-60 min-[840px]:h-80 min-[1024px]:h-40 min-[1320px]:h-50
-                                            ">
-                                                <img
-                                                    src={getAsset(product.image)}
-                                                    alt={product.name}
-                                                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                            <div className="aspect-[4/3] overflow-hidden bg-background">
+                                                <img src={getAsset(product.image)} alt={product.name}
+                                                    className="block size-full object-cover transition-transform duration-500 group-hover:scale-105"
                                                 />
                                             </div>
-
-                                            <div className="px-3 flex flex-col justify-between items-center">
-                                                <h4 className="mt-3 font-semibold text-text text-lg min-md:text-xl min-lg:text-2xl">
-                                                    {product.name}
-                                                </h4>
-                                                <div className="mt-1">
-                                                    <p className="mt-1 text-text-text-secondary text-sm min-md:text-base min-lg:text-lg">
-                                                        {formatToCurrency(product.price, 'PYG', 'es-PY')}
-                                                    </p>
-                                                    <Rating value={product.rate} />
+                                            <div className="px-3 pb-3 pt-2">
+                                                <h4 className="text-sm font-medium leading-snug">{product.name}</h4>
+                                                <div className="
+                                                    mt-1 flex flex-wrap items-center justify-between
+                                                    gap-1 text-xs text-text-secondary
+                                                ">
+                                                    <span>{formatToCurrency(product.price, "PYG", "es-PY")}</span>
+                                                    <span className="inline-flex items-center gap-1"
+                                                        aria-label={`Calificación: ${product.rate} de 5`}
+                                                    >
+                                                        <Star className="size-3" aria-hidden="true" /> {product.rate}
+                                                    </span>
                                                 </div>
                                             </div>
                                         </Link>
-                                        <div className="w-full flex flex-col items-end mr-2 mb-2">
-                                            <Button disabled={!canAddToCart}
-                                                onClick={() => {
-                                                    if (!variant) return;
-                                                    addItem(product.id, product.variants[0].id);
-                                                }} className="
-                                                    rounded-none px-3 py-2 mt-2 text-sm lg:text-base bg-button-primary text-surface
-                                                    transition-colors duration-400 hover:text-text active:text-surface active:duration-0
-                                                    hover:bg-button-secondary hover:cursor-pointer
-                                            ">
-                                                Agregar al carrito
-                                            </Button>
-                                        </div>
+                                        <Button size="icon" variant="secondary" aria-label="Agregar al carrito"
+                                            title="Agregar al carrito" disabled={!variant || variant.stock <= 0}
+                                            onClick={() => { if (variant) addItem(product.id, variant.id); }}
+                                            className="absolute right-2 top-2 size-8 rounded-full bg-surface/90 text-primary
+                                                transition-colors duration-300 hover:cursor-pointer hover:bg-primary hover:text-surface
+                                                active:ring-2 active:ring-focus/50 active:ring-offset-0 active:duration-0
+                                            "
+                                        >
+                                            <Plus className="size-4" />
+                                        </Button>
                                     </div>
                                 </CarouselItem>
                             );
                         })
                     }
-                    </CarouselContent>
-
-                    <CarouselPrevious className="absolute left-4 top-4 sm:size-10" />
-                    <CarouselNext className="absolute right-4 top-4 sm:size-10" />
-                </Carousel>
-            </div>
+                </CarouselContent>
+                <CarouselPrevious aria-label="Producto anterior" className="
+                    inset-y-auto left-auto right-10 -top-2 my-0 size-7 transition-colors
+                    duration-300 hover:bg-primary hover:text-surface active:ring-2 active:ring-focus/50
+                " />
+                <CarouselNext aria-label="Producto siguiente" className="
+                    inset-y-auto right-0 -top-2 my-0 size-7 transition-colors duration-300
+                    hover:bg-primary hover:text-surface active:ring-2 active:ring-focus/50
+                " />
+            </Carousel>
         </section>
     );
 };

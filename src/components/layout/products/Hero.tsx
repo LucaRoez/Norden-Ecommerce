@@ -13,9 +13,9 @@ const Hero = ({ category }: HeroProps) => {
 	return (
 		<section id="hero"
             style={{ backgroundImage: `url("${imageUrl}")` }}
-			className="relative min-h-72 py-8 flex items-center justify-center px-4 sm:px-10 bg-cover bg-center text-white"
+			className="relative min-h-72 py-8 flex items-center justify-center px-4 sm:px-10 bg-cover bg-center text-surface"
 		>
-			<div className="pointer-events-none absolute inset-0 bg-black/55" aria-hidden="true" />
+			<div className="pointer-events-none absolute inset-0 bg-primary-dark/55" aria-hidden="true" />
 			<div className="relative flex w-full max-w-3xl flex-col justify-center items-center gap-4 text-center">
 				<h1 className="text-3xl font-bold lg:text-4xl">{category.name}</h1>
 				<h2 className="mt-2 font-medium text-base lg:text-xl">

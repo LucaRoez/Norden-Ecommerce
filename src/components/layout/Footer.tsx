@@ -13,7 +13,7 @@ const categories = getCategories();
 
 const Footer = ({ email, whatsapp, instagram }: FooterProps) => {
     return (
-        <footer className="bg-[#2D3432] text-[#F5F2EC]">
+        <footer className="bg-surface-dark text-text-inverse">
             <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
 
                 {/* Main footer */}
@@ -32,7 +32,7 @@ const Footer = ({ email, whatsapp, instagram }: FooterProps) => {
                             Diseño para habitar.
                         </p>
 
-                        <p className="max-w-xs text-sm leading-relaxed text-[#D8D2C8]">
+                        <p className="max-w-xs text-sm leading-relaxed text-secondary-light">
                             Diseño y funcionalidad para tu hogar.
                             Objetos pensados para acompañar y transformar
                             tus espacios.
@@ -45,7 +45,7 @@ const Footer = ({ email, whatsapp, instagram }: FooterProps) => {
                             Explorar
                         </h3>
 
-                        <ul className="flex flex-col gap-3 text-sm text-[#D8D2C8]">
+                        <ul className="flex flex-col gap-3 text-sm text-secondary-light">
 
                             {categories.map((category) => (
                                 <li key={category.slug}>
@@ -66,7 +66,7 @@ const Footer = ({ email, whatsapp, instagram }: FooterProps) => {
                             Atención al cliente
                         </h3>
 
-                        <ul className="flex flex-col gap-3 text-sm text-[#D8D2C8]">
+                        <ul className="flex flex-col gap-3 text-sm text-secondary-light">
                             <li>
                                 <Link
                                     to="/sobre-norden"
@@ -108,7 +108,7 @@ const Footer = ({ email, whatsapp, instagram }: FooterProps) => {
                             Contacto
                         </h3>
 
-                        <ul className="flex flex-col gap-3 text-sm text-[#D8D2C8]">
+                        <ul className="flex flex-col gap-3 text-sm text-secondary-light">
                             {whatsapp && (
                                 <li className="flex items-center">
                                     <FaWhatsapp className="mr-2 size-5" />
@@ -153,8 +153,8 @@ const Footer = ({ email, whatsapp, instagram }: FooterProps) => {
                 </div>
 
                 {/* Bottom footer */}
-                <div className="mt-12 flex flex-col gap-4 border-t border-[#758477]/40 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-xs text-[#D8D2C8]">
+                <div className="mt-12 flex flex-col gap-4 border-t border-border-strong/40 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-xs text-secondary-light">
                         © {new Date().getFullYear()} Norden. Todos los derechos reservados.
                     </p>
 

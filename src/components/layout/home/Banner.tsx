@@ -22,29 +22,37 @@ const Banner = () => {
 
     return (
         <section aria-label="Promoción destacada"
-            className="group relative flex h-[30rem] w-full items-center bg-cover bg-center"
-            style={{ backgroundImage: `url("${bannerImage}")` }}
-        >
-            <div className="pointer-events-none absolute inset-0 bg-transparent transition-colors duration-300 group-hover:bg-primary/50" />
-
-            <div className="relative px-8 text-primary [text-shadow:0px_0px_2px_#E5DED3]
-                transition-colors duration-300 group-hover:text-surface md:px-16
+            className="group relative flex min-h-[24rem] w-full items-center overflow-hidden bg-cover bg-center lg:min-h-[30rem]"
+            style={{ backgroundImage: `url("${bannerImage}")` }}>
+            <div aria-hidden="true" className="
+                    pointer-events-none absolute inset-0 bg-transparent transition-colors duration-300
+                    group-hover:bg-primary/60 group-focus-within:bg-primary/60
+                "
+            />
+            <div className="
+                relative px-5 py-8 text-primary transition-colors duration-300 sm:px-8 lg:px-16
+                group-hover:text-surface group-focus-within:text-surface
             ">
-                <h3 className="text-4xl font-bold md:text-6xl">
-                    {banner.title}
-                </h3>
+                <div className="
+                    [text-shadow:0px_0px_5px_var(--color-background-warm)] group-hover:[text-shadow:none]
+                    group-focus-within:[text-shadow:none]
+                ">
+                    <h3 className="text-4xl font-bold md:text-6xl">
+                        {banner.title}
+                    </h3>
 
-                <h4 className="mt-4 text-lg">
-                    {banner.subtitle}
-                </h4>
-
+                    <h4 className="mt-4 text-lg">
+                        {banner.subtitle}
+                    </h4>
+                </div>
                 <a
                     href={banner.buttonLink}
                     onClick={() => registerBannerEvent(banner.id, "click")}
                     className="
                         mt-6 inline-block bg-primary px-4 py-2 lg:px-6 lg:py-3 text-sm sm:text-base lg:text-lg
-                        text-surface transition-colors duration-300 hover:bg-surface hover:text-primary active:ring-3
-                        active:ring-focus/60 active:ring-offset-0 hover:cursor-pointer active:duration-0
+                        text-surface transition-colors duration-300 group-hover:bg-surface group-hover:text-primary
+                        group-focus-within:bg-surface group-focus-within:text-primary hover:bg-primary-dark hover:text-surface
+                        active:ring-3 active:ring-focus/60 active:ring-offset-0 hover:cursor-pointer active:duration-0
                     "
                 >
                     {banner.buttonText}

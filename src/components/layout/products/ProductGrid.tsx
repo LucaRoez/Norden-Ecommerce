@@ -87,8 +87,8 @@ const ProductGrid = ({ products, query }: ProductGridProps) => {
                                     aria-current={currentPage === page ? "page" : undefined}
                                     className={`w-2rem md:w-[2.5rem] px-3 py-2 border ${
                                         currentPage === page
-                                            ? "bg-black text-white border-black"
-                                            : "hover:bg-gray-100"
+                                            ? "bg-primary text-surface border-primary"
+                                            : "hover:bg-background-alt"
                                     }`}
                                 >
                                     {page}

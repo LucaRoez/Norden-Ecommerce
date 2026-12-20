@@ -6,12 +6,14 @@ import {
   Search,
   UserRound,
   ShoppingCart,
+  X,
   Zap
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Sheet,
+  SheetClose,
   SheetContent,
   SheetHeader,
   SheetTitle,
@@ -129,15 +131,44 @@ export default function Navbar() {
 
                             <SheetContent
                                 side="left"
-                                className="bg-primary text-surface"
+                                showCloseButton={false}
+                                className="flex flex-col overflow-y-auto bg-surface-raised text-text data-[side=left]:w-[min(90vw,24rem)]"
                             >
-                                <SheetHeader>
-                                    <SheetTitle className="text-left text-xl font-bold tracking-widest text-secondary">
+                                <SheetHeader className="flex-row items-center justify-between border-b border-border px-5 py-5">
+                                    <SheetTitle className="text-left font-serif text-xl font-medium tracking-widest text-text">
                                         NORDEN
                                     </SheetTitle>
+                                    <SheetClose aria-label="Cerrar menú" className="rounded-full p-2 hover:bg-background-alt">
+                                        <X className="size-5" />
+                                    </SheetClose>
                                 </SheetHeader>
 
-                                <nav className="mt-6 flex flex-col">
+                                <div className="border-b border-border px-5 py-5">
+                                    <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-secondary">
+                                        {isAuthenticated ? `Hola, ${user?.name}` : "Mi cuenta"}
+                                    </p>
+                                    {isAuthenticated ? (
+                                        <>
+                                            <Link to="/cuenta" onClick={() => setMenuOpen(false)}
+                                                className="block py-2 font-medium hover:text-accent-dark">Mi cuenta</Link>
+                                            <button type="button" onClick={() => { logout(); setMenuOpen(false); navigate("/"); }}
+                                                className="block py-2 text-left hover:text-accent-dark">Cerrar sesión</button>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Link to="/iniciar-sesion" onClick={() => setMenuOpen(false)}
+                                                className="block py-2 font-medium hover:text-accent-dark">Iniciar sesión</Link>
+                                            <Link to="/registro" onClick={() => setMenuOpen(false)}
+                                                className="block py-2 hover:text-accent-dark">Crear una cuenta</Link>
+                                        </>
+                                    )}
+                                    <Link to="/carrito" onClick={() => setMenuOpen(false)}
+                                        className="block py-2 hover:text-accent-dark">Carrito ({count})</Link>
+                                </div>
+                                <nav aria-label="Categorías de productos" className="flex flex-col px-5 py-5">
+                                    <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-secondary">
+                                        Categorías
+                                    </p>
                                     {categories.map((category) => (
                                         <Link
                                             key={category.id}
@@ -146,21 +177,12 @@ export default function Navbar() {
                                                 `/productos?categoria=${category.slug}${searchParams.get("q") ?
                                                 `&q=${encodeURIComponent(searchParams.get("q")!)}` : ""}`
                                             }
-                                            className="
-                                                border-b border-surface/10 px-2 py-4 text-sm transition-colors hover:text-secondary
-                                            "
+                                            className="border-b border-border-soft py-3 text-sm transition-colors hover:text-accent-dark"
                                         >
                                             {category.name}
                                         </Link>
                                     ))}
 
-                                    <Link
-                                    onClick={() => setMenuOpen(false)}
-                                    to="/cuenta"
-                                    className="px-2 py-4 text-sm hover:text-secondary"
-                                    >
-                                        Mi cuenta
-                                    </Link>
                                 </nav>
                             </SheetContent>
                         </Sheet>
@@ -217,7 +239,8 @@ export default function Navbar() {
                                 size="icon"
                                 aria-label="Buscar"
                                 className="
-                                    absolute right-1 top-1/2 -translate-y-1/2 text-text-subtle hover:bg-surface/20 hover:primary-hover
+                                    absolute right-1 top-1/2 -translate-y-1/2 text-text-subtle
+                                    hover:bg-surface/20 hover:primary-hover
                                 "
                             >
                                 <Search className="size-5" />
