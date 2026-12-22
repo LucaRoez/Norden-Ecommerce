@@ -1,65 +1,27 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-
 import ProductsAside from "../Aside";
 import { formatToCurrency } from "@/utils/formats";
 import { mockCategories } from "./fixtures/mockCategories";
 
-const mocks = vi.hoisted(() => ({
-    sliderProps: vi.fn(),
-}));
+vi.mock("../FeaturedSidebar", () => ({ default: () => null }));
 
-vi.mock("@/components/ui/select", () => ({
-    Select: ({ children, value, onValueChange }: any) => (
-        <div>
-            <select
-                aria-label="Categoría"
-                value={value}
-                onChange={(event) => onValueChange(event.target.value)}
-            >
-                {children}
-            </select>
-        </div>
-    ),
-    SelectContent: ({ children }: any) => <>{children}</>,
-    SelectItem: ({ children, value }: any) => (
-        <option value={value}>{children}</option>
-    ),
-    SelectTrigger: ({ children }: any) => <>{children}</>,
-    SelectValue: ({ children }: any) => <>{children}</>,
-}));
+const mocks = vi.hoisted(() => ({ sliderProps: vi.fn() }));
 
 vi.mock("@/components/ui/slider", () => ({
-    Slider: (props: any) => {
+    Slider: (props: { min: number; max: number; step: number; value: number[]; onValueChange: (value: number[]) => void }) => {
         mocks.sliderProps(props);
-
         return (
-            <input
-                data-testid="price-slider"
-                type="range"
-                min={props.min}
-                max={props.max}
-                step={props.step}
-                value={props.value[1]}
-                onChange={(event) =>
-                    props.onValueChange([
-                        props.value[0],
-                        Number(event.target.value),
-                    ])
-                }
-            />
+            <input data-testid="price-slider" type="range"
+                min={props.min} max={props.max} step={props.step} value={props.value[1]}
+                onChange={event => props.onValueChange([props.value[0], Number(event.target.value)])} />
         );
     },
 }));
 
-vi.mock("@/components/ui/separator", () => ({
-    Separator: () => <hr />,
-}));
-
 describe("ProductsAside", () => {
-    const categories = mockCategories;
     const defaultProps = {
-        categories,
+        categories: mockCategories,
         selectedCategory: 1,
         onCategoryChange: vi.fn(),
         priceRange: [0, 500000],
@@ -67,104 +29,55 @@ describe("ProductsAside", () => {
         maxPrice: 2000000,
     };
 
-    // retorno coincidente con los parámetros propagados en el contenido desplegable en interfaz
-    it("debe mostrar las categorías recibidas", () => {
+    it("muestra las categorías y señala la seleccionada", () => {
         render(<ProductsAside {...defaultProps} />);
-
-        expect(screen.getByRole("option", { name: "Decoración" })).toBeInTheDocument();
-        expect(screen.getByRole("option", { name: "Iluminación" })).toBeInTheDocument();
-        expect(screen.getByRole("option", { name: "Escritorio" })).toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Iluminación" })).toHaveAttribute("aria-pressed", "true");
+        expect(screen.getByRole("button", { name: "Decoración" })).toHaveAttribute("aria-pressed", "false");
+        expect(screen.getByRole("button", { name: "Escritorio" })).toBeInTheDocument();
     });
 
-    // retorno exitoso de contenido parcial interno desplegado en interfaz
-    it("debe mostrar la categoría seleccionada", () => {
-        render(<ProductsAside {...defaultProps} />);
-
-        expect(screen.getByRole("combobox", { name: "Categoría" })).toHaveValue("1");
+    it("selecciona todas las categorías si el identificador no existe", () => {
+        render(<ProductsAside {...defaultProps} selectedCategory={99} />);
+        expect(screen.getByRole("button", { name: "Todas las categorías" })).toHaveAttribute("aria-pressed", "true");
     });
 
-    // retorno exitoso de contenido parcial interno desplegado en interfaz cuando el llamado tiene el parámetro erróneo/incorrecto
-    it("debe mostrar todas las categorías cuando la categoría seleccionada no existe", () => {
-        render(
-            <ProductsAside
-                {...defaultProps}
-                selectedCategory={99}
-            />
-        );
-
-        expect(screen.getByRole("option", { name: "Todas las categorías" })).toBeInTheDocument();
-    });
-
-    // contenido parcial interno desplegado en interfaz exitosamente alterado/manipulado, y valor retornado correcto
-    it("debe comunicar el cambio de categoría como número", () => {
+    it("comunica el cambio de categoría como número", () => {
         const onCategoryChange = vi.fn();
-
-        render(
-            <ProductsAside
-                {...defaultProps}
-                onCategoryChange={onCategoryChange}
-            />
-        );
-
-        fireEvent.change(screen.getByRole("combobox", { name: "Categoría" }), {
-            target: { value: "2" },
-        });
-
+        render(<ProductsAside {...defaultProps} onCategoryChange={onCategoryChange} />);
+        fireEvent.click(screen.getByRole("button", { name: "Decoración" }));
         expect(onCategoryChange).toHaveBeenCalledWith(2);
     });
 
-    // contenido parcial alternativo interno desplegado en interfaz llamado exitosamente
-    it("debe configurar correctamente el slider de precio", () => {
+    it("permite expandir y cerrar los filtros en móvil", () => {
         render(<ProductsAside {...defaultProps} />);
-
-        expect(mocks.sliderProps).toHaveBeenCalledWith(
-            expect.objectContaining({
-                min: 0,
-                max: 2000000,
-                step: 50000,
-                value: [0, 500000],
-            })
-        );
+        const toggle = screen.getByRole("button", { name: "Categorías y filtros" });
+        expect(toggle).toHaveAttribute("aria-expanded", "false");
+        fireEvent.click(toggle);
+        expect(toggle).toHaveAttribute("aria-expanded", "true");
+        fireEvent.click(screen.getByRole("button", { name: "Decoración" }));
+        expect(toggle).toHaveAttribute("aria-expanded", "false");
     });
 
-    // contenido parcial alternativo interno desplegado en interfaz alterado/manipulado exitosamente
-    it("debe comunicar el nuevo rango de precios", () => {
+    it("configura el rango de precios", () => {
+        render(<ProductsAside {...defaultProps} />);
+        expect(mocks.sliderProps).toHaveBeenCalledWith(expect.objectContaining({
+            min: 0, max: 2000000, step: 50000, value: [0, 500000],
+        }));
+    });
+
+    it("comunica el nuevo rango de precios", () => {
         const onPriceChange = vi.fn();
-
-        render(
-            <ProductsAside
-                {...defaultProps}
-                onPriceChange={onPriceChange}
-            />
-        );
-
-        fireEvent.change(screen.getByTestId("price-slider"), {
-            target: { value: "750000" },
-        });
-
+        render(<ProductsAside {...defaultProps} onPriceChange={onPriceChange} />);
+        fireEvent.change(screen.getByTestId("price-slider"), { target: { value: "750000" } });
         expect(onPriceChange).toHaveBeenCalledWith([0, 750000]);
     });
 
-    // retorno exitoso de contenido parcial alternativo interno desplegado en interfaz, en su formato correcto
-    it("debe mostrar los límites del rango de precios formateados", () => {
+    it("muestra los límites formateados", () => {
         render(<ProductsAside {...defaultProps} />);
-
-        expect(
-            screen.getByText((_, element) =>
-                Boolean(
-                    element?.textContent?.replace(/\s/g, " ") ===
-                    formatToCurrency(0, "PYG", "es-PY").replace(/\s/g, " ")
-                )
-            )
-        ).toBeInTheDocument();
-
-        expect(
-            screen.getByText((_, element) =>
-                Boolean(
-                    element?.textContent?.replace(/\s/g, " ") ===
-                    formatToCurrency(500000, "PYG", "es-PY").replace(/\s/g, " ")
-                )
-            )
-        ).toBeInTheDocument();
+        for (const value of [0, 500000]) {
+            expect(screen.getByText((_, element) =>
+                element?.textContent?.replace(/\s/g, " ") === formatToCurrency(value, "PYG", "es-PY").replace(/\s/g, " ")
+            )).toBeInTheDocument();
+        }
     });
 });

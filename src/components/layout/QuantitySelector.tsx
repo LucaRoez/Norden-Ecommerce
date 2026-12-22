@@ -3,12 +3,14 @@ interface QuantitySelectorProps {
     quantity: number;
     onQuantityChange: (quantity: number) => void;
     maxStock: number | null;
+    compact?: boolean;
 }
 
 const QuantitySelector = ({
     quantity,
     onQuantityChange,
     maxStock,
+    compact = false,
 }: QuantitySelectorProps) => {
     const stockUnavailable = maxStock === null || maxStock <= 0;
 
@@ -21,8 +23,8 @@ const QuantitySelector = ({
     };
 
     return (
-        <div className="space-y-3 flex flex-col sm:flex-row sm:items-center sm:gap-3">
-            <div className="flex flex-col my-2 sm:mx-0 sm:me-2">
+        <div className={compact ? "flex flex-col items-start gap-1" : "space-y-3 flex flex-col sm:flex-row sm:items-center sm:gap-3"}>
+            <div className={compact ? "sr-only" : "flex flex-col my-2 sm:mx-0 sm:me-2"}>
                 <label className="font-medium flex self-center justify-center sm:text-base lg:text-lg">Cantidad</label>
                 {
                     stockUnavailable && (<label className="text-error font-semibold font-sm">sin stock</label>)
@@ -30,7 +32,7 @@ const QuantitySelector = ({
             </div>
 
             <div className="
-                flex items-center w-fit border border-border
+                flex items-center w-fit
                 text-sm sm:text-base lg:text-lg
             ">
                 <button
@@ -38,7 +40,11 @@ const QuantitySelector = ({
                     onClick={decrease}
                     disabled={quantity <= 1 || maxStock === 0 || stockUnavailable}
                     aria-label="Disminuir cantidad"
-                    className="size-9 sm:size-10 disabled:opacity-40"
+                    className="
+                        size-9 sm:size-10 disabled:opacity-40 border-[1.6px] border-border rounded-3xl
+                        leading-none pl-[1px] pb-[1px] mr-1 sm:mr-3 transition-colors duration-300
+                        hover:bg-primary-soft active:text-surface active:duration-0
+                    "
                 >
                     −
                 </button>
@@ -53,7 +59,11 @@ const QuantitySelector = ({
                     onClick={increase}
                     disabled={stockUnavailable || quantity >= maxStock }
                     aria-label="Aumentar cantidad"
-                    className="size-9 sm:size-10 disabled:opacity-40"
+                    className="
+                        size-9 sm:size-10 disabled:opacity-40 border-[1.6px] border-border rounded-3xl
+                        leading-none pl-[1px] pb-[1px] ml-1 sm:ml-3 transition-colors duration-300
+                        hover:bg-primary-soft active:text-surface active:duration-0
+                    "
                 >
                     +
                 </button>

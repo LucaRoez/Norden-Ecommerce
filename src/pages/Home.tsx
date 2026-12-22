@@ -10,8 +10,8 @@ const Home = () => (
         <Hero>
             <FeaturedProducts />
         </Hero>
-        <Banner />
         <TrustBar />
+        <Banner />
         <Categories />
     </div>
 );

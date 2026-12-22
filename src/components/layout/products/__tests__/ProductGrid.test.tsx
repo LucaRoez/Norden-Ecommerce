@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 
 import ProductGrid from "../ProductGrid";
 import { createProduct } from "@/services/__tests__/fixtures/productRanking";
@@ -53,4 +53,49 @@ describe("ProductGrid", () => {
         expect(screen.queryAllByTestId("product-card")).toHaveLength(0);
         expect(document.getElementById("product-grid")).toBeInTheDocument();
     });
+
+    it("ajusta la página al ampliar la pantalla", () => {
+        const originalWidth = window.innerWidth;
+        try {
+            window.innerWidth = 390;
+            const manyProducts = Array.from({ length: 14 }, (_, index) =>
+                createProduct({ id: String(index), name: "Producto " + index })
+            );
+            render(<ProductGrid products={manyProducts} query="" />);
+            fireEvent.click(screen.getByRole("button", { name: "4" }));
+            window.innerWidth = 1280;
+            fireEvent(window, new Event("resize"));
+            expect(screen.getByRole("button", { name: "2" })).toHaveAttribute("aria-current", "page");
+            expect(screen.getAllByTestId("product-card")).toHaveLength(2);
+        } finally {
+            window.innerWidth = originalWidth;
+        }
+    });
+    it.each([
+        [390, 4, 6],
+        [480, 6, 4],
+        [1024, 8, 3],
+        [1280, 12, 2],
+    ])("distribuye los 24 productos a %i px", (width, perPage, pages) => {
+        const originalWidth = window.innerWidth;
+        vi.stubGlobal("matchMedia", (query: string) => ({
+            matches: window.innerWidth >= Number(query.match(/\d+/)?.[0]),
+        }));
+        try {
+            window.innerWidth = width;
+            const catalog = Array.from({ length: 24 }, (_, index) =>
+                createProduct({ id: String(index + 1), name: "Producto " + (index + 1) })
+            );
+            render(<ProductGrid products={catalog} query="" />);
+            expect(screen.getAllByTestId("product-card")).toHaveLength(perPage);
+            fireEvent.click(screen.getByRole("button", { name: String(pages) }));
+            expect(screen.getAllByTestId("product-card")).toHaveLength(perPage);
+            expect(screen.getByText("Producto 24")).toBeInTheDocument();
+            expect(screen.getByRole("button", { name: "Siguiente" })).toBeDisabled();
+        } finally {
+            window.innerWidth = originalWidth;
+            vi.unstubAllGlobals();
+        }
+    });
+
 });

@@ -216,7 +216,9 @@ export default function Contact({ email, whatsapp, instagram }: ContactProps) {
                                 rows={5}
                                 value={form.message}
                                 onChange={handleChange}
-                                className="w-full bg-transparent border-b border-border py-3 outline-none resize-none focus:border-text"
+                                className="
+                                    w-full bg-transparent border-b border-border py-3 outline-none resize-none focus:border-text
+                                "
                                 placeholder="Escribí tu consulta..."
                             />
                         </div>
@@ -224,8 +226,9 @@ export default function Contact({ email, whatsapp, instagram }: ContactProps) {
                         <Button
                             type="submit"
                             className="
-                                flex items-center justify-center gap-3 py-6 px-8 md:text-lg bg-button-primary text-surface rounded-none
-                                hover:bg-button-secondary hover:text-text active:text-surface active:duration-0 transition-colors
+                                flex items-center justify-center gap-3 py-6 px-8 md:text-lg rounded-none
+                                bg-button-primary text-surface transition-colors
+                                hover:bg-button-secondary hover:text-text active:text-surface active:duration-0
                             "
                         >
                             Enviar consulta

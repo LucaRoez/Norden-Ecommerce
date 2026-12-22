@@ -270,6 +270,12 @@ describe("ProductsPage", () => {
     });
 
     describe("búsqueda", () => {
+        it("también admite el parámetro buscar del buscador principal", () => {
+            renderPage("/productos?buscar=lampara");
+            expect(screen.getAllByTestId("product")).toHaveLength(2);
+            expect(screen.getByTestId("product-grid")).toHaveAttribute("data-query", "lampara");
+        });
+
         // contenido filtrado correctamente por parámetros de búsqueda por URL
         it("filtra los productos por el texto de búsqueda", () => {
             renderPage("/productos?q=lampara");

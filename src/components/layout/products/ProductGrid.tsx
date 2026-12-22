@@ -3,9 +3,14 @@ import ProductCard from "./ProductCard";
 import type { Product } from "@/interfaces/product";
 
 const getProductsPerPage = () => {
-    if (window.matchMedia("(min-width: 1280px)").matches) return 12;
-    if (window.matchMedia("(min-width: 1024px)").matches) return 8;
-    if (window.matchMedia("(min-width: 480px)").matches) return 6;
+    if (typeof window === "undefined") return 4;
+    const matches = (minWidth: number) => typeof window.matchMedia === "function"
+        ? window.matchMedia(`(min-width: ${minWidth}px)`).matches
+        : window.innerWidth >= minWidth;
+
+    if (matches(1280)) return 10;
+    if (matches(1024)) return 8;
+    if (matches(480)) return 6;
     return 4;
 };
 
@@ -16,17 +21,26 @@ interface ProductGridProps {
 
 const ProductGrid = ({ products, query }: ProductGridProps) => {
     const [productsPerPage, setProductsPerPage] = useState(getProductsPerPage);
-    const [currentPage, setCurrentPage] = useState(1);
+    const [pagination, setPagination] = useState({ products, query, page: 1 });
+    if (pagination.products !== products || pagination.query !== query) {
+        setPagination({ products, query, page: 1 });
+    }
+    const currentPage = pagination.page;
 
     useEffect(() => {
         const handleResize = () => {
-            setProductsPerPage(getProductsPerPage());
+            const perPage = getProductsPerPage();
+            setProductsPerPage(perPage);
+            setPagination(previous => {
+                const page = Math.min(previous.page, Math.max(1, Math.ceil(products.length / perPage)));
+                return page === previous.page ? previous : { ...previous, page };
+            });
         };
 
         window.addEventListener("resize", handleResize);
 
         return () => window.removeEventListener("resize", handleResize);
-    }, []);
+    }, [products.length]);
 
     const totalPages = Math.ceil(products.length / productsPerPage);
 
@@ -36,20 +50,16 @@ const ProductGrid = ({ products, query }: ProductGridProps) => {
         startIndex + productsPerPage
     );
    
-    useEffect(() => {               // Volver a la primera página cuando cambien los resultados.
-        setCurrentPage(1);
-    }, [products, query]);
-
     const goToPage = (page: number) => {
         if (page >= 1 && page <= totalPages) {
-            setCurrentPage(page);
+            setPagination({ products, query, page });
         }
     };
 
     return (
         <section id="product-grid" className="my-5 min-w-0">
             <div className="
-                grid gap-4 grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))]
+                grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))]
             ">
                 {
                     currentProducts.map((product) => (
@@ -71,7 +81,10 @@ const ProductGrid = ({ products, query }: ProductGridProps) => {
                         <button
                             onClick={() => goToPage(currentPage - 1)}
                             disabled={currentPage === 1}
-                            className="px-3 py-2 border disabled:opacity-40 disabled:cursor-not-allowed"
+                            className="
+                                px-3 py-2 border disabled:opacity-40 disabled:cursor-not-allowed transition-colors
+                                duration-300 hover:cursor-pointer hover:bg-background-alt active:text-surface active:duration-0
+                            "
                         >
                             Anterior
                         </button>
@@ -88,7 +101,8 @@ const ProductGrid = ({ products, query }: ProductGridProps) => {
                                     className={`w-2rem md:w-[2.5rem] px-3 py-2 border ${
                                         currentPage === page
                                             ? "bg-primary text-surface border-primary"
-                                            : "hover:bg-background-alt"
+                                            : `transition-colors duration-300 hover:bg-background-alt
+                                            hover:cursor-pointer active:text-surface active:duration-0`
                                     }`}
                                 >
                                     {page}
@@ -99,7 +113,10 @@ const ProductGrid = ({ products, query }: ProductGridProps) => {
                         <button
                             onClick={() => goToPage(currentPage + 1)}
                             disabled={currentPage === totalPages}
-                            className="px-3 py-2 border disabled:opacity-40 disabled:cursor-not-allowed"
+                            className="
+                                px-3 py-2 border disabled:opacity-40 disabled:cursor-not-allowed transition-colors
+                                duration-300 hover:cursor-pointer hover:bg-background-alt active:text-surface active:duration-0
+                            "
                         >
                             Siguiente
                         </button>

@@ -1,9 +1,6 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import {
-    Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
-} from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
+import FeaturedSidebar from "./FeaturedSidebar";
 import { Slider } from "@/components/ui/slider";
 import type { Category } from "@/interfaces/category";
 import { formatToCurrency } from "@/utils/formats";
@@ -21,51 +18,62 @@ const ProductsAside = ({
     categories, selectedCategory, onCategoryChange, priceRange, onPriceChange, maxPrice,
 }: ProductsAsideProps) => {
     const [expanded, setExpanded] = useState(false);
-    const selectedCategoryName = categories.find(category => category.id === selectedCategory)?.name
-        ?? "Todas las categorías";
+    const activeCategory = categories.find(category => category.id === selectedCategory)?.id ?? 0;
 
     return (
-        <aside className="min-w-0 w-full bg-primary p-4 text-secondary-pale md:p-5">
+        <aside className="
+            min-w-0 border-y border-border py-3 md:col-start-1 md:row-start-1 md:row-span-2
+            md:border-y-0 md:border-r md:py-0 md:pr-6
+        ">
             <button type="button" aria-expanded={expanded} aria-controls="catalog-filters"
                 onClick={() => setExpanded(value => !value)}
-                className="flex w-full items-center justify-between font-semibold md:hidden">
-                Filtros
+                className="flex w-full items-center justify-between font-medium md:hidden">
+                Categorías y filtros
                 <ChevronDown className={`size-5 transition-transform ${expanded ? "rotate-180" : ""}`} />
             </button>
-            <div id="catalog-filters" className={`${expanded ? "block" : "hidden"} space-y-4 md:block`}>
-                <div className="hidden md:block">
-                    <h3 className="mb-1 text-lg font-semibold">Filtros</h3>
-                    <p className="text-sm">Ajustá los resultados del catálogo.</p>
-                </div>
-                <Separator className="mt-4" />
-                <section>
-                    <h4 className="mb-2 font-medium">Categorías</h4>
-                    <Select value={selectedCategory} onValueChange={value => onCategoryChange(Number(value))}>
-                        <SelectTrigger id="catalog-category"
-                            className="w-full rounded-none text-secondary-pale [&_svg]:text-secondary-pale">
-                            <SelectValue>{selectedCategoryName}</SelectValue>
-                        </SelectTrigger>
-                        <SelectContent className="rounded-none bg-secondary-dark text-secondary-light">
+            <div id="catalog-filters" className={`${expanded ? "block" : "hidden"} md:block`}>
+                <section className="mt-4 md:mt-0">
+                    <h2 className="border-b border-border pb-3 text-sm font-semibold uppercase tracking-wide">
+                        Categorías
+                    </h2>
+                    <nav aria-label="Categorías del catálogo" className="mt-2">
+                        <ul className="space-y-1">
                             {categories.map(category => (
-                                <SelectItem key={category.id} value={category.id}>{category.name}</SelectItem>
+                                <li key={category.id}>
+                                    <button type="button" aria-pressed={activeCategory === category.id}
+                                        onClick={() => {
+                                            onCategoryChange(category.id);
+                                            setExpanded(false);
+                                        }}
+                                        className={`
+                                            w-full rounded-sm border-l-2 px-3 py-2 text-left text-sm transition-colors
+                                            ${activeCategory === category.id
+                                                ? "border-primary bg-primary-soft font-semibold text-text"
+                                                : "border-transparent text-text-secondary hover:bg-background-alt hover:text-text"}
+                                            `}>
+                                        {category.name}
+                                    </button>
+                                </li>
                             ))}
-                        </SelectContent>
-                    </Select>
+                        </ul>
+                    </nav>
                 </section>
-                <Separator />
-                <section>
-                    <h4 className="font-medium">Precio</h4>
-                    <div className="mt-3">
+                <section className="mt-6 border-t border-border pt-5">
+                    <h2 className="text-sm font-semibold uppercase tracking-wide">Precio</h2>
+                    <div className="mt-4 px-1">
                         <Slider min={0} max={maxPrice} step={50000} value={priceRange}
+                            disabled={maxPrice <= 0}
                             onValueChange={value => { if (Array.isArray(value)) onPriceChange([...value]); }} />
                     </div>
-                    <div className="my-3 flex flex-wrap justify-between gap-2 text-sm">
+                    <div className="mt-3 flex flex-wrap justify-between gap-2 text-xs text-text-secondary">
                         <span>{formatToCurrency(priceRange[0], "PYG", "es-PY")}</span>
                         <span>{formatToCurrency(priceRange[1], "PYG", "es-PY")}</span>
                     </div>
                 </section>
             </div>
+            <FeaturedSidebar />
         </aside>
     );
 };
+
 export default ProductsAside;

@@ -14,7 +14,7 @@ const Categories = () => {
     }), []);
 
     return (
-        <section id="categories" className="mx-auto max-w-[1600px] px-5 pt-5 sm:px-5 lg:px-8 lg:pt-8 xl:px-10">
+        <section id="categories" className="mx-auto max-w-[1600px] px-5 pt-5 pb-2 sm:px-5 lg:px-8 lg:pt-8 lg:pb-5 xl:px-10">
             <Carousel opts={{ align: "start", loop: true }} plugins={[autoplay]}>
                 <h3 className="mb-5 pr-20 text-2xl font-semibold tracking-tight text-text lg:text-3xl">
                     Categorías destacadas
