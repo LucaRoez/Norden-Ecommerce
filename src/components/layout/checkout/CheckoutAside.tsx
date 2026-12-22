@@ -15,7 +15,7 @@ const CheckoutForm = ({ cartItems, shippingSelected }: CheckoutAsideProps) => {
     const total = subtotal + shippingSelected.cost;
 
     return (
-        <aside className="h-fit border border-border bg-surface-alt p-5">
+        <aside className="h-fit rounded-sm border border-border bg-surface-alt p-5">
             <h2 className="mb-4 text-xl md:text-2xl font-semibold">
                 Resumen de productos
             </h2>

@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 
 import { buildOrder, createOrder, deleteOrderByID } from "@/services/orderServices";
 import { decreaseStockBatch } from "@/services/inventoryServices";
+import { useAuth } from "@/hooks/useAuth";
+import { getUserProfile } from "@/services/userServices";
 
 import type { OrderCustomer } from "@/interfaces/order";
 import type { CartItemDetails } from "@/interfaces/cart";
@@ -13,6 +15,7 @@ type CustomerField = keyof OrderCustomer;
 
 type FormErrors = Partial<Record<CustomerField, string>>;
 
+// validaciones y campos de errores
 const validateField = (
     field: CustomerField,
     value: string
@@ -25,8 +28,11 @@ const validateField = (
 
     switch (field) {
         case "name":
-            if (normalizedValue.length < 3) {
-                return "Ingresá al menos 3 caracteres.";
+            if (!/^\S+\s+\S+/.test(normalizedValue)) {
+                return "Ingresá al menos tu nombre y apellido";
+            }
+            if (normalizedValue.length < 7) {
+                return "Ingresá al menos 7 caracteres.";
             }
             if (normalizedValue.length > 60) {
                 return "El nombre no puede superar los 60 caracteres.";
@@ -79,12 +85,6 @@ interface CheckoutFormProps {
 
 const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: CheckoutFormProps) => {
     const navigate = useNavigate();
-
-    const [errors, setErrors] = useState<FormErrors>({});
-    const [touched, setTouched] = useState<Partial<Record<CustomerField, boolean>>>({});
-    const [submitError, setSubmitError] = useState<string | null>(null);
-    const [isSubmitting, setIsSubmitting] = useState(false);
-
     const [customer, setCustomer] = useState<OrderCustomer>({
         name: "",
         email: "",
@@ -92,6 +92,39 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
         address: "",
         city: "",
     });
+
+    // recuperación del usuario completo
+    const { user } = useAuth();
+
+    useEffect(() => {
+        if (!user) return;
+
+        const loadProfile = () => {
+            try {
+                const profile = getUserProfile(user.id);
+
+                if (!profile) return;
+
+                setCustomer(prev => ({
+                    ...prev,
+                    name: profile.name,
+                    email: profile.email,
+                    phone: profile.phone,
+                    address: profile.address.street + " " + profile.address.number,
+                    city: profile.address.city,
+                }));
+            } catch (error) {
+                console.error("Error al recuperar el perfil:", error);
+            }
+        };
+
+        loadProfile();
+    }, [user]);
+
+    const [errors, setErrors] = useState<FormErrors>({});
+    const [touched, setTouched] = useState<Partial<Record<CustomerField, boolean>>>({});
+    const [submitError, setSubmitError] = useState<string | null>(null);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { name } = event.target;
@@ -263,7 +296,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                         autoComplete="name"
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? "name-error" : undefined}
-                        className="mt-1 w-full border border-border bg-surface px-3 py-2"
+                        className="mt-1 w-full rounded-sm border border-border bg-surface px-3 py-2"
                     />
                     {renderFieldError("name")}
                 </div>
@@ -281,7 +314,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                         autoComplete="email"
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? "email-error" : undefined}
-                        className="mt-1 w-full border border-border bg-surface px-3 py-2"
+                        className="mt-1 w-full rounded-sm border border-border bg-surface px-3 py-2"
                     />
                     {renderFieldError("email")}
                 </div>
@@ -301,7 +334,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                         aria-describedby={errors.phone ? "phone-error" : undefined}
                         minLength={7}
                         maxLength={20}
-                        className="mt-1 w-full border border-border bg-surface px-3 py-2"
+                        className="mt-1 w-full rounded-sm border border-border bg-surface px-3 py-2"
                     />
                     {renderFieldError("phone")}
                 </div>
@@ -318,7 +351,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                         autoComplete="street-address"
                         aria-invalid={Boolean(errors.address)}
                         aria-describedby={errors.address ? "address-error" : undefined}
-                        className="mt-1 w-full border border-border bg-surface px-3 py-2"
+                        className="mt-1 w-full rounded-sm border border-border bg-surface px-3 py-2"
                     />
                     {renderFieldError("address")}
                 </div>
@@ -335,7 +368,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                         autoComplete="address-level2"
                         aria-invalid={Boolean(errors.city)}
                         aria-describedby={errors.city ? "city-error" : undefined}
-                        className="mt-1 w-full border border-border bg-surface px-3 py-2"
+                        className="mt-1 w-full rounded-sm border border-border bg-surface px-3 py-2"
                     />
                     {renderFieldError("city")}
                 </div>
@@ -351,9 +384,9 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                             className={`
                                 flex md:text-lg cursor-pointer items-start gap-3 border p-4 transition-colors ${
                                     selectedShipping.id === option.id
-                                        ? "border-primary bg-surface-alt"
-                                        : "border-border"
-                                }`
+                                        ? "border-primary bg-surface-alt hover:bg-surface-raised active:bg-surface-dark"
+                                        : "border-border hover:bg-secondary-soft active:bg-secondary-dark"
+                                } group rounded-sm duration-300 active:duration-0`
                             }
                         >
                             <input
@@ -366,13 +399,34 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                             />
 
                             <span className="flex-1">
-                                <span className="block md:text-base font-medium">{option.label}</span>
-                                <span className="block text-sm md:text-base text-text-secondary">
+                                <span className={`
+                                    block md:text-base font-medium ${
+                                        selectedShipping.id === option.id
+                                        ? "group-active:text-text-inverse"
+                                        : "group-active:text-accent-pale"
+                                    }
+                                `}>
+                                    {option.label}
+                                </span>
+
+                                <span className={`
+                                    block text-sm md:text-base text-text-secondary ${
+                                        selectedShipping.id === option.id
+                                        ? "group-active:text-text-subtle"
+                                        : "group-active:text-accent-pale"
+                                    }
+                                `}>
                                     {option.description}
                                 </span>
                             </span>
 
-                            <span className="whitespace-nowrap text-sm md:text-base font-medium">
+                            <span className={`
+                                whitespace-nowrap text-sm md:text-base font-medium ${
+                                    selectedShipping.id === option.id
+                                    ? "group-active:text-text-inverse"
+                                    : "group-active:text-accent-pale"
+                                }
+                            `}>
                                 {option.cost === 0
                                     ? "Gratis"
                                     : option.cost.toLocaleString("es-PY", {
@@ -394,7 +448,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                 )
             }
             <Button type="submit" disabled={isSubmitting}
-                className="w-full px-6 py-4 rounded-none bg-primary text-surface sm:text-lg lg:text-xl lg:px-8 lg:py-5
+                className="w-full px-6 py-4 rounded-sm bg-primary text-surface sm:text-lg lg:text-xl lg:px-8 lg:py-5
                     transition-all duration-400 hover:bg-button-secondary hover:text-text active:text-surface
                     active:bg-primary active:duration-0 hover:cursor-pointer active:font-semibold
                 "

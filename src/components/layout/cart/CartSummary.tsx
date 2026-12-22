@@ -42,8 +42,10 @@ const CartSummary = ({ items, hasPendingChanges, onConfirmChanges, getQuantity }
 
     return (
         <div className="sticky top-6 h-fit rounded-xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+
             <h2 className="text-xl font-semibold">Resumen del carrito</h2>
             <p className="mt-1 text-sm text-text-secondary">Revisá los detalles de tu compra.</p>
+
             <dl className="mt-6 space-y-3 text-sm">
                 <div className="flex justify-between gap-3">
                     <dt className="text-text-secondary">Total de productos</dt><dd>{totalItems}</dd>
@@ -58,10 +60,12 @@ const CartSummary = ({ items, hasPendingChanges, onConfirmChanges, getQuantity }
                     <dt>Total de productos</dt><dd>{formatToCurrency(totalAmount, "PYG", "es-PY")}</dd>
                 </div>
             </dl>
+
             <div className="mt-5 space-y-3 border-t border-border pt-5 text-sm text-text-secondary">
                 <Link to="/envios" className="flex items-center gap-3 hover:text-text">
                     <Truck className="size-5" /> Envíos y entregas
                 </Link>
+                
                 <Link to="/cambios-y-devoluciones" className="flex items-center gap-3 hover:text-text">
                     <Package className="size-5" /> Cambios y devoluciones
                 </Link>

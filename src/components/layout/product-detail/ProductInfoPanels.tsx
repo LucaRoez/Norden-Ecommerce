@@ -57,108 +57,110 @@ const ProductInfoPanels = ({ product }: { product: Product }) => {
         <div className="flex flex-col gap-2">
 
             {/* Especificaciones */}
-            {product.specifications.length > 0 && (
-                <details
-                    open
-                    className="
-                        group border border-border
-                        rounded-md overflow-hidden
-                    "
-                >
+            {
+                product.specifications.length > 0 && (
+                    <details
+                        open
+                        className="
+                            group border border-border
+                            rounded-md overflow-hidden
+                        "
+                    >
 
-                    <summary className="
-                        list-none cursor-pointer
-                        flex items-center justify-between
-                        gap-3 px-4 py-4
-                        font-semibold
-                        hover:bg-button-secondary/30
-                        transition-colors
-                    ">
-
-                        <span className="flex items-center gap-3">
-                            <ListFilter size={19} />
-                            Especificaciones
-                        </span>
-
-                        <ChevronDown
-                            size={19}
-                            className="
-                                shrink-0
-                                transition-transform duration-300
-                                group-open:rotate-180
-                            "
-                        />
-
-                    </summary>
-
-                    <div className="
-                        border-t border-border
-                        p-4 sm:p-5
-                    ">
-
-                        <div className="
-                            grid grid-cols-1 sm:grid-cols-2
-                            gap-x-8
+                        <summary className="
+                            list-none cursor-pointer
+                            flex items-center justify-between
+                            gap-3 px-4 py-4
+                            font-semibold
+                            hover:bg-button-secondary/30
+                            transition-colors
                         ">
 
-                            {Object.entries(groupedSpecifications).map(
-                                ([group, specs]) => (
+                            <span className="flex items-center gap-3">
+                                <ListFilter size={19} />
+                                Especificaciones
+                            </span>
 
-                                    <div
-                                        key={group}
-                                        className="min-w-0 mb-5 last:mb-0"
-                                    >
+                            <ChevronDown
+                                size={19}
+                                className="
+                                    shrink-0
+                                    transition-transform duration-300
+                                    group-open:rotate-180
+                                "
+                            />
 
-                                        <h4 className="
-                                            font-semibold
-                                            text-sm sm:text-base
-                                            mb-2
-                                        ">
-                                            {group}
-                                        </h4>
+                        </summary>
 
-                                        <dl>
-                                            {specs.map(spec => (
-                                                <div
-                                                    key={`${group}-${spec.label}`}
-                                                    className="
-                                                        flex justify-between
-                                                        gap-3 py-2
-                                                        border-b border-border
-                                                        last:border-b-0
-                                                        text-sm
-                                                    "
-                                                >
+                        <div className="
+                            border-t border-border
+                            p-4 sm:p-5
+                        ">
 
-                                                    <dt className="
-                                                        text-text-secondary
-                                                        min-w-0
-                                                    ">
-                                                        {spec.label}
-                                                    </dt>
+                            <div className="
+                                grid grid-cols-1 sm:grid-cols-2
+                                gap-x-8
+                            ">
 
-                                                    <dd className="
-                                                        text-right font-medium
-                                                        shrink-0
-                                                    ">
-                                                        {spec.value}
-                                                    </dd>
+                                {Object.entries(groupedSpecifications).map(
+                                    ([group, specs]) => (
 
-                                                </div>
-                                            ))}
-                                        </dl>
+                                        <div
+                                            key={group}
+                                            className="min-w-0 mb-5 last:mb-0"
+                                        >
 
-                                    </div>
+                                            <h4 className="
+                                                font-semibold
+                                                text-sm sm:text-base
+                                                mb-2
+                                            ">
+                                                {group}
+                                            </h4>
 
-                                )
-                            )}
+                                            <dl>
+                                                {specs.map(spec => (
+                                                    <div
+                                                        key={`${group}-${spec.label}`}
+                                                        className="
+                                                            flex justify-between
+                                                            gap-3 py-2
+                                                            border-b border-border
+                                                            last:border-b-0
+                                                            text-sm
+                                                        "
+                                                    >
+
+                                                        <dt className="
+                                                            text-text-secondary
+                                                            min-w-0
+                                                        ">
+                                                            {spec.label}
+                                                        </dt>
+
+                                                        <dd className="
+                                                            text-right font-medium
+                                                            shrink-0
+                                                        ">
+                                                            {spec.value}
+                                                        </dd>
+
+                                                    </div>
+                                                ))}
+                                            </dl>
+
+                                        </div>
+
+                                    )
+                                )}
+
+                            </div>
 
                         </div>
 
-                    </div>
-
-                </details>
-            )}
+                    </details>
+                )
+            }
 
             {/* Envío y entrega */}
             <details className="

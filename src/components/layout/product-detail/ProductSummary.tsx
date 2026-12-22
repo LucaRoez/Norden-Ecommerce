@@ -88,7 +88,7 @@ const ProductSummary = ({
 
     const handleBuyNow = () => {
         if (handleAdd()) {
-            navigate("/cart");
+            navigate("/checkout");
         }
     };
 

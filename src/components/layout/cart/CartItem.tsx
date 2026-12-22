@@ -47,12 +47,18 @@ const CartItem = ({ product, variant, quantity, onRemove, onQuantityChange }: Ca
     */
 
     return (
-        <Card className="grid min-w-0 grid-cols-[6rem_minmax(0,1fr)] gap-0 overflow-hidden rounded-xl border border-border bg-surface py-0 text-text shadow-sm sm:grid-cols-[9rem_minmax(0,1fr)] xl:grid-cols-[11rem_minmax(0,1fr)]">
+        <Card className="
+            grid min-w-0 grid-cols-[6rem_minmax(0,1fr)] gap-0 overflow-hidden
+            rounded-xl border border-border bg-surface py-0 text-text shadow-sm
+            sm:grid-cols-[9rem_minmax(0,1fr)] xl:grid-cols-[11rem_minmax(0,1fr)]
+        ">
+
             <Link to={`/productos/${product.id}`} className="relative block min-h-28 overflow-hidden bg-background">
                 <img src={getAsset(variant.images[0])} alt={`${product.name} - ${variant.color.name}`}
                     className="absolute inset-0 size-full object-cover"
                 />
             </Link>
+
             <div className="flex min-w-0 flex-col gap-4 p-3 sm:p-5">
                 <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">

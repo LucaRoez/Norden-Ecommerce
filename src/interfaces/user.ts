@@ -1,8 +1,8 @@
-export interface User {
-    id: string;
-    name: string;
-    email: string;
+import type { User as UserAuth } from "@/contexts/AuthContext";
+
+export interface User extends UserAuth {
     phone: string;
+    address: Address;
     passwordHash?: string;
     createdAt: string;
 }
