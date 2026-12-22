@@ -25,15 +25,15 @@ const QuantitySelector = ({
     return (
         <div className={compact ? "flex flex-col items-start gap-1" : "space-y-3 flex flex-col sm:flex-row sm:items-center sm:gap-3"}>
             <div className={compact ? "sr-only" : "flex flex-col my-2 sm:mx-0 sm:me-2"}>
-                <label className="font-medium flex self-center justify-center sm:text-base lg:text-lg">Cantidad</label>
+                <label className="font-medium flex self-center justify-center lg:text-lg">Cantidad</label>
                 {
                     stockUnavailable && (<label className="text-error font-semibold font-sm">sin stock</label>)
                 }
             </div>
 
             <div className="
-                flex items-center w-fit
-                text-sm sm:text-base lg:text-lg
+                flex self-center items-center w-fit
+                text-sm lg:text-lg
             ">
                 <button
                     type="button"
@@ -42,7 +42,7 @@ const QuantitySelector = ({
                     aria-label="Disminuir cantidad"
                     className="
                         size-9 sm:size-10 disabled:opacity-40 border-[1.6px] border-border rounded-3xl
-                        leading-none pl-[1px] pb-[1px] mr-1 sm:mr-3 transition-colors duration-300
+                        leading-none pb-[1.5px] mr-1 sm:mr-3 transition-colors duration-300
                         hover:bg-primary-soft active:text-surface active:duration-0
                     "
                 >
@@ -61,7 +61,7 @@ const QuantitySelector = ({
                     aria-label="Aumentar cantidad"
                     className="
                         size-9 sm:size-10 disabled:opacity-40 border-[1.6px] border-border rounded-3xl
-                        leading-none pl-[1px] pb-[1px] ml-1 sm:ml-3 transition-colors duration-300
+                        leading-none pb-[1.5px] ml-1 sm:ml-3 transition-colors duration-300
                         hover:bg-primary-soft active:text-surface active:duration-0
                     "
                 >

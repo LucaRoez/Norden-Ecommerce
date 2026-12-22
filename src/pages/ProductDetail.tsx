@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, Navigate } from "react-router";
 
-import ProductBreadcrumb  from "@/components/layout/product-detail/ProductBreadcrumb";
 import ProductImages from "@/components/layout/product-detail/ProductImages";
 import ProductSummary from "@/components/layout/product-detail/ProductSummary";
 import ProductDescription from "@/components/layout/product-detail/ProductDescription";
@@ -14,57 +13,67 @@ import { useCart } from "@/hooks/useCart";
 const ProductDetail = () => {
     const { addItem } = useCart();
     const { id } = useParams<{ id: string }>();
-    const [selectedVariantID, setSelectedVariantID] = useState<string | null>(
-        null
-    );
+    const [selectedVariantID, setSelectedVariantID] = useState<string | null>(null);
 
-    useEffect(() => {                           // reinicia la selección al cambiar de producto
+    useEffect(() => {
         setSelectedVariantID(null);
     }, [id]);
 
     const product = getProductByID(id);
-    if (!product)                               // seguro contra errores de usuario
-        return <Navigate to="/404" replace />;
+
+    if (!product) return <Navigate to="/404" replace />;
 
     const category = getCategoryByID(product.categoryId) ?? getCategories()[0];
 
     const selectedVariant =
-        product.variants.find(
-            (variant) => variant.id === selectedVariantID
-        ) ?? product.variants[0] ?? null;
+        product.variants.find(v => v.id === selectedVariantID) ??
+        product.variants[0] ??
+        null;
 
     const productImages = selectedVariant
         ? selectedVariant.images
         : [product.image];
-    
+
     return (
-        <article className="bg-surface">
-            <section className="grid grid-rows-[3rem_1fr]">
-                <section className="flex justify-center items-center">
-                    <ProductBreadcrumb productName={product.name} categoryName={category.name} categorySlug={category.slug} />
-                </section>
-                <section className="grid grid-cols-1 sm:grid-cols-2">
-                    <ProductImages
-                        images={productImages}
-                        alt={
-                            selectedVariant
-                                ? `${product.name} - ${selectedVariant.id}`
-                                : product.name
-                        }
-                    />
-                    <ProductSummary
-                        product={product}
-                        selectedVariant={selectedVariant}
-                        onVariantChange={setSelectedVariantID}
-                        handleAddToCart={addItem}
-                    />
-                </section>
+        <article className="bg-surface text-text min-h-screen">
+
+            <section className="
+                grid grid-cols-1 lg:grid-cols-2
+                gap-6 lg:gap-8 xl:gap-12
+                px-4 py-6 sm:px-6 lg:px-8 xl:px-12
+                max-w-[1800px] mx-auto
+            ">
+
+                <ProductImages
+                    images={productImages}
+                    alt={
+                        selectedVariant
+                            ? `${product.name} - ${selectedVariant.color.name}`
+                            : product.name
+                    }
+                />
+
+                <ProductSummary
+                    product={product}
+                    categoryName={category.name}
+                    categorySlug={category.slug}
+                    selectedVariant={selectedVariant}
+                    onVariantChange={setSelectedVariantID}
+                    handleAddToCart={addItem}
+                />
+
             </section>
-            <section>
+
+            <section className="
+                max-w-[1800px] mx-auto
+                px-4 sm:px-6 lg:px-8 xl:px-12
+                pb-12
+            ">
                 <ProductDescription product={product} />
             </section>
+
         </article>
-    )
-}
+    );
+};
 
 export default ProductDetail;
