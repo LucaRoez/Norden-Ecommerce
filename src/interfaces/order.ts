@@ -26,6 +26,7 @@ export interface OrderShipping {
 
 export interface Order {
     id: string;
+    userId: string | null;
     createdAt: string;
     status: OrderStatus;
     customer: OrderCustomer;

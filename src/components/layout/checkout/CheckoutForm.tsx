@@ -8,8 +8,10 @@ import { getUserProfile } from "@/services/userServices";
 
 import type { OrderCustomer } from "@/interfaces/order";
 import type { CartItemDetails } from "@/interfaces/cart";
+import type { Address } from "@/interfaces/user";
 import { Button } from "@/components/ui/button";
 import { SHIPPING_OPTIONS, type ShippingMethodId } from "@/pages/Checkout";
+import { validateCommonField } from "@/utils/validations";
 
 type CustomerField = keyof OrderCustomer;
 
@@ -20,57 +22,26 @@ const validateField = (
     field: CustomerField,
     value: string
 ): string => {
+    if (field !== "address") {
+        return validateCommonField(field, value);
+    }
+
     const normalizedValue = value.trim();
 
     if (!normalizedValue) {
         return "Este campo es obligatorio.";
     }
 
-    switch (field) {
-        case "name":
-            if (!/^\S+\s+\S+/.test(normalizedValue)) {
-                return "Ingresá al menos tu nombre y apellido";
-            }
-            if (normalizedValue.length < 7) {
-                return "Ingresá al menos 7 caracteres.";
-            }
-            if (normalizedValue.length > 60) {
-                return "El nombre no puede superar los 60 caracteres.";
-            }
-            if (!/^[\p{L}\s'-]+$/u.test(normalizedValue)) {
-                return "Ingresá un nombre válido.";
-            }
-            break;
+    if (normalizedValue.length < 5) {
+        return "Ingresá una dirección más completa.";
+    }
 
-        case "email":
-            if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(normalizedValue)) {
-                return "Ingresá un correo electrónico válido.";
-            }
-            break;
+    if (normalizedValue.length > 120) {
+        return "La dirección no puede superar los 120 caracteres.";
+    }
 
-        case "phone":
-            if (!/^[0-9+() -]{7,20}$/.test(normalizedValue)) {
-                return "Ingresá un teléfono válido (7 a 20 caracteres).";
-            }
-            break;
-
-        case "address":
-            if (normalizedValue.length < 5) {
-                return "Ingresá una dirección más completa.";
-            }
-            if (normalizedValue.length > 120) {
-                return "La dirección no puede superar los 120 caracteres.";
-            }
-            if (!/^[\p{L}\s'-.,#]+$/u.test(normalizedValue)) {
-                return "La dirección solo puede contener letras, números, espacios y los caracteres especiales: . , #";
-            }
-            break;
-
-        case "city":
-            if (normalizedValue.length < 2) {
-                return "Ingresá una ciudad válida.";
-            }
-            break;
+    if (!/^[\p{L}\d\s'-.,#/]+$/u.test(normalizedValue)) {
+        return "Ingresá una dirección válida.";
     }
 
     return "";
@@ -92,34 +63,59 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
         address: "",
         city: "",
     });
+    const [savedAddress, setSavedAddress] = useState<Address | null>(null);
+    const [useSavedAddress, setUseSavedAddress] = useState(true);
 
     // recuperación del usuario completo
     const { user } = useAuth();
 
     useEffect(() => {
-        if (!user) return;
+        if (!user) {
+            setSavedAddress(null);
+            setUseSavedAddress(false);
+            return;
+        }
 
-        const loadProfile = () => {
-            try {
-                const profile = getUserProfile(user.id);
+        try {
+            const profile = getUserProfile(user.id);
 
-                if (!profile) return;
+            if (!profile) return;
 
-                setCustomer(prev => ({
-                    ...prev,
-                    name: profile.name,
-                    email: profile.email,
-                    phone: profile.phone,
-                    address: profile.address.street + " " + profile.address.number,
-                    city: profile.address.city,
-                }));
-            } catch (error) {
-                console.error("Error al recuperar el perfil:", error);
-            }
-        };
+            setCustomer(prev => ({
+                ...prev,
+                name: profile.name,
+                email: profile.email,
+                phone: profile.phone,
+                address: `${profile.address.street} ${profile.address.number}`,
+                city: profile.address.city,
+            }));
 
-        loadProfile();
+            setSavedAddress(profile.address);
+
+        } catch (error) {
+            console.error("Error al recuperar el perfil:", error);
+        }
     }, [user]);
+
+    const handleSavedAddressChange = (
+        checked: boolean
+    ) => {
+        setUseSavedAddress(checked);
+
+        if (checked && savedAddress) {
+            setCustomer(prev => ({
+                ...prev,
+                address: `${savedAddress.street} ${savedAddress.number}`,
+                city: savedAddress.city,
+            }));
+        } else {
+            setCustomer(prev => ({
+                ...prev,
+                address: "",
+                city: "",
+            }));
+        }
+    };
 
     const [errors, setErrors] = useState<FormErrors>({});
     const [touched, setTouched] = useState<Partial<Record<CustomerField, boolean>>>({});
@@ -208,7 +204,8 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                 {
                     method: selectedShipping.label,
                     cost: selectedShipping.cost,
-                }
+                },
+                user?.id ?? null
             );
 
             createOrder(order);
@@ -339,6 +336,22 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                     {renderFieldError("phone")}
                 </div>
 
+                {
+                    savedAddress && (
+                        <label className="flex items-center gap-3 cursor-pointer mb-2">
+                            <input
+                                type="checkbox" className="h-3 w-3 accent-primary"
+                                checked={useSavedAddress}
+                                onChange={e => handleSavedAddressChange(e.target.checked)}
+                            />
+
+                            <span className="text-sm">
+                                Utilizar mi dirección registrada
+                            </span>
+                        </label>
+                    )
+                }
+
                 <div>
                     <label htmlFor="address">Dirección</label>
                     <input
@@ -347,6 +360,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                         value={customer.address}
                         onChange={handleChange}
                         onBlur={handleBlur}
+                        readOnly={useSavedAddress}
                         required
                         autoComplete="street-address"
                         aria-invalid={Boolean(errors.address)}
@@ -364,6 +378,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                         value={customer.city}
                         onChange={handleChange}
                         onBlur={handleBlur}
+                        readOnly={useSavedAddress}
                         required
                         autoComplete="address-level2"
                         aria-invalid={Boolean(errors.city)}
@@ -395,7 +410,7 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                                 value={option.id}
                                 checked={selectedShipping.id === option.id}
                                 onChange={() => onSelect(option.id)}
-                                className="mt-1 md:size-4"
+                                className="mt-1 md:size-4 accent-accent"
                             />
 
                             <span className="flex-1">
@@ -427,13 +442,15 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                                     : "group-active:text-accent-pale"
                                 }
                             `}>
-                                {option.cost === 0
-                                    ? "Gratis"
-                                    : option.cost.toLocaleString("es-PY", {
-                                        style: "currency",
-                                        currency: "PYG",
-                                        maximumFractionDigits: 0,
-                                    })}
+                                {
+                                    option.cost === 0
+                                        ? "Gratis"
+                                        : option.cost.toLocaleString("es-PY", {
+                                            style: "currency",
+                                            currency: "PYG",
+                                            maximumFractionDigits: 0,
+                                        })
+                                }
                             </span>
                         </label>
                     ))

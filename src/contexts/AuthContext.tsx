@@ -1,19 +1,19 @@
 import { createContext, useState, type ReactNode } from "react";
 
-export interface User {
+export interface AuthUser {
   id: string;
   name: string;
   email: string;
 }
 
-interface StoredUser extends User {
+interface StoredUser extends AuthUser {
   password: string;
 }
 
 interface AuthContextType {
-  user: User | null;
+  user: AuthUser | null;
   isAuthenticated: boolean;
-  register: (name: string, email: string, password: string) => boolean;
+  register: (name: string, email: string, password: string) => AuthUser | null ;
   login: (email: string, password: string) => boolean;
   logout: () => void;
 }
@@ -24,17 +24,17 @@ const USERS_KEY = "norden_users";
 const SESSION_KEY = "norden_session";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-    const [user, setUser] = useState<User | null>(() => {
+    const [user, setUser] = useState<AuthUser | null>(() => {
         const session = localStorage.getItem(SESSION_KEY);
         return session ? JSON.parse(session) : null;
     });
 
-  const register = (name: string, email: string, password: string): boolean => {
+  const register = (name: string, email: string, password: string): AuthUser | null => {
     const users: StoredUser[] = JSON.parse(
       localStorage.getItem(USERS_KEY) || "[]"
     );
 
-    if (users.some((u) => u.email === email)) return false;
+    if (users.some((u) => u.email === email)) return null;
 
     const newUser: StoredUser = {
       id: crypto.randomUUID(),
@@ -50,7 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     setUser(publicUser);
 
-    return true;
+    return publicUser;
   };
 
   const login = (email: string, password: string): boolean => {

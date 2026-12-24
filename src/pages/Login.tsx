@@ -2,26 +2,80 @@ import { useState, type SubmitEvent } from "react";
 import { Link, useNavigate } from "react-router";
 
 import { useAuth } from "@/hooks/useAuth";
+import { validateCommonField } from "@/utils/validations";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { FieldError } from "@/components/layout/FieldError";
+
+type LoginField = "email" | "password";
+
+type LoginErrors = Partial<Record<LoginField, string>>;
+
+const validateLoginField = (
+    field: LoginField,
+    value: string
+): string => {
+    if (!value.trim()) {
+        return "Este campo es obligatorio.";
+    }
+
+    switch (field) {
+        case "email":
+            return validateCommonField("email", value);
+
+        case "password":
+            return "";
+    }
+};
 
 export default function Login() {
     const { login } = useAuth();
     const navigate = useNavigate();
 
+    const [errors, setErrors] = useState<LoginErrors>({});
+    const [touched, setTouched] = useState<Partial<Record<LoginField, boolean>>>({});
+
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
+
+    const handleChange = (
+        field: LoginField,
+        value: string
+    ) => {
+        if (touched[field]) {
+            setErrors(prev => ({
+                ...prev,
+                [field]: validateLoginField(field, value),
+            }));
+        }
+
+        if (field === "email") setEmail(value);
+        if (field === "password") setPassword(value);
+    };
+
+    const handleBlur = (field: LoginField, value: string) => {
+        setTouched(prev => ({
+            ...prev,
+            [field]: true,
+        }));
+
+        setErrors(prev => ({
+            ...prev,
+            [field]: validateLoginField(field, value),
+        }));
+    };
 
     const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         setError("");
 
         if (login(email.trim(), password)) {
-        navigate("/cuenta");
+            navigate("/cuenta");
         } else {
-        setError("El correo electrónico o la contraseña son incorrectos.");
+            setError("El correo electrónico o la contraseña son incorrectos.");
         }
     };
 
@@ -41,6 +95,14 @@ export default function Login() {
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-5">
+                    {
+                        error && (
+                            <p role="alert" className="text-sm text-destructive">
+                                {error}
+                            </p>
+                        )
+                    }
+
                     <div className="space-y-2">
                         <Label htmlFor="email">Correo electrónico</Label>
                         <Input
@@ -49,11 +111,13 @@ export default function Login() {
                             autoComplete="email"
                             placeholder="nombre@ejemplo.com"
                             value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            onChange={e => handleChange("email", e.target.value)}
+                            onBlur={e => handleBlur("email", e.target.value)}
                             required
-                            className="rounded-none"
+                            className="rounded-sm"
                         />
                     </div>
+                    <FieldError error={errors.email} touched={touched.email} />
 
                     <div className="space-y-2">
                         <Label htmlFor="password">Contraseña</Label>
@@ -63,20 +127,16 @@ export default function Login() {
                             autoComplete="current-password"
                             placeholder="Tu contraseña"
                             value={password}
-                            onChange={(e) => setPassword(e.target.value)}
+                            onChange={e => handleChange("password", e.target.value)}
+                            onBlur={e => handleBlur("password", e.target.value)}
                             required
-                            className="rounded-none"
+                            className="rounded-sm"
                         />
                     </div>
-
-                    {error && (
-                        <p role="alert" className="text-sm text-destructive">
-                            {error}
-                        </p>
-                    )}
+                    <FieldError error={errors.password} touched={touched.password} />
 
                     <Button type="submit" className="
-                        w-full rounded-none transition-colors duration-400 bg-button-primary text-surface
+                        w-full rounded-sm transition-colors duration-400 bg-button-primary text-surface
                         hover:bg-button-secondary hover:text-text active:text-surface active:duration-0
                     ">
                         Iniciar sesión

@@ -1,4 +1,3 @@
-
 import type {
     Order,
     OrderCustomer,
@@ -20,7 +19,7 @@ const isNonEmptyString = (value: unknown): value is string =>
 const isValidAmount = (value: unknown): value is number =>
     typeof value === "number" && Number.isFinite(value) && value >= 0;
 
-const isOrderItem = (value: unknown): boolean => {
+const isOrderItem = (value: unknown): value is OrderItem => {
     if (!isRecord(value)) return false;
 
     const {
@@ -54,6 +53,7 @@ const isOrder = (value: unknown): value is Order => {
 
     const {
         id,
+        userId,
         createdAt,
         status,
         customer,
@@ -65,6 +65,7 @@ const isOrder = (value: unknown): value is Order => {
 
     if (
         !isNonEmptyString(id) ||
+        !(userId === null || isNonEmptyString(userId)) ||
         !isNonEmptyString(createdAt) ||
         Number.isNaN(Date.parse(createdAt)) ||
         status !== "pending" ||
@@ -94,7 +95,7 @@ const isOrder = (value: unknown): value is Order => {
     }
 
     const calculatedSubtotal = items.reduce(
-        (sum, item) => sum + (item as Order["items"][number]).subtotal,
+        (sum, item) => sum + item.subtotal,
         0
     );
 
@@ -108,7 +109,8 @@ const isOrder = (value: unknown): value is Order => {
 export const buildOrder = (
     customer: OrderCustomer,
     items: CartItemDetails[],
-    shipping: OrderShipping
+    shipping: OrderShipping,
+    userId: string | null
 ): Order => {
     if (items.length === 0) {
         throw new AppError(
@@ -137,6 +139,7 @@ export const buildOrder = (
 
     return {
         id: crypto.randomUUID(),
+        userId,
         createdAt: new Date().toISOString(),
         status: "pending",
         customer,
@@ -184,7 +187,7 @@ export const getOrders = (): Order[] => {
         );
     }
 
-    if (!storedOrders) return [];
+    if (storedOrders === null) return [];
 
     try {
         const parsedData: unknown = JSON.parse(storedOrders);
