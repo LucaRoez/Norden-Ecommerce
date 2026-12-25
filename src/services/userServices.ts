@@ -38,10 +38,17 @@ const USERS_PROFILE_KEY = "norden_user_profiles";
 const INITIAL_USER_PROFILES: User[] = [];
 
 const getStoredProfiles = (): User[] => {
-    return JSON.parse(
+    const storedProfiles = JSON.parse(
         localStorage.getItem(USERS_PROFILE_KEY) ??
         JSON.stringify(INITIAL_USER_PROFILES)
     );
+
+    return storedProfiles.map((profile: User) => ({
+        ...profile,
+        favoriteProductIds: Array.isArray(profile.favoriteProductIds)
+            ? profile.favoriteProductIds
+            : [],
+    }));
 };
 
 export const getUserProfile = (userId: string): User | null => {
@@ -57,9 +64,14 @@ export const createUserProfile = (profile: User): void => {
         throw new Error("El perfil de usuario ya existe.");
     }
 
+    const newProfile: User = {
+        ...profile,
+        favoriteProductIds: profile.favoriteProductIds ?? [],
+    };
+
     localStorage.setItem(
         USERS_PROFILE_KEY,
-        JSON.stringify([...profiles, profile])
+        JSON.stringify([...profiles, newProfile])
     );
 };
 
@@ -77,6 +89,9 @@ export const updateUserProfile = (
     profiles[index] = {
         ...profiles[index],
         ...data,
+        favoriteProductIds:
+            data.favoriteProductIds ??
+            profiles[index].favoriteProductIds
     };
 
     localStorage.setItem(USERS_PROFILE_KEY, JSON.stringify(profiles));
@@ -89,4 +104,27 @@ export const deleteUserProfile = (userId: string): void => {
         USERS_PROFILE_KEY,
         JSON.stringify(profiles.filter(user => user.id !== userId))
     );
+};
+
+export const toggleFavoriteProduct = (
+    userId: string,
+    productId: string
+): string[] => {
+    const profile = getUserProfile(userId);
+
+    if (!profile) {
+        throw new Error("No se encontró el perfil del usuario.");
+    }
+
+    const isFavorite = profile.favoriteProductIds.includes(productId);
+
+    const updatedFavorites = isFavorite
+        ? profile.favoriteProductIds.filter(id => id !== productId)
+        : [...profile.favoriteProductIds, productId];
+
+    updateUserProfile(userId, {
+        favoriteProductIds: updatedFavorites,
+    });
+
+    return updatedFavorites;
 };

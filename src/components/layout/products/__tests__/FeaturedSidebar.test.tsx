@@ -11,8 +11,18 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/services/productServices", () => ({ getFeaturedProducts: mocks.getFeaturedProducts }));
+
 vi.mock("@/services/searchAnalyticsServices", () => ({ registerProductEvent: mocks.registerProductEvent }));
+
 vi.mock("@/utils/assets", () => ({ getAsset: (path: string) => path }));
+
+vi.mock("@/hooks/useAuth", () => ({
+    useAuth: () => ({
+        user: null,
+        isAuthenticated: false,
+    }),
+}));
+
 vi.mock("@/components/ui/carousel", () => ({
     Carousel: ({ children }: { children: ReactNode }) => <div>{children}</div>,
     CarouselContent: ({ children }: { children: ReactNode }) => <div>{children}</div>,
@@ -22,6 +32,7 @@ vi.mock("@/components/ui/carousel", () => ({
 }));
 
 const originalWidth = window.innerWidth;
+
 const featured = [
     createProduct({ id: "first", name: "Primero" }),
     createProduct({ id: "second", name: "Segundo" }),
@@ -31,17 +42,20 @@ beforeEach(() => {
     vi.clearAllMocks();
     mocks.getFeaturedProducts.mockReturnValue(featured);
 });
+
 afterEach(() => { window.innerWidth = originalWidth; });
 
 describe("FeaturedSidebar", () => {
     it("solo monta el carrusel y consulta destacados a partir de tablet", () => {
         window.innerWidth = 767;
         render(<MemoryRouter><FeaturedSidebar /></MemoryRouter>);
+
         expect(screen.queryByRole("region", { name: "Productos destacados" })).not.toBeInTheDocument();
         expect(mocks.getFeaturedProducts).not.toHaveBeenCalled();
 
         window.innerWidth = 768;
         fireEvent(window, new Event("resize"));
+
         expect(screen.getByRole("region", { name: "Productos destacados" })).toBeInTheDocument();
         expect(screen.getByRole("link", { name: /Primero/ })).toHaveAttribute("href", "/productos/first");
         expect(screen.getByRole("button", { name: "Siguiente destacado" })).toBeInTheDocument();
@@ -49,24 +63,31 @@ describe("FeaturedSidebar", () => {
 
         window.innerWidth = 600;
         fireEvent(window, new Event("resize"));
+
         expect(screen.queryByRole("region", { name: "Productos destacados" })).not.toBeInTheDocument();
     });
 
     it("registra el clic y omite la sección si no hay destacados", () => {
         window.innerWidth = 1024;
         const { unmount } = render(<MemoryRouter><FeaturedSidebar /></MemoryRouter>);
+
         fireEvent.click(screen.getByRole("link", { name: /Segundo/ }));
         expect(mocks.registerProductEvent).toHaveBeenCalledWith("second", "click", "featured");
         unmount();
+
         mocks.getFeaturedProducts.mockReturnValue([]);
+
         render(<MemoryRouter><FeaturedSidebar /></MemoryRouter>);
+
         expect(screen.queryByRole("region", { name: "Productos destacados" })).not.toBeInTheDocument();
     });
 
     it("omite los controles cuando solo hay un destacado", () => {
         window.innerWidth = 1024;
         mocks.getFeaturedProducts.mockReturnValue([featured[0]]);
+        
         render(<MemoryRouter><FeaturedSidebar /></MemoryRouter>);
+
         expect(screen.getByRole("link", { name: /Primero/ })).toBeInTheDocument();
         expect(screen.queryByRole("button", { name: "Siguiente destacado" })).not.toBeInTheDocument();
     });

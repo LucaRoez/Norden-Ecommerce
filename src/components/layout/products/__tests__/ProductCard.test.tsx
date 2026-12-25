@@ -25,6 +25,13 @@ vi.mock("@/services/searchAnalyticsServices", () => ({
     registerProductEvent: mocks.registerProductEvent,
 }));
 
+vi.mock("@/hooks/useAuth", () => ({
+    useAuth: () => ({
+        user: null,
+        isAuthenticated: false,
+    }),
+}));
+
 vi.mock("@/utils/assets", () => ({
     getAsset: vi.fn(() => "/test-image.jpg"),
 }));

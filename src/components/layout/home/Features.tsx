@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router";
+
 import { Plus, Star } from "lucide-react";
 import Autoplay from "embla-carousel-autoplay";
 import {
     Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
+import FavoriteButton from "../FavoriteButton";
+
 import { getAsset } from "@/utils/assets";
 import { formatToCurrency } from "@/utils/formats";
 import { useCart } from "@/hooks/useCart";
@@ -45,7 +48,7 @@ const FeaturedProducts = () => {
                                     <div className="
                                         relative flex h-full flex-col overflow-hidden group
                                         rounded-none border border-border bg-surface-raised
-                                    ">
+                                    ">                                        
                                         <Link to={`/productos/${product.id}`}
                                             onClick={() => registerProductEvent(product.id, "click", "featured")}
                                             className="block"
@@ -70,6 +73,11 @@ const FeaturedProducts = () => {
                                                 </div>
                                             </div>
                                         </Link>
+
+                                        <div className="absolute top-2 left-2">
+                                            <FavoriteButton productId={product.id} className="size-8 lg:size-8" />
+                                        </div>
+
                                         <Button size="icon" variant="secondary" aria-label="Agregar al carrito"
                                             title="Agregar al carrito" disabled={!variant || variant.stock <= 0}
                                             onClick={() => { if (variant) addItem(product.id, variant.id); }}

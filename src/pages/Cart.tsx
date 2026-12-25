@@ -181,8 +181,10 @@ const Cart = () => {
                     <div className="rounded-xl border border-border bg-surface p-6 sm:p-10">
                         <h1 className="text-3xl font-semibold">Mi carrito</h1>
                         <p className="mt-3 text-text-secondary">Tu carrito está vacío.</p>
-                        <Link to="/productos" className="mt-6 inline-flex rounded-md bg-primary px-5 py-3 text-surface
-                            transition-colors duration-300 hover:bg-button-primary-hover">
+                        <Link to="/productos" className="
+                            mt-6 inline-flex rounded-md px-5 py-3 bg-primary text-surface transition-colors duration-300
+                            hover:bg-button-secondary hover:text-text active:text-surface active:duration-0
+                        ">
                             Explorar productos
                         </Link>
                     </div>

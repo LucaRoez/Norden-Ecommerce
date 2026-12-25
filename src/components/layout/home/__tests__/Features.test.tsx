@@ -43,6 +43,13 @@ vi.mock("@/hooks/useCart", () => ({
     }),
 }));
 
+vi.mock("@/hooks/useAuth", () => ({
+    useAuth: () => ({
+        user: null,
+        isAuthenticated: false,
+    }),
+}));
+
 vi.mock("embla-carousel-autoplay", () => ({
     default: vi.fn(() => ({})),
 }));

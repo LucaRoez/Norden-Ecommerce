@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { Link } from "react-router";
+
 import Autoplay from "embla-carousel-autoplay";
 import {
     Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious,
 } from "@/components/ui/carousel";
+import FavoriteButton from "../FavoriteButton";
+
 import { getFeaturedProducts } from "@/services/productServices";
 import { registerProductEvent } from "@/services/searchAnalyticsServices";
 import { getAsset } from "@/utils/assets";
@@ -57,7 +60,7 @@ const FeaturedCarousel = () => {
                 </div>
                 <CarouselContent className="mt-3">
                     {featured.map(product => (
-                        <CarouselItem key={product.id}>
+                        <CarouselItem key={product.id} className="relative">
                             <Link to={`/productos/${product.id}`}
                                 onClick={() => registerProductEvent(product.id, "click", "featured")}
                                 className="group block overflow-hidden border border-border bg-surface-raised">
@@ -68,6 +71,7 @@ const FeaturedCarousel = () => {
                                         "
                                     />
                                 </div>
+                                        
                                 <div className="px-3 py-2">
                                     <h3 className="text-sm font-medium leading-snug">{product.name}</h3>
                                     <p className="mt-1 text-xs text-text-secondary">
@@ -75,6 +79,10 @@ const FeaturedCarousel = () => {
                                     </p>
                                 </div>
                             </Link>
+                                
+                            <div className="absolute top-2 right-3">
+                                <FavoriteButton productId={product.id} className="size-9 lg:size-10" />
+                            </div>
                         </CarouselItem>
                     ))}
                 </CarouselContent>

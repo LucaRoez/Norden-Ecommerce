@@ -32,13 +32,38 @@ vi.mock("@/hooks/useCart", () => ({
     }),
 }));
 
-vi.mock("@/components/layout/product-detail/ProductBreadcrumb", () => ({
-    default: ({ productName, categoryName }: {
-        productName: string;
+vi.mock("@/components/layout/product-detail/ProductSummary", () => ({
+    default: ({
+        product,
+        categoryName,
+        selectedVariant,
+        onVariantChange,
+        handleAddToCart,
+    }: {
+        product: Product;
         categoryName: string;
+        selectedVariant: ProductVariant | null;
+        onVariantChange: (id: string) => void;
+        handleAddToCart: typeof mockAddItem;
     }) => (
-        <div data-testid="breadcrumb">
-            {productName} - {categoryName}
+        <div data-testid="product-summary">
+            <span>{product.name}</span>
+
+            <span data-testid="category-name">
+                {categoryName}
+            </span>
+
+            <span data-testid="selected-variant">
+                {selectedVariant?.id ?? "Sin variante"}
+            </span>
+
+            <button onClick={() => onVariantChange("variant-2")}>
+                Seleccionar variante 2
+            </button>
+
+            <button onClick={() => handleAddToCart(product.id, selectedVariant?.id ?? "", 1)}>
+                Agregar al carrito
+            </button>
         </div>
     ),
 }));
@@ -50,33 +75,6 @@ vi.mock("@/components/layout/product-detail/ProductImages", () => ({
     }) => (
         <div data-testid="product-images" data-images={JSON.stringify(images)}>
             {alt}
-        </div>
-    ),
-}));
-
-vi.mock("@/components/layout/product-detail/ProductSummary", () => ({
-    default: ({
-        product,
-        selectedVariant,
-        onVariantChange,
-        handleAddToCart,
-    }: {
-        product: Product;
-        selectedVariant: ProductVariant | null;
-        onVariantChange: (id: string) => void;
-        handleAddToCart: typeof mockAddItem;
-    }) => (
-        <div data-testid="product-summary">
-            <span>{product.name}</span>
-            <span data-testid="selected-variant">
-                {selectedVariant?.id ?? "Sin variante"}
-            </span>
-            <button onClick={() => onVariantChange("variant-2")}>
-                Seleccionar variante 2
-            </button>
-            <button onClick={() => handleAddToCart(product.id, selectedVariant?.id ?? "", 1)}>
-                Agregar al carrito
-            </button>
         </div>
     ),
 }));
@@ -181,23 +179,21 @@ describe("ProductDetail", () => {
     });
 
     describe("categoría", () => {
-        // subcomponente renderizado correctamente por su contenido llamado por parámetro de búsqueda por URL
-        it("muestra la categoría correspondiente al producto", () => {
+        it("entrega la categoría correspondiente al producto", () => {
             renderProductDetail("product-1");
 
-            expect(screen.getByTestId("breadcrumb")).toHaveTextContent(
-                "Lámpara de madera - Iluminación"
+            expect(screen.getByTestId("category-name")).toHaveTextContent(
+                "Iluminación"
             );
         });
 
-        // comportamiento predeterminado exitoso cuando el subcomponente no es llamado por un parámetro válido o existente
         it("utiliza la primera categoría cuando no encuentra la categoría del producto", () => {
             mockGetCategoryByID.mockReturnValue(undefined);
 
             renderProductDetail("product-1");
 
-            expect(screen.getByTestId("breadcrumb")).toHaveTextContent(
-                "Lámpara de madera - Todas las categorías"
+            expect(screen.getByTestId("category-name")).toHaveTextContent(
+                "Todas las categorías"
             );
         });
     });

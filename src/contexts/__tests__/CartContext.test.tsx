@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { renderHook, act, waitFor } from "@testing-library/react";
+import { renderHook, act, waitFor, } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { useContext } from "react";
 
@@ -7,15 +7,26 @@ import { CartProvider, CartContext } from "../CartContext";
 import type { Cart } from "@/interfaces/cart";
 import { AppError } from "@/errors/AppError";
 
-import { getCart, addItem, removeItem, updateQuantity, clearCart, } from "@/services/cartServices";
+import { getCart, addItem, removeItem, updateQuantity, clearCart, CART_STORAGE_KEY } from "@/services/cartServices";
 import { useCart } from "@/hooks/useCart";
 
-vi.mock("@/services/cartServices", () => ({
-    getCart: vi.fn(),
-    addItem: vi.fn(),
-    removeItem: vi.fn(),
-    updateQuantity: vi.fn(),
-    clearCart: vi.fn(),
+vi.mock("@/services/cartServices", async (importOriginal) => {
+    const actual = await importOriginal<typeof import("@/services/cartServices")>();
+
+    return {
+        ...actual,
+        getCart: vi.fn(),
+        addItem: vi.fn(),
+        removeItem: vi.fn(),
+        updateQuantity: vi.fn(),
+        clearCart: vi.fn(),
+    };
+});
+
+vi.mock("@/hooks/useAuth", () => ({
+    useAuth: () => ({
+        user: null,
+    }),
 }));
 
 const emptyCart: Cart = {
@@ -127,7 +138,7 @@ describe("CartContext", () => {
         expect(addItem).toHaveBeenCalledWith(
             "product-1",
             "variant-1",
-            3
+            3, CART_STORAGE_KEY
         );
         expect(result.current?.cart).toEqual(populatedCart);
         expect(result.current?.count).toBe(3);
@@ -151,7 +162,7 @@ describe("CartContext", () => {
 
         expect(removeItem).toHaveBeenCalledWith(
             "product-1",
-            "variant-1"
+            "variant-1", CART_STORAGE_KEY
         );
         expect(result.current?.cart).toEqual(emptyCart);
     });
@@ -179,7 +190,7 @@ describe("CartContext", () => {
         expect(updateQuantity).toHaveBeenCalledWith(
             "product-1",
             "variant-1",
-            3
+            3, CART_STORAGE_KEY
         );
         expect(result.current?.count).toBe(3);
     });

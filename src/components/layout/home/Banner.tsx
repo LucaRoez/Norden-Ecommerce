@@ -34,14 +34,20 @@ const Banner = () => {
                 group-hover:text-surface group-focus-within:text-surface
             ">
                 <div className="
-                    [text-shadow:0px_0px_5px_var(--color-background-warm)] group-hover:[text-shadow:none]
-                    group-focus-within:[text-shadow:none]
+                    group-hover:[text-shadow:none] group-focus-within:[text-shadow:none]
                 ">
-                    <h3 className="text-4xl font-bold md:text-6xl">
+                    <h3 className="
+                        text-4xl font-bold md:text-6xl
+                        [text-shadow:-1px_-1px_0_var(--color-surface),1px_-1px_0_var(--color-surface),-1px_1px_0_var(--color-surface),1px_1px_0_var(--color-surface)]
+                    ">
                         {banner.title}
                     </h3>
 
-                    <h4 className="mt-4 text-lg">
+                    <h4 className="
+                        mt-4 text-xl font-bold md:text-2xl
+                        [text-shadow:-.4px_-.4px_0_var(--color-surface),.4px_-.4px_0_var(--color-surface),-.3px_.3px_0_var(--color-surface),.3px_.3px_0_var(--color-surface)]
+                        md:[text-shadow:-.5px_-.5px_0_var(--color-surface),.5px_-.5px_0_var(--color-surface),-.4px_.4px_0_var(--color-surface),.4px_.4px_0_var(--color-surface)]
+                    ">
                         {banner.subtitle}
                     </h4>
                 </div>

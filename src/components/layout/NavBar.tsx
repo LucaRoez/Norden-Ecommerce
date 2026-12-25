@@ -120,7 +120,8 @@ export default function Navbar() {
                                     <Button
                                         size="icon"
                                         className="
-                                            shrink-0 text-secondary hover:bg-surface/20 hover:text-primary lg:hidden size-10
+                                            shrink-0 size-10 bg-accent text-primary
+                                            hover:bg-surface/20 hover:text-primary lg:hidden
                                         "
                                         aria-label="Abrir menú"
                                     >
@@ -194,7 +195,7 @@ export default function Navbar() {
                         className="flex shrink-0 items-center gap-2"
                         aria-label="Norden, página principal"
                     >
-                        <span className="flex size-10 items-center justify-center rounded-lg bg-primary text-secondary">
+                        <span className="flex size-10 items-center justify-center rounded-lg bg-accent text-primary">
                             <Zap className="size-6" strokeWidth={2.5} />
                         </span>
 

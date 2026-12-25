@@ -12,6 +12,7 @@ import ProductInfoPanels from "./ProductInfoPanels";
 import ColorSelector from "@/components/layout/product-detail/ColorSelector";
 import QuantitySelector from "@/components/layout/QuantitySelector";
 import { Button } from "@/components/ui/button";
+import FavoriteButton from "../FavoriteButton";
 
 import type { Product, ProductVariant } from "@/interfaces/product";
 import { formatToCurrency } from "@/utils/formats";
@@ -95,10 +96,7 @@ const ProductSummary = ({
     const rating = Math.max(0, Math.min(5, product.rate));
 
     return (
-        <div className="
-            min-w-0 flex flex-col
-            gap-5 lg:gap-6 lg:py-1
-        ">
+        <div className="min-w-0 flex flex-col gap-5 lg:gap-6 lg:py-1">
 
             {/* Breadcrumb */}
             <ProductBreadcrumb
@@ -113,40 +111,38 @@ const ProductSummary = ({
                 {
                     product.featuredEligible && (
                         <span className="
-                            w-fit px-3 py-1 mb-1 rounded-sm
-                            bg-accent text-surface-raised
-                            text-xs sm:text-sm font-medium
+                            w-fit px-3 py-1 mb-1 rounded-sm bg-accent text-surface-raised text-xs sm:text-sm font-medium
                         ">
                             Destacado
                         </span>
                     )
                 }
 
-                <h1 className="
-                    text-2xl sm:text-3xl lg:text-4xl
-                    font-bold tracking-tight
-                ">
-                    {product.name}
-                </h1>
+                <div className="flex justify-between">
+                    <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
+                        {product.name}
+                    </h1>
+
+                    <FavoriteButton productId={product.id} />
+                </div>
 
                 {/* Valoración */}
                 <div className="flex items-center gap-2">
 
-                    <div
-                        className="flex items-center gap-0.5"
-                        aria-label={`Valoración: ${rating} de 5`}
-                    >
-                        {Array.from({ length: 5 }, (_, index) => (
-                            <Star
-                                key={index}
-                                size={17}
-                                className={
-                                    index < Math.round(rating)
-                                        ? "fill-primary text-primary"
-                                        : "fill-transparent text-border"
-                                }
-                            />
-                        ))}
+                    <div className="flex items-center gap-0.5" aria-label={`Valoración: ${rating} de 5`}>
+                        {
+                            Array.from({ length: 5 }, (_, index) => (
+                                <Star
+                                    key={index}
+                                    size={17}
+                                    className={
+                                        index < Math.round(rating)
+                                            ? "fill-primary text-primary"
+                                            : "fill-transparent text-border"
+                                    }
+                                />
+                            ))
+                        }
                     </div>
 
                     <span className="text-sm text-text-secondary">
@@ -155,10 +151,7 @@ const ProductSummary = ({
 
                 </div>
 
-                <span className="
-                    text-2xl sm:text-3xl
-                    font-bold tracking-tight
-                ">
+                <span className="text-2xl sm:text-3xl font-bold tracking-tight">
                     {formatToCurrency(product.price, "PYG", "es-PY")}
                 </span>
 
@@ -174,11 +167,13 @@ const ProductSummary = ({
                         Color
                     </h3>
 
-                    {selectedVariant && (
-                        <span className="text-sm text-text-secondary">
-                            {selectedVariant.color.name}
-                        </span>
-                    )}
+                    {
+                        selectedVariant && (
+                            <span className="text-sm text-text-secondary">
+                                {selectedVariant.color.name}
+                            </span>
+                        )
+                    }
                 </div>
 
                 <ColorSelector
@@ -191,72 +186,59 @@ const ProductSummary = ({
                     onColorChange={handleVariantChange}
                 />
 
-                <p className="
-                    text-sm sm:text-base
-                    text-text-secondary
-                    leading-relaxed
-                    max-w-xl
-                ">
+                <p className="text-sm sm:text-base text-text-secondary leading-relaxed max-w-xl">
                     {product.description}
                 </p>
 
                 {/* Resumen de variante seleccionada */}
-                {selectedVariant && (
-                    <div className="
-                        flex items-center gap-4
-                        border border-border
-                        rounded-md p-3 sm:p-4
-                    ">
+                {
+                    selectedVariant && (
+                        <div className="flex items-center gap-4 border border-border rounded-md p-3 sm:p-4">
 
-                        {selectedVariant.images[0] && (
-                            <img
-                                src={getAsset(selectedVariant.images[0])}
-                                alt={selectedVariant.color.name}
-                                className="
-                                    size-16 sm:size-20
-                                    object-cover rounded-md
-                                    bg-background
-                                "
-                            />
-                        )}
+                            {selectedVariant.images[0] && (
+                                <img
+                                    src={getAsset(selectedVariant.images[0])}
+                                    alt={selectedVariant.color.name}
+                                    className=" size-16 sm:size-20 object-cover rounded-md bg-background"
+                                />
+                            )}
 
-                        <div className="flex-1 min-w-0">
+                            <div className="flex-1 min-w-0">
 
-                            <p className="font-semibold">
-                                {selectedVariant.color.name}
-                            </p>
+                                <p className="font-semibold">
+                                    {selectedVariant.color.name}
+                                </p>
 
-                            <p className="font-medium mt-1">
-                                {formatToCurrency(
-                                    product.price,
-                                    "PYG",
-                                    "es-PY"
-                                )}
-                            </p>
+                                <p className="font-medium mt-1">
+                                    {formatToCurrency(
+                                        product.price,
+                                        "PYG",
+                                        "es-PY"
+                                    )}
+                                </p>
 
-                            <p className={`
-                                text-xs sm:text-sm mt-1
-                                ${
-                                    selectedVariant.stock > 0
-                                        ? "text-text-secondary"
-                                        : "text-error"
-                                }
-                            `}>
-                                {selectedVariant.stock > 0
-                                    ? `${selectedVariant.stock} unidades disponibles`
-                                    : "Sin stock disponible"
-                                }
-                            </p>
+                                <p className={`
+                                    text-xs sm:text-sm mt-1
+                                    ${
+                                        selectedVariant.stock > 0
+                                            ? "text-text-secondary"
+                                            : "text-error"
+                                    }
+                                `}>
+                                    {
+                                        selectedVariant.stock > 0
+                                            ? `${selectedVariant.stock} unidades disponibles`
+                                            : "Sin stock disponible"
+                                    }
+                                </p>
+
+                            </div>
+
+                            <PackageCheck size={21} className="shrink-0 text-text-secondary" />
 
                         </div>
-
-                        <PackageCheck
-                            size={21}
-                            className="shrink-0 text-text-secondary"
-                        />
-
-                    </div>
-                )}
+                    )
+                }
 
             </div>
 
@@ -280,31 +262,21 @@ const ProductSummary = ({
 
             {/* Errores */}
             {errorMessage && (
-                <p
-                    role="alert"
-                    className="text-sm text-error"
-                >
+                <p role="alert" className="text-sm text-error">
                     {errorMessage}
                 </p>
             )}
 
             {/* Acciones */}
-            <div className="
-                grid grid-cols-1 sm:grid-cols-2
-                gap-3 mt-1
-            ">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
 
                 <Button
                     disabled={!canPurchase}
                     onClick={handleAdd}
                     className="
-                        min-h-12 px-4
-                        rounded-md
-                        bg-primary text-surface
-                        hover:bg-button-secondary hover:text-text
-                        transition-colors duration-300
-                        active:duration-0
-                        disabled:opacity-40
+                        min-h-12 px-4 rounded-md bg-primary text-surface
+                        transition-colors duration-300 hover:bg-button-secondary hover:text-text
+                        active:text-surface active:duration-0 disabled:opacity-40
                     "
                 >
                     <ShoppingCart size={19} className="mr-2" />
@@ -319,14 +291,9 @@ const ProductSummary = ({
                     disabled={!canPurchase}
                     onClick={handleBuyNow}
                     className="
-                        min-h-12 px-4
-                        rounded-md
-                        border border-border
-                        bg-transparent text-text
-                        hover:bg-primary hover:text-surface
-                        transition-colors duration-300
-                        active:duration-0
-                        disabled:opacity-40
+                        min-h-12 px-4 rounded-md border border-border bg-transparent text-text
+                        hover:bg-primary hover:text-surface transition-colors duration-300
+                        active:font-semibold active:duration-0 disabled:opacity-40
                     "
                 >
                     <Zap size={18} className="mr-2" />

@@ -1,4 +1,4 @@
-
+import { MemoryRouter } from "react-router";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -14,6 +14,13 @@ const { mockAddItem, mockUseCart, mockGetAsset } = vi.hoisted(() => ({
     mockAddItem: vi.fn(),
     mockUseCart: vi.fn(),
     mockGetAsset: vi.fn((path: string) => `/assets/${path}`),
+}));
+
+vi.mock("@/hooks/useAuth", () => ({
+    useAuth: () => ({
+        user: null,
+        isAuthenticated: false,
+    }),
 }));
 
 vi.mock("@/hooks/useCart", () => ({
@@ -95,12 +102,16 @@ describe("ProductSummary", () => {
         variant: ProductVariant | null = selectedVariant
     ) => {
         return render(
-            <ProductSummary
-                product={product}
-                selectedVariant={variant}
-                onVariantChange={onVariantChange}
-                handleAddToCart={mockAddItem}
-            />
+            <MemoryRouter>
+                <ProductSummary
+                    product={product}
+                    selectedVariant={variant}
+                    onVariantChange={onVariantChange}
+                    handleAddToCart={mockAddItem}
+                    categoryName="Iluminación" categorySlug="iluminacion"
+
+                />
+            </MemoryRouter>
         );
     };
 
@@ -152,14 +163,11 @@ describe("ProductSummary", () => {
                 name: product.name,
             })).toBeInTheDocument();
 
-            expect(screen.getByRole("heading", {
-                level: 2,
-                name: product.description,
-            })).toBeInTheDocument();
+            expect(screen.getByText(product.description)).toBeInTheDocument();
 
-            expect(screen.getByText(/100\.000/)).toBeInTheDocument();
+            expect(screen.getByText(/100\.000/, { selector: "span" })).toBeInTheDocument();
 
-            expect(screen.queryByRole("img")).not.toBeInTheDocument();
+            expect(screen.getByRole("img", { name: "Natural" })).toBeInTheDocument();
         });
     });
 
@@ -266,7 +274,7 @@ describe("ProductSummary", () => {
             renderProductSummary();
 
             expect(screen.getByRole("button", {
-                name: "Agregar a Carrito",
+                name: "Agregar al carrito",
             })).toBeDisabled();
         });
     });
@@ -283,7 +291,7 @@ describe("ProductSummary", () => {
             }));
 
             await user.click(screen.getByRole("button", {
-                name: "Agregar a Carrito",
+                name: "Agregar al carrito",
             }));
 
             expect(mockAddItem).toHaveBeenCalledWith(
@@ -319,7 +327,7 @@ describe("ProductSummary", () => {
             renderProductSummary();
 
             await user.click(screen.getByRole("button", {
-                name: "Agregar a Carrito",
+                name: "Agregar al carrito",
             }));
 
             expect(screen.getByRole("alert")).toHaveTextContent(
@@ -340,17 +348,33 @@ describe("ProductSummary", () => {
             renderProductSummary();
 
             await user.click(screen.getByRole("button", {
-                name: "Agregar a Carrito",
+                name: "Agregar al carrito",
             }));
 
             expect(screen.getByRole("alert")).toBeInTheDocument();
 
             await user.click(screen.getByRole("button", {
-                name: "Agregar a Carrito",
+                name: "Agregar al carrito",
             }));
 
             expect(screen.queryByRole("alert")).not.toBeInTheDocument();
             expect(mockAddItem).toHaveBeenCalledTimes(2);
+        });
+    });
+
+    describe("categoría", () => {
+        it("muestra el nombre de la categoría y el producto en el breadcrumb", () => {
+            renderProductSummary();
+
+            expect(screen.getByText("Inicio")).toBeInTheDocument();
+            expect(screen.getByRole("link", {
+                name: "Iluminación",
+            })).toHaveAttribute(
+                "href",
+                "/productos?categoria=iluminacion"
+            );
+
+            expect(screen.getByRole("navigation", { name: "breadcrumb" })).toHaveTextContent(product.name);
         });
     });
 });

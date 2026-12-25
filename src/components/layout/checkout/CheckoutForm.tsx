@@ -5,13 +5,14 @@ import { buildOrder, createOrder, deleteOrderByID } from "@/services/orderServic
 import { decreaseStockBatch } from "@/services/inventoryServices";
 import { useAuth } from "@/hooks/useAuth";
 import { getUserProfile } from "@/services/userServices";
+import { validateCommonField } from "@/utils/validations";
 
 import type { OrderCustomer } from "@/interfaces/order";
 import type { CartItemDetails } from "@/interfaces/cart";
 import type { Address } from "@/interfaces/user";
+import { AppError } from "@/errors/AppError";
 import { Button } from "@/components/ui/button";
 import { SHIPPING_OPTIONS, type ShippingMethodId } from "@/pages/Checkout";
-import { validateCommonField } from "@/utils/validations";
 
 type CustomerField = keyof OrderCustomer;
 
@@ -247,6 +248,10 @@ const CheckoutForm = ({ cartItems, clearCart, selectedShipping, onSelect }: Chec
                     "No se pudo revertir el pedido después del error."
                 );
             }
+    if (error instanceof AppError) {
+        console.error("Código:", error.code);
+        console.error("Mensaje:", error.message);
+    }
 
             setSubmitError(
                 "No se pudo completar el pedido. Verificá el stock disponible e intentá nuevamente."

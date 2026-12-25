@@ -4,6 +4,7 @@ export interface User extends AuthUser {
     phone: string;
     address: Address;
     passwordHash?: string;
+    favoriteProductIds: string[];
     createdAt: string;
 }
 

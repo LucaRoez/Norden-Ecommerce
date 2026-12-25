@@ -1,13 +1,17 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Link } from "react-router";
+
+import { Button } from "@/components/ui/button";
 import Rating from "../Rating";
+import type { Product } from "@/interfaces/product";
+import { AppError } from "@/errors/AppError";
+import FavoriteButton from "../FavoriteButton";
+
 import { registerProductEvent } from "@/services/searchAnalyticsServices";
 import { getAsset } from "@/utils/assets";
 import { formatToCurrency } from "@/utils/formats";
-import type { Product } from "@/interfaces/product";
 import { useCart } from "@/hooks/useCart";
-import { AppError } from "@/errors/AppError";
+
 
 interface ProductCardProps {
     product: Product;
@@ -39,7 +43,7 @@ const ProductCard = ({ product, query }: ProductCardProps) => {
     };
 
     return (
-        <article className="group flex min-w-0 flex-col">
+        <article className="group relative flex min-w-0 flex-col">
             <Link to={`/productos/${product.id}`} onClick={handleProductClick} className="block">
                 <div className="aspect-[3/4] overflow-hidden bg-surface">
                     <img src={getAsset(product.image)} alt={product.name}
@@ -49,6 +53,9 @@ const ProductCard = ({ product, query }: ProductCardProps) => {
                     {product.name}
                 </h3>
             </Link>
+            <div className="absolute right-1 top-1 sm:right-2 sm:top-2">
+                <FavoriteButton productId={product.id} />
+            </div>
             <div className="mt-1 flex flex-1 flex-col items-center text-center">
                 <p className="text-xs text-text-secondary sm:text-sm">{product.category}</p>
                 <p className="mt-1 line-clamp-2 text-xs text-text-secondary sm:text-sm"
