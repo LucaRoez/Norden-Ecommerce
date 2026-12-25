@@ -131,7 +131,7 @@ export default function Register() {
                 [field]: validateRegisterField(
                     field,
                     value,
-                    field === "confirmPassword" ? password : password
+                    password
                 ),
             }));
         }
@@ -240,6 +240,7 @@ export default function Register() {
                     department: department.trim(),
                     isDefault: true,
                 },
+                favoriteProductIds: [],
                 createdAt: new Date().toISOString(),
             };
 

@@ -38,8 +38,8 @@ describe("Carrito", () => {
     it("muestra el total confirmado y enlaza a la compra y las políticas", () => {
         const pendingQuantities = {};
         const getQuantity = (
-            productId: string,
-            variantId: string,
+            _productId: string,
+            _variantId: string,
             originalQuantity: number
         ) => originalQuantity;
 
