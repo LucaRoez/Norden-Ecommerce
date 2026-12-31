@@ -12,7 +12,7 @@ export default function AboutUs() {
 
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-light leading-[1.08] tracking-tight">
             Un hogar que
-            <span className="block italic font-serif">
+            <span className="block italic font-heading">
               habla de vos.
             </span>
           </h1>
@@ -56,7 +56,7 @@ export default function AboutUs() {
 
           <h2 className="mt-6 text-3xl md:text-5xl font-light leading-tight">
             Los pequeños detalles hacen
-            <span className="italic font-serif"> la diferencia.</span>
+            <span className="italic font-heading"> la diferencia.</span>
           </h2>
 
           <p className="mt-8 text-text-secondary leading-8">
@@ -92,7 +92,7 @@ export default function AboutUs() {
 
           <h2 className="mt-6 text-4xl md:text-5xl font-light leading-tight">
             Menos ruido.
-            <span className="block italic font-serif">
+            <span className="block italic font-heading">
               Más significado.
             </span>
           </h2>
@@ -160,7 +160,7 @@ export default function AboutUs() {
 
         <h2 className="mt-6 text-4xl md:text-6xl font-light">
           Hacé espacio para
-          <span className="block italic font-serif">
+          <span className="block italic font-heading">
             lo que importa.
           </span>
         </h2>

@@ -30,7 +30,7 @@ const Banner = () => {
                 "
             />
             <div className="
-                relative px-5 py-8 text-primary transition-colors duration-300 sm:px-8 lg:px-16
+                relative px-5 py-8 text-primary transition-all duration-400 sm:px-8 lg:px-16
                 group-hover:text-surface group-focus-within:text-surface
             ">
                 <div className="
@@ -44,7 +44,8 @@ const Banner = () => {
                     </h3>
 
                     <h4 className="
-                        mt-4 text-xl font-bold md:text-2xl
+                        mt-4 text-xl tracking-wide font-medium md:font-normal md:text-2xl
+                        md:group-hover:font-extralight group-hover:font-normal group-hover:ml-[.1rem] md:group-hover:ml-1
                         [text-shadow:-.4px_-.4px_0_var(--color-surface),.4px_-.4px_0_var(--color-surface),-.3px_.3px_0_var(--color-surface),.3px_.3px_0_var(--color-surface)]
                         md:[text-shadow:-.5px_-.5px_0_var(--color-surface),.5px_-.5px_0_var(--color-surface),-.4px_.4px_0_var(--color-surface),.4px_.4px_0_var(--color-surface)]
                     ">

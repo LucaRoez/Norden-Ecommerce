@@ -18,7 +18,7 @@ const Hero = ({ children }: { children?: ReactNode }) => (
             sm:px-8 lg:min-h-[clamp(36rem,75vh,52rem)] lg:justify-between lg:px-12 lg:py-12 xl:px-16
         ">
             <div className="max-w-lg">
-                <h2 className="font-serif text-4xl font-normal leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+                <h2 className="font-heading text-4xl font-normal leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
                     Diseño que mejora tu espacio
                 </h2>
                 <p className="mt-4 max-w-sm text-base leading-relaxed text-text lg:mt-5 lg:text-lg">

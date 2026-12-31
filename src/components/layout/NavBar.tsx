@@ -136,7 +136,7 @@ export default function Navbar() {
                                 className="flex flex-col overflow-y-auto bg-surface-raised text-text data-[side=left]:w-[min(90vw,24rem)]"
                             >
                                 <SheetHeader className="flex-row items-center justify-between border-b border-border px-5 py-5">
-                                    <SheetTitle className="text-left font-serif text-xl font-medium tracking-widest text-text">
+                                    <SheetTitle className="text-left font-heading text-xl font-medium tracking-widest text-text">
                                         NORDEN
                                     </SheetTitle>
                                     <SheetClose aria-label="Cerrar menú" className="rounded-full p-2 hover:bg-background-alt">

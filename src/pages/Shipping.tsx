@@ -62,7 +62,7 @@ export default function Shipping() {
 
           <h1 className="mt-7 text-5xl md:text-6xl font-light leading-tight">
             Envíos y
-            <span className="block italic font-serif">
+            <span className="block italic font-heading">
               entregas.
             </span>
           </h1>
@@ -129,7 +129,7 @@ export default function Shipping() {
           </span>
           <h2 className="mt-5 text-4xl md:text-5xl font-light">
             De nuestra tienda
-            <span className="italic font-serif"> a tu hogar.</span>
+            <span className="italic font-heading"> a tu hogar.</span>
           </h2>
         </div>
 
